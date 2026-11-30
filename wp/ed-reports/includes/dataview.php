@@ -11,9 +11,7 @@ if (!defined('ABSPATH')) exit;
 function ed_reports_view(): string {
     $q = get_query_var('ed_view');
     if ($q === '' || $q === null) $q = isset($_GET['view']) ? sanitize_key($_GET['view']) : '';
-    $view = ($q === 'report' || $q === 'data') ? $q : (ED_Api::setting('default_view') === 'report' ? 'report' : 'data');
-    if (is_singular('country_report') && function_exists('ed_access_view')) $view = ed_access_view(get_queried_object_id(), $view);
-    return $view;
+    return ($q === 'report' || $q === 'data') ? $q : (ED_Api::setting('default_view') === 'report' ? 'report' : 'data');
 }
 
 /** The address of a report in one view. */
@@ -189,9 +187,10 @@ function ed_reports_data_view(WP_Post $post): string {
 function ed_reports_compare_block(array $D): array {
     $codes = ['INF_CPI', 'FX_REAL', 'FIN_POLICY', 'TRD_APP_EXP', 'POL_UNREST'];
     $out = [];
+    $frozen = function_exists('ed_access_tier') && ed_access_tier(get_the_ID()) === 'context';     // a Context reader compares frozen figures
     foreach ($D['bench'] ?? [] as $row) {
         $iso = $row['iso'];
-        $d = $iso === ($D['country'] ?? '') ? $D : ED_Api::page_data($iso);
+        $d = $iso === ($D['country'] ?? '') ? $D : ($frozen ? ed_access_snapshot_of($iso) : ED_Api::page_data($iso));
         if (!$d) continue;
         $entry = ['name' => $d['name'] ?? $iso];
         foreach ($codes as $c) { if ($c === 'FX_REAL') { if (!empty($d['fx_real'])) $entry[$c] = $d['fx_real']; } elseif (!empty($d['series'][$c])) $entry[$c] = $d['series'][$c]; }

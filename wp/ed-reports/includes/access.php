@@ -4,8 +4,8 @@
  *   editor   can edit the report: everything, live.
  *   live     a level listed in the setting "Levels with daily data" (Monitoring, Integrating): both views, figures of
  *            the day.
- *   context  any other active level (Context): the report view only, with the figures of the edition day, frozen
- *            with the report when it was published (the snapshot), so that the daily refresh does not touch them.
+ *   context  any other active level (Context): both views, with the figures of the edition day, frozen with the
+ *            report when it was published (the snapshot), so that the daily refresh does not touch them.
  *   none     no active level: the lock message.
  * Without Paid Memberships Pro everyone is "live", as before.
  */
@@ -30,9 +30,12 @@ function ed_access_tier(int $post_id): string {
     return $cache[$post_id] = $tier;
 }
 
-/** The view a reader of this tier may open: the Context tier reads the report view only. */
-function ed_access_view(int $post_id, string $wanted): string {
-    return ed_access_tier($post_id) === 'context' ? 'report' : $wanted;
+/** The frozen figures of another country, from its latest report, for a Context reader's comparisons. */
+function ed_access_snapshot_of(string $iso): ?array {
+    foreach (function_exists('ed_site_latest_reports') ? ed_site_latest_reports() : [] as $p) {
+        if (strtoupper((string) get_post_meta($p->ID, '_ed_iso', true)) === $iso) return ed_access_snapshot($p->ID);
+    }
+    return null;
 }
 
 // ---------------------------------------------------------------- the frozen edition

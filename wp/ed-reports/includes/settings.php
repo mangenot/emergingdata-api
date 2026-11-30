@@ -87,7 +87,7 @@ function ed_reports_settings_page(): void {
                   <p class="description">{name}, {fetched}, {score_month} are filled in.</p></td></tr>
           <tr><th scope="row"><label for="ed_live_levels">Levels with daily data</label></th>
               <td><input type="text" id="ed_live_levels" name="<?php echo $o; ?>[live_levels]" value="<?php echo esc_attr($s['live_levels']); ?>" class="regular-text">
-                  <p class="description">The numbers of the Paid Memberships Pro levels that get the figures of the day and the data view (Monitoring, Integrating). Readers of any other level (Context) get the report view with the figures frozen at publication.</p></td></tr>
+                  <p class="description">The numbers of the Paid Memberships Pro levels that get the figures of the day and the data view (Monitoring, Integrating). Readers of any other level (Context) get the same views with the figures frozen at publication.</p></td></tr>
           <tr><th scope="row"><label for="ed_paywall_out">Report locked, visitor</label></th>
               <td><textarea id="ed_paywall_out" name="<?php echo $o; ?>[paywall_out]" rows="2" class="large-text code"><?php echo esc_textarea($s['paywall_out']); ?></textarea>
                   <p class="description">Shown in place of a report to a reader who is not logged in (Paid Memberships Pro active). {login} and {home} are filled in.</p></td></tr>
