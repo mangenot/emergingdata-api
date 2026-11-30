@@ -3,7 +3,7 @@ Contributors: emergingtextiles
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.7.0
+Stable tag: 1.7.1
 License: Proprietary
 
 Country reports for EmergingData: the text is written in the editor with shortcodes; the figures, tiles, charts, benchmark table and scores are filled from the EmergingData API when the page is displayed.
@@ -85,6 +85,9 @@ The computed parts use the same rules as the prototype pages: a tile with a code
 Placeholders filled from the API in the series line, the footer and the ledes: {series} (date and number of series), {fetched}, {name}, {score_date}, {score_month}.
 
 == Changelog ==
+
+= 1.7.1 =
+Administrators and editors read every report in both views without a membership level (the printed view went through the lock of Paid Memberships Pro).
 
 = 1.7.0 =
 The currency report: daily market data from the EmergingData API (/api/fx: forty currencies per US dollar from Open Exchange Rates, the dollar index computed from the ECB reference rates, the Fed funds target, the 2 and 10-year Treasury yields and the VIX from FRED), cached like the page data and frozen with the report for Context readers. Four shortcodes for a thematic report whose theme is "currencies": [ed_fx_dollar] (six tiles and two daily charts: the dollar index, the yields and the Fed target), [ed_fx_table group="all|sourcing|market" sort="m1"] (the moves over one week, one month, three months, the year to date and twelve months), [ed_fx_chart codes="IDR,COP,ZAR" months="3" index="1"] (one daily chart, one line per currency), [ed_fx_currency code="IDR"]text[/ed_fx_currency] (one currency: the text of the month, four tiles, a twelve-month chart). The report's date line follows the latest market date. The publishing script converts the blocks dollar, fxtable, fxchart and the currencies list of specs/theme_currencies.py.

@@ -11,10 +11,12 @@ function ed_pmpro_active(): bool {
     return function_exists('pmpro_has_membership_access') && function_exists('pmpro_hasMembershipLevel');
 }
 
-// Every report requires an active level of the reader (editors are let through by ed_reports_can_view).
+// Every report requires an active level of the reader; whoever can edit the report (administrators, editors) reads it
+// without one, in both views, as ed_reports_can_view does.
 add_filter('pmpro_has_membership_access_filter', function ($hasaccess, $post, $user, $levels) {
     if (!$post || $post->post_type !== 'country_report') return $hasaccess;
     if (!$user || empty($user->ID)) return false;
+    if (user_can($user->ID, 'edit_post', $post->ID)) return true;
     return (bool) pmpro_hasMembershipLevel(null, $user->ID);
 }, 10, 4);
 
