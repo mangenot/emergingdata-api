@@ -24,7 +24,7 @@ function ed_reports_sanitize($in): array {
     $out['cache_minutes'] = max(1, (int) ($in['cache_minutes'] ?? 60));
     $out['sector'] = strtoupper(preg_replace('/[^A-Za-z]/', '', (string) ($in['sector'] ?? 'APP'))) ?: 'APP';
     foreach (['edition', 'global_title', 'global_intro'] as $k) $out[$k] = sanitize_text_field((string) ($in[$k] ?? ''));
-    foreach (['global_items', 'bench_foot', 'scores_lede', 'method_items', 'footer', 'paywall', 'paywall_out', 'site_footer'] as $k) $out[$k] = wp_kses_post((string) ($in[$k] ?? ''));
+    foreach (['global_items', 'bench_foot', 'scores_lede', 'method_items', 'footer', 'theme_footer', 'paywall', 'paywall_out', 'site_footer'] as $k) $out[$k] = wp_kses_post((string) ($in[$k] ?? ''));
     $out['home_countries'] = strtoupper(preg_replace('/[^A-Za-z, ]/', '', (string) ($in['home_countries'] ?? '')));
     $out['live_levels'] = preg_replace('/[^0-9, ]/', '', (string) ($in['live_levels'] ?? ''));
     $out['show_print'] = empty($in['show_print']) ? 0 : 1;
@@ -85,6 +85,9 @@ function ed_reports_settings_page(): void {
           <tr><th scope="row"><label for="ed_footer">Footer line</label></th>
               <td><input type="text" id="ed_footer" name="<?php echo $o; ?>[footer]" value="<?php echo esc_attr($s['footer']); ?>" class="large-text">
                   <p class="description">{name}, {fetched}, {score_month} are filled in.</p></td></tr>
+          <tr><th scope="row"><label for="ed_theme_footer">Footer line, thematic reports</label></th>
+              <td><input type="text" id="ed_theme_footer" name="<?php echo $o; ?>[theme_footer]" value="<?php echo esc_attr($s['theme_footer']); ?>" class="large-text">
+                  <p class="description">{name} and {fetched} are filled in; for the currency report {fetched} is the latest market date.</p></td></tr>
           <tr><th scope="row"><label for="ed_live_levels">Levels with daily data</label></th>
               <td><input type="text" id="ed_live_levels" name="<?php echo $o; ?>[live_levels]" value="<?php echo esc_attr($s['live_levels']); ?>" class="regular-text">
                   <p class="description">The numbers of the Paid Memberships Pro levels that get the figures of the day and the data view (Monitoring, Integrating). Readers of any other level (Context) get the same views with the figures frozen at publication.</p></td></tr>

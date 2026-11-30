@@ -28,6 +28,11 @@ def lines_of(text):
     """The sentences of a text part, one per line; paragraphs separated by a blank line."""
     if isinstance(text, (list, tuple)):
         return '\n'.join(text)
+
+
+def paras_of(text):
+    """A list of paragraphs (the thematic specs), separated by blank lines."""
+    return '\n\n'.join(text) if isinstance(text, (list, tuple)) else lines_of(text)
     paras = text.split('</p><p class="text">')
     return '\n\n'.join(p.replace('<br>', '\n').replace('<br/>', '\n').strip() for p in paras)
 
@@ -145,14 +150,16 @@ def convert_theme(name):
     for sec in spec['sections']:
         s = [f"[ed_section{attr('title', sec['title'])}{attr('short', sec.get('short'))} fold=\"0\"]", f"[ed_lead]{sec['lead']}[/ed_lead]"]
         if sec.get('text'):
-            s.append(f"[ed_text]\n{lines_of(sec['text'])}\n[/ed_text]")
+            s.append(f"[ed_text]\n{paras_of(sec['text'])}\n[/ed_text]")
         for kind, b in sec.get('blocks', []):
-            if kind == 'table':
-                s.append('[ed_theme_table' + ''.join(attr(k, v) for k, v in b.items()) + ']')
-            elif kind == 'chart':
-                s.append('[ed_theme_chart' + ''.join(attr(k, v) for k, v in b.items()) + ']')
+            tag = {'table': 'ed_theme_table', 'chart': 'ed_theme_chart', 'dollar': 'ed_fx_dollar', 'fxtable': 'ed_fx_table', 'fxchart': 'ed_fx_chart'}.get(kind)
+            if not tag:
+                raise ValueError(f'unknown block kind {kind!r}')
+            s.append('[' + tag + ''.join(attr(k, v) for k, v in b.items()) + ']')
+        for c in sec.get('currencies', []):     # the currency report: one currency, its tiles and chart, the text of the month
+            s.append(f"[ed_fx_currency{attr('code', c['code'])}{attr('months', c.get('months'))}{attr('title', c.get('title'))}]\n{paras_of(c.get('text') or [])}\n[/ed_fx_currency]")
         for c in sec.get('countries', []):
-            s.append(f"[ed_theme_country{attr('iso', c['iso'])}{attr('rate', c.get('rate'))}{attr('rate_note', c.get('rate_note'))}]\n{lines_of(c.get('text') or [])}\n[/ed_theme_country]")
+            s.append(f"[ed_theme_country{attr('iso', c['iso'])}{attr('rate', c.get('rate'))}{attr('rate_note', c.get('rate_note'))}]\n{paras_of(c.get('text') or [])}\n[/ed_theme_country]")
         risks = sec.get('risks') or []
         if risks:
             items = []
@@ -162,7 +169,8 @@ def convert_theme(name):
             s.append('[ed_risks]\n' + '\n'.join(items) + '\n[/ed_risks]')
         s.append('[/ed_section]')
         out.append('\n'.join(s))
-    out.append('[ed_method]\n[ed_sources]\n' + '\n'.join(spec.get('sources') or []) + '\n[/ed_sources]\n[/ed_method]')
+    method = '\n'.join(spec.get('method') or [])        # the report's own method points, in place of the settings' (country) ones
+    out.append('[ed_method]\n' + (method + '\n' if method else '') + '[ed_sources]\n' + '\n'.join(spec.get('sources') or []) + '\n[/ed_sources]\n[/ed_method]')
     content = '\n\n'.join(out) + '\n'
     stand = html.unescape(re.sub(r'<[^>]+>', '', ov['standfirst'])).strip()
     sentences = re.split(r'(?<=[.!?])\s+', stand)
@@ -172,7 +180,7 @@ def convert_theme(name):
     open(os.path.join(OUT, f'theme_{name}.txt'), 'w', encoding='utf-8').write(content)
     json.dump(fields, open(os.path.join(OUT, f'theme_{name}.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     bad = re.findall(r'\bpilot\b', content, re.I)
-    print(f"theme {name}: {len(content):,} bytes, {content.count('[ed_section')} sections, {content.count('[ed_theme_country')} countries" + (f"; WARNING: 'pilot' appears {len(bad)} times" if bad else ''))
+    print(f"theme {name}: {len(content):,} bytes, {content.count('[ed_section')} sections, {content.count('[ed_theme_country')} countries, {content.count('[ed_fx_currency')} currencies" + (f"; WARNING: 'pilot' appears {len(bad)} times" if bad else ''))
 
 
 if __name__ == '__main__':

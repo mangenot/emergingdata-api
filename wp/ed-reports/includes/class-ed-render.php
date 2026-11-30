@@ -36,7 +36,7 @@ class ED_Render {
                 $frozen = ed_access_snapshot($post_id);
                 if (!$frozen && ed_access_freeze($post_id)) $frozen = ed_access_snapshot($post_id);
             }
-            self::$data = $frozen && !empty($frozen['countries']) ? ed_theme_merge($frozen['countries'], $post_id) : ed_theme_data($post_id);
+            self::$data = $frozen && !empty($frozen['countries']) ? ed_theme_merge($frozen['countries'], $post_id, $frozen['fx'] ?? null) : ed_theme_data($post_id);
             return;
         }
         $iso = get_post_meta($post_id, '_ed_iso', true);
@@ -135,6 +135,16 @@ class ED_Render {
     }
 
     /** One sentence per line: newlines become <br>. */
+    /** Paragraphs separated by blank lines, each with its line breaks. */
+    public static function paras(string $text): string {
+        $out = '';
+        foreach (preg_split('/\n\s*\n/', trim($text)) as $p) {
+            $p = trim($p);
+            if ($p !== '') $out .= '<p class="text">' . self::lines($p) . '</p>';
+        }
+        return $out;
+    }
+
     public static function lines(string $text): string {
         $text = trim($text);
         $text = preg_replace('/\s*\n\s*/', '<br>', $text);

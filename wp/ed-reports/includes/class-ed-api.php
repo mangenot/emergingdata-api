@@ -23,6 +23,7 @@ class ED_Api {
             'scores_lede'   => 'The scoring engine\'s reading of {score_date}, by section, with the two composites. Cost: 1 lowest pressure on the sourcing cost, 5 highest. Risk: 1 lowest disruption risk, 5 highest. The arrow compares with the inputs of three to six months earlier.',
             'method_items'  => "Each section opens with its introduction and a short analysis, then the month's updates and the figures behind them with their direction; the \"to add\" line names the indicators of the template not loaded yet.\nDated events (elections, wage reviews, preference dates) feed the scores but are not listed on the page.\nThe scores in the appendix follow published rules on one or two inputs each; ranks (inflation, wage) are among the countries covered.\nScores are frozen on the first day of the month from the data available that day; the sections show the latest data, so a figure can be newer than the score.\nValues marked \"verify\" are awaiting a check and are not used in the scores.",
             'footer'        => 'EmergingData country report, {name}, apparel. Built from the EmergingData API; series to {fetched}. Scores of {score_month}.',
+            'theme_footer'  => 'EmergingData thematic report, {name}. Built from the EmergingData API; data to {fetched}.',
             'paywall'       => '<p>This report is for subscribers. Your account has no active subscription: <a href="{home}subscribe/">see the subscription</a>.</p>',
             'paywall_out'   => '<p>This report is for subscribers. <a href="{login}">Log in</a> if you have an account, or <a href="{home}subscribe/">see the subscription</a>.</p>',
             'home_countries' => 'BGD, KHM, HND, KEN, PAK',
@@ -62,6 +63,35 @@ class ED_Api {
         return is_array($last) ? $last : null;
     }
 
+    /** The market data of the currency report (/api/fx), cached like the page data, with the last good answer kept. */
+    public static function fx(bool $force = false): ?array {
+        if (defined('ED_FX_MOCK') && is_readable(ED_FX_MOCK)) return json_decode(file_get_contents(ED_FX_MOCK), true);     // the test bench
+        $key = 'ed_fx';
+        if (!$force) {
+            $cached = get_transient($key);
+            if (is_array($cached)) return $cached;
+        }
+        $s = self::settings();
+        $url = rtrim((string) $s['api_base'], '/') . '/api/fx?months=14';
+        $headers = ['Accept' => 'application/json'];
+        if (!empty($s['api_key'])) $headers['x-api-key'] = $s['api_key'];
+        $r = wp_remote_get($url, ['timeout' => 25, 'headers' => $headers]);
+        $data = null;
+        if (!is_wp_error($r) && wp_remote_retrieve_response_code($r) === 200) {
+            $data = json_decode(wp_remote_retrieve_body($r), true);
+            if (!is_array($data) || empty($data['currencies'])) $data = null;
+        } else {
+            self::log('fetch fx: ' . (is_wp_error($r) ? $r->get_error_message() : 'HTTP ' . wp_remote_retrieve_response_code($r)));
+        }
+        if ($data) {
+            set_transient($key, $data, max(1, (int) self::setting('cache_minutes')) * MINUTE_IN_SECONDS);
+            update_option('ed_last_good_fx', $data, false);
+            return $data;
+        }
+        $last = get_option('ed_last_good_fx');
+        return is_array($last) ? $last : null;
+    }
+
     private static function fetch(string $iso): ?array {
         $s = self::settings();
         $url = rtrim((string) $s['api_base'], '/') . '/api/page-data?' . http_build_query(['country' => $iso, 'sector' => $s['sector']]);
@@ -91,6 +121,7 @@ class ED_Api {
         $like = $wpdb->esc_like('_transient_ed_pd_') . '%';
         $names = $wpdb->get_col($wpdb->prepare("SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s", $like));
         foreach ($names as $n) delete_transient(substr($n, strlen('_transient_')));
+        delete_transient('ed_fx');
     }
 
     public static function log(string $msg): void {

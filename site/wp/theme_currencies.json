@@ -1,11 +1,11 @@
 {
  "kind": "theme",
  "theme": "currencies",
- "countries": "PAK, BGD, KEN, HND, KHM",
+ "countries": "BGD, KHM, HND, KEN, PAK",
  "title": "The currencies",
- "subtitle": "Five currencies against one dollar: what the exchange rates do to sourcing costs",
- "meta": "Edition of 30 November 2026. Series to {series}, scores of 1 November in the country reports.",
+ "subtitle": "The dollar, the emerging currencies and the currencies of sourcing: what moved in the past weeks, and why",
+ "meta": "Edition of 30 November 2026. Market data to {fetched}.",
  "edition": "November 2026 edition",
  "slug": "currencies",
- "excerpt": "Four of the five currencies of apparel sourcing have stood still against the dollar for a year, and all five have become dearer in real terms. The Pakistani rupee is 1.5% stronger than a year ago, the taka, the shilling and the riel within 1.3% of where they were, the lempira 2.6% weaker on its managed band."
+ "excerpt": "The dollar rose more than 2% in November to a twenty-month high, as the market made a Federal Reserve rate rise on 9 December a near certainty and the doubts on the AI trade sent money into US bonds rather than out of them. The emerging currencies that live on carry and commodities paid for it: the Colombian peso lost about a tenth, the South African rand had its worst November since 2001 and the Indonesian rupiah fell to a record past 18,400 despite a fourth rate rise of the year."
 }

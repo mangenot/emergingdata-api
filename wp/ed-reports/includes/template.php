@@ -98,6 +98,7 @@ function ed_reports_title_block(WP_Post $post): string {
 
 /** The footer line of a report. */
 function ed_reports_footer_line(WP_Post $post): string {
-    $text = ED_Render::fill((string) ED_Api::setting('footer'));
+    $key = function_exists('ed_theme_is') && ed_theme_is($post->ID) ? 'theme_footer' : 'footer';
+    $text = ED_Render::fill((string) ED_Api::setting($key));
     return $text ? '<footer>' . esc_html($text) . '</footer>' : '';
 }

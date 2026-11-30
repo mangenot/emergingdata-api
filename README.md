@@ -32,6 +32,8 @@ With a terminal: `npm i -g vercel`, then in this folder `vercel` (creates the pr
     ET_API_KEY             an EmergingTextiles Sheets API key (api.emergingtextiles.com), used only by /api/global-run
     ET_API_BASE            optional: the ET Sheets API base, default https://api.emergingtextiles.com
     GCP_SA_KEY             the JSON key file of a Google service account with the BigQuery Job User role, pasted whole; used only by /api/unrest-run
+    OXR_APP_ID             the Open Exchange Rates app id, used only by /api/fx-run (the daily rates of the currency report)
+    FRED_API_KEY           a FRED API key (research.stlouisfed.org), used only by /api/fx-run
 
 ## Routes
 
@@ -67,6 +69,18 @@ With a terminal: `npm i -g vercel`, then in this folder `vercel` (creates the pr
                   POL_UNREST_SHARE). Default window: the last three months (the month before last becomes final,
                   the last month is refreshed, the current month is the month to date). Needs GCP_SA_KEY. Cron on
                   the 2nd at 04:00 UTC
+
+    /api/fx-run?key=<ED_RELAY_SECRET>[&from=2026-01-01&to=2026-03-31][&dry=1][&only=oxr,ecb,fred]
+                  loads the daily market series of the currency report into market_daily (sql/migration-2026-11-30-fx.sql):
+                  the rates per dollar of the forty currencies of the universe from Open Exchange Rates, the ECB reference
+                  rates of the six dollar index currencies (Frankfurter) and the dollar index computed from them (ICE
+                  formula), the Fed funds target, the 2 and 10-year Treasury yields, the VIX and the Fed's broad dollar
+                  index from FRED. Without dates: the last ten days (the daily catch-up); with from and to: a backfill
+                  window of at most 120 days (one Open Exchange Rates request per day). Cron every day at 04:40 UTC
+    /api/fx       the currency report's data: the dollar block and each currency with its latest rate, its moves over one
+                  week, one month, three months, the year to date and twelve months, its range of the year and its daily
+                  series over ?months= (default 14); ?codes=IDR,TRY limits the currencies. Needs the client key when
+                  ED_API_KEYS is set; cached half an hour at the edge
 
 ## Scoring
 

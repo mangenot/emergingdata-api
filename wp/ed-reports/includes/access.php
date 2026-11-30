@@ -45,11 +45,16 @@ function ed_access_freeze(int $post_id, bool $force = false): bool {
     $iso = strtoupper((string) get_post_meta($post_id, '_ed_iso', true));
     if (!$iso && !$theme) return false;
     $edition = (string) get_post_meta($post_id, '_ed_edition', true);
-    if (!$force && get_post_meta($post_id, '_ed_snapshot_edition', true) === $edition && get_post_meta($post_id, '_ed_snapshot', true)) return true;
+    $fx = $theme && ed_theme_uses_fx($post_id);
+    if (!$force && get_post_meta($post_id, '_ed_snapshot_edition', true) === $edition) {
+        $have = ed_access_snapshot($post_id);
+        if ($have && (!$fx || !empty($have['fx']))) return true;        // a currency report is frozen again until its market data are in the copy
+    }
     if ($theme) {
         $map = [];
         foreach (ed_theme_countries($post_id) as $c) { $d = ED_Api::page_data($c, true); if ($d) $map[$c] = $d; }
         $data = $map ? ['countries' => $map] : null;
+        if ($data && ed_theme_uses_fx($post_id)) $data['fx'] = ED_Api::fx(true);
     } else {
         $data = ED_Api::page_data($iso, true);
     }

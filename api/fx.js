@@ -33,7 +33,7 @@ function summarize(series, kind) {
     const base = at(series, d);
     out[k] = kind === 'rate' ? diff(last, base) : pct(last, base);
   }
-  const win = series.slice(-260);
+  const win = series.filter(p => p[0] > points.y1);      // the range of the last twelve months
   out.high = Math.max(...win.map(p => p[1])); out.low = Math.min(...win.map(p => p[1]));
   return out;
 }

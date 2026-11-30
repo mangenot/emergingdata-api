@@ -32,7 +32,7 @@ function ed_theme_countries(int $post_id): array {
 }
 
 /** The merged data of a thematic report from a map iso => page data. */
-function ed_theme_merge(array $map, int $post_id): array {
+function ed_theme_merge(array $map, int $post_id, ?array $fx = null): array {
     $series = []; $indicators = []; $countries = []; $generated = ''; $bench = [];
     foreach ($map as $iso => $d) {
         if (!$d) continue;
@@ -43,15 +43,21 @@ function ed_theme_merge(array $map, int $post_id): array {
         if (($d['generated'] ?? '') > $generated) $generated = $d['generated'];
         if (!$bench && !empty($d['bench'])) $bench = $d['bench'];
     }
+    if ($fx && !empty($fx['latest'])) $generated = $fx['latest'];     // the currency report is dated by its market data
     return ['kind' => 'theme', 'name' => get_the_title($post_id), 'generated' => $generated, 'countries' => $countries, 'series' => $series,
-            'indicators' => $indicators, 'bench' => $bench, 'scores' => null, 'facts' => [], 'currency' => '', 'fx_regime' => ''];
+            'indicators' => $indicators, 'bench' => $bench, 'scores' => null, 'facts' => [], 'currency' => '', 'fx_regime' => '', 'fx' => $fx];
 }
 
-/** The live data of a thematic report. */
+/** The live data of a thematic report: every country's page data, and the market data for the currency theme. */
 function ed_theme_data(int $post_id): array {
     $map = [];
     foreach (ed_theme_countries($post_id) as $iso) $map[$iso] = ED_Api::page_data($iso);
-    return ed_theme_merge($map, $post_id);
+    return ed_theme_merge($map, $post_id, ed_theme_uses_fx($post_id) ? ED_Api::fx() : null);
+}
+
+/** Whether a thematic report draws on the daily market data (the currency theme). */
+function ed_theme_uses_fx(int $post_id): bool {
+    return in_array(get_post_meta($post_id, '_ed_theme', true), ['currencies', 'currency', 'forex', 'fx'], true);
 }
 
 /** A country's data inside a thematic report. */
@@ -138,7 +144,7 @@ add_shortcode('ed_theme_country', function ($atts, $content = '') {
     $code = $c['currency'] ?: 'local currency';
     $out = '<section class="theme-country" id="c-' . esc_attr(strtolower($iso)) . '"><h3 class="block country"><i style="background:' . ed_home_color($iso) . '"></i>' . esc_html($c['name']) . ' <a class="more" href="' . esc_url(ed_home_report_url($iso)) . '">the report</a></h3>';
     $text = trim((string) $content);
-    if ($text !== '') $out .= '<p class="text">' . ED_Render::lines($text) . '</p>';
+    if ($text !== '') $out .= ED_Render::paras($text);
     if ($F && !preg_match('/dollari/i', (string) ($c['fx_regime'] ?? ''))) {
         $figs = ED_Calc::currency_tiles($F, $a['rate'], $a['rate_note']);
         foreach ($figs as &$f) if (!empty($f['code'])) $f['code'] = "$iso." . $f['code'];

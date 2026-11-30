@@ -267,3 +267,32 @@ body.admin-bar .ed-report section[id]{scroll-margin-top:88px}
 .ed-report h3.block.country i{display:inline-block;width:12px;height:12px;border-radius:2px;align-self:center}
 .ed-report h3.block.country .more{font-family:var(--font-body);font-size:.84rem;font-weight:400;margin-left:auto}
 .ed-report table.ed-strip.theme td.c small{display:block;font-family:var(--font-body);font-size:.76rem;font-weight:400;color:var(--faint)}
+
+/* the currency report: daily charts and the table of moves */
+.ed-report .charts.fx{display:grid;grid-template-columns:minmax(280px,860px);gap:18px;margin-top:14px}
+.ed-report .chart.fx .chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.ed-report .chart.fx .chart-head h4{font-family:var(--font-body);font-weight:600;font-size:1rem;margin:0}
+.ed-report .chart.fx .chart-head .last{font-size:.8rem;color:var(--muted);white-space:nowrap}
+.ed-report .chart.fx .chart-unit{font-size:.8rem;color:var(--muted);margin-top:4px}
+.ed-report .chart.fx .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;color:var(--muted);margin-top:6px}
+.ed-report .chart.fx .legend i{display:inline-block;width:12px;height:3px;border:0;border-radius:2px;vertical-align:middle;margin-right:5px}
+.ed-report .chart.fx .chart-body{position:relative;margin-top:6px}
+.ed-report .chart.fx svg{width:100%;height:auto;display:block;overflow:visible}
+.ed-report .chart.fx .grid{stroke:var(--grid);stroke-width:1} .ed-report .chart.fx .axis{stroke:var(--line);stroke-width:1} .ed-report .chart.fx .axis.base{stroke:var(--faint)}
+.ed-report .chart.fx .tick,.ed-report .chart.fx .xl{font-family:var(--font-body);font-size:10.5px;fill:var(--faint)}
+.ed-report .chart.fx .tick{text-anchor:end} .ed-report .chart.fx .xl{text-anchor:middle}
+.ed-report .chart.fx .l{fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.ed-report .chart.fx .end{stroke:var(--surface);stroke-width:1.5}
+.ed-report .chart.fx .endl{font-family:var(--font-body);font-size:11px;fill:var(--fg);font-weight:600}
+.ed-report .chart.fx .cross{stroke:var(--faint);stroke-dasharray:3 3}
+.ed-report .chart.fx .tip{position:absolute;top:6px;display:none;background:var(--fg);color:var(--surface);font-size:.78rem;line-height:1.35;padding:6px 9px;border-radius:4px;pointer-events:none;white-space:nowrap;z-index:5}
+.ed-report table.ed-strip.fx td.c{font-family:var(--font-body);font-size:.95rem;font-weight:400}
+.ed-report table.ed-strip.fx td.c b{font-family:var(--font-head);font-size:1.02rem;margin-right:6px}
+.ed-report table.ed-strip.fx td{padding-top:7px;padding-bottom:7px}
+.ed-report table.ed-strip.fx td.c small.tag{display:inline-block;font-size:.68rem;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:0 5px;margin-left:6px;vertical-align:middle;line-height:1.5}
+.ed-report table.ed-strip.fx td small:not(.tag){display:block;font-size:.74rem;color:var(--faint)}
+.ed-report table.ed-strip.fx td .num{font-weight:600}
+.ed-report .fx-currency{margin-top:34px}
+.ed-report .fx-currency h3.country .code{font-family:var(--font-body);font-size:.84rem;font-weight:400;color:var(--muted);margin-left:auto}
+.ed-report .fig .v .dir{font-size:.7em;vertical-align:middle}
+@media print{.ed-report .charts.fx{grid-template-columns:1fr}}
