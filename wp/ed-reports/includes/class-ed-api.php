@@ -26,6 +26,7 @@ class ED_Api {
             'paywall'       => '<p>This report is for subscribers. Your account has no active subscription: <a href="{home}subscribe/">see the subscription</a>.</p>',
             'paywall_out'   => '<p>This report is for subscribers. <a href="{login}">Log in</a> if you have an account, or <a href="{home}subscribe/">see the subscription</a>.</p>',
             'home_countries' => 'BGD, KHM, HND, KEN, PAK',
+            'live_levels'   => '2, 3',
             'site_footer'   => 'EmergingData, by <a href="https://emergingtextiles.com">EmergingTextiles.com</a> &middot; <a href="{home}methodology/">Methodology</a> &middot; <a href="{home}legal-notice/">Legal notice</a> &middot; <a href="{home}privacy/">Privacy</a> &middot; &copy; {year} EmergingTextiles.com SARL',
             'show_print'    => 1,
             'fold'          => 1,

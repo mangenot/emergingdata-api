@@ -73,6 +73,16 @@ body.ed-site{background:var(--bg);color:var(--fg);font-family:var(--font-body);f
 .ed-site .ed-offer .act{text-align:right}
 @media (max-width:860px){.ed-site .ed-three{grid-template-columns:1fr}.ed-site .ed-offer{grid-template-columns:1fr}.ed-site .ed-offer .act{text-align:left}}
 
+/* the three subscriptions */
+.ed-site .ed-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:16px 0 0;max-width:none}
+.ed-site .ed-tier{border:1px solid var(--line);border-radius:6px;padding:22px 24px 20px;display:flex;flex-direction:column;gap:8px;background:var(--tint);min-width:0}
+.ed-site .ed-tier h3{font-size:1.35rem;margin:0}
+.ed-site .ed-tier .price{font-family:var(--font-head);font-size:1.6rem;font-weight:600;color:var(--fg);margin:0;line-height:1.1}
+.ed-site .ed-tier .price small{font-family:var(--font-body);font-size:.86rem;font-weight:400;color:var(--muted);margin-left:8px}
+.ed-site .ed-tier p{margin:0;color:var(--muted);font-size:.97rem}
+.ed-site .ed-tier .act{margin-top:auto;padding-top:8px}
+@media (max-width:900px){.ed-site .ed-tiers{grid-template-columns:1fr}}
+
 /* the list of reports (home page and reports index) */
 .ed-site .ed-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin:18px 0 8px;max-width:none}
 .ed-site .ed-card{border:1px solid var(--line);border-radius:6px;padding:20px 22px 18px;display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -172,8 +182,18 @@ body.ed-site{background:var(--bg);color:var(--fg);font-family:var(--font-body);f
 .ed-site .ed-card .sc b{color:var(--fg)}
 @media (max-width:900px){.ed-site .ed-hero-in{grid-template-columns:1fr}.ed-site .ed-changed .two{grid-template-columns:1fr}}
 
+/* a locked report: the excerpt reads as the standfirst, PMPro's card without its second login line */
+.ed-site .ed-report .ed-body>p{font-family:var(--font-head);font-size:1.08rem;line-height:1.5;margin:18px 0 0;max-width:90ch}
+.ed-site .ed-report .pmpro_card{margin-top:22px}
+.ed-site .ed-report .pmpro_card_actions{display:none}
+
 @media print{
   .ed-site .site-header,.ed-site .site-footer,.ed-site .menu-toggle,.ed-site .ed-hero-band{display:none!important}
+  .ed-site .scroll{overflow:visible}
+  .ed-site table.ed-strip{font-size:10.5px}
+  .ed-site .ed-strip th{white-space:normal;padding:4px 6px 4px 0}
+  .ed-site .ed-strip td{padding:6px 6px 6px 0}
+  .ed-site .ed-strip td.c{font-size:12px}
   .ed-site .ed-report .mast .wordmark{display:inline}
   .ed-site.one-container .container{padding:0}
 }

@@ -32,7 +32,12 @@ class ED_Render {
         self::$section_n = 0;
         $iso = get_post_meta($post_id, '_ed_iso', true);
         if ($iso) {
-            self::$data = ED_Api::page_data($iso);
+            $frozen = null;
+            if (function_exists('ed_access_tier') && ed_access_tier($post_id) === 'context') {       // the figures of the edition day
+                $frozen = ed_access_snapshot($post_id);
+                if (!$frozen && ed_access_freeze($post_id)) $frozen = ed_access_snapshot($post_id);
+            }
+            self::$data = $frozen ?: ED_Api::page_data($iso);
             if (self::$data) {
                 $S = self::$data['series'] ?? [];
                 if (!empty(self::$data['fx_real'])) $S['FX_REAL'] = self::$data['fx_real'];

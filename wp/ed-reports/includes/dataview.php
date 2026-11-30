@@ -11,8 +11,9 @@ if (!defined('ABSPATH')) exit;
 function ed_reports_view(): string {
     $q = get_query_var('ed_view');
     if ($q === '' || $q === null) $q = isset($_GET['view']) ? sanitize_key($_GET['view']) : '';
-    if ($q === 'report' || $q === 'data') return $q;
-    return ED_Api::setting('default_view') === 'report' ? 'report' : 'data';
+    $view = ($q === 'report' || $q === 'data') ? $q : (ED_Api::setting('default_view') === 'report' ? 'report' : 'data');
+    if (is_singular('country_report') && function_exists('ed_access_view')) $view = ed_access_view(get_queried_object_id(), $view);
+    return $view;
 }
 
 /** The address of a report in one view. */

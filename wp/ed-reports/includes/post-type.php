@@ -73,6 +73,9 @@ function ed_reports_meta_box(WP_Post $post): void {
     $data = $iso ? ED_Api::page_data($iso) : null;
     if ($iso) {
         echo '<p class="description">API: ' . ($data ? 'data of ' . esc_html(substr($data['generated'] ?? '', 0, 16)) . ' UTC, ' . count($data['series'] ?? []) . ' series' : 'no data for this code') . '</p>';
+        $frozen = get_post_meta($post->ID, '_ed_snapshot_date', true);
+        $url = wp_nonce_url(admin_url('admin-post.php?action=ed_freeze&post=' . $post->ID), 'ed_freeze_' . $post->ID);
+        echo '<p class="description">Frozen edition (Context readers): ' . ($frozen ? 'figures of ' . esc_html($frozen) . ' for the ' . esc_html(get_post_meta($post->ID, '_ed_snapshot_edition', true) ?: 'edition') : 'none yet; frozen at publication') . '. <a href="' . esc_url($url) . '">Freeze with today\'s figures</a></p>';
     }
 }
 

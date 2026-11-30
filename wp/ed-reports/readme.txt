@@ -3,7 +3,7 @@ Contributors: emergingtextiles
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.4.1
+Stable tag: 1.5.0
 License: Proprietary
 
 Country reports for EmergingData: the text is written in the editor with shortcodes; the figures, tiles, charts, benchmark table and scores are filled from the EmergingData API when the page is displayed.
@@ -13,7 +13,7 @@ Country reports for EmergingData: the text is written in the editor with shortco
 1. Settings > ED Reports: the API base (https://emergingdata-api.vercel.app), the client key if the API requires one, the cache (minutes), and the texts shared by every report (the global block, the benchmark note, the scores line, the method points, the footer).
 2. Country reports > Add report: the title is the country name; in the Report box, the country code (HND), the subtitle, the edition and the series line. The text goes in the editor (Text tab), with the shortcodes below. The classic editor is used for this post type, and nothing in the content is rewritten (no automatic paragraphs, no typographic quotes).
 3. The page: two views at one address. The data view (default) shows the selected data, the overview excerpt, each section with its lead, a few paragraphs, the updates, the figures as a table, the charts and the risks, then what changed, the explorer, the benchmark and the scores; the report view (/report/ after the address) is the full text as printed. The plugin's template wraps the report in the theme's header and footer, without sidebar. The report's stylesheet and script are the ones of the prototype pages, scoped to the report. A Print button prints the report on A4 (light palette, nothing split across pages).
-4. Access: when Paid Memberships Pro is active, its rule for the post decides who sees the body of the report; the figures sent to the browser (series, scores, benchmark) follow the same rule. Editors always see everything.
+4. Access: when Paid Memberships Pro is active, every report needs an active level. The levels listed under "Levels with daily data" get both views with the figures of the day; any other level gets the report view with the figures frozen at publication (stored with the report; "Freeze with today's figures" in the report box renews them). The figures sent to the browser follow the same rule. Editors always see everything.
 5. Data: one API call per country (/api/page-data), cached for the number of minutes set; the last good answer is kept and used if the API does not answer. "Clear the API cache" on the settings page forces a new call.
 
 The computed parts use the same rules as the prototype pages: a tile with a code shows the change on the month and the direction over three and twelve months (rates in points with a 0.15 point threshold, levels in per cent with 1%); the currency block shows the rate, the nominal and real twelve-month moves and the wage in dollars; the trade section opens with the import cost in local currency and the export cost in dollars, and its first update line says the same in words; the benchmark table lists every scored country ordered by cost pressure; the scores table shows the engine's section scores with a line of its inputs.
@@ -81,6 +81,9 @@ The computed parts use the same rules as the prototype pages: a tile with a code
 Placeholders filled from the API in the series line, the footer and the ledes: {series} (date and number of series), {fetched}, {name}, {score_date}, {score_month}.
 
 == Changelog ==
+
+= 1.5.0 =
+Three subscriptions. Readers of the levels listed in the setting "Levels with daily data" (Monitoring, Integrating) get both views with the figures of the day; readers of any other level (Context) get the report view only, with the figures frozen at publication: the plugin stores the API data with the report when it is published or when its edition changes (the publishing script included), and the report box offers "Freeze with today's figures". The data view link of a Context reader leads to the Subscribe page. Also: the excerpt above the lock message in the standfirst's type, PMPro's second login line removed, the home page table printed whole.
 
 = 1.4.1 =
 Paid Memberships Pro: every report requires an active membership, without a box to tick on each report; the "Log in" menu item goes to PMPro's login page and reads "My account" once logged in; the texts shown in place of a locked report come from the settings (visitor, and logged-in reader without a subscription).
