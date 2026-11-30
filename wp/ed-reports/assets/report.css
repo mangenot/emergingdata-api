@@ -202,8 +202,12 @@ body.admin-bar .ed-report section[id]{scroll-margin-top:88px}
 .ed-report footer{margin-top:40px;padding-top:12px;border-top:1px solid var(--line);font-size:.82rem;color:var(--faint)}
 
 /* the masthead button and the list of reports */
-.ed-report .print{font:inherit;font-size:.8rem;color:var(--accent-ink);background:none;border:1px solid var(--line);border-radius:4px;padding:1px 8px;margin-left:10px;cursor:pointer;vertical-align:baseline}
-.ed-report .print:hover{border-color:var(--accent-ink)}
+.ed-report .print{font:inherit;font-size:.86rem;font-weight:600;color:var(--on-dark);background:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:3px 12px;margin-left:12px;cursor:pointer;vertical-align:middle;line-height:1.5}
+.ed-report .print:hover{background:var(--accent-deep,#0b4654);border-color:var(--accent-deep,#0b4654);color:var(--on-dark)}
+/* the view switch, in both views */
+.ed-report .switch{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;font-size:.86rem;margin-right:12px;vertical-align:middle;line-height:1.5}
+.ed-report .switch a,.ed-report .switch span{padding:3px 12px;text-decoration:none;color:var(--accent-ink)}
+.ed-report .switch .on{background:var(--accent);color:var(--on-dark)}
 .ed-archive .list{margin-top:24px}
 .ed-archive .item{border-top:1px solid var(--line);padding:16px 0}
 .ed-archive .item h2{font-size:1.4rem}
@@ -248,7 +252,7 @@ body.admin-bar .ed-report section[id]{scroll-margin-top:88px}
   .ed-report .chip,.ed-report .pill,.ed-report .tag,.ed-report .draft,.ed-report .todo,.ed-report tr.me td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .ed-report a{text-decoration:none;color:inherit}
   .ed-report footer{break-before:avoid}
-  .ed-report .print{display:none}
+  .ed-report .print,.ed-report .switch{display:none}
   .site-header,.site-footer,.main-navigation,.mobile-menu-control-wrapper,#wpadminbar,.ed-report .ed-locked{display:none!important}
   .site-content,.content-area,.inside-article,.site-main{padding:0!important;margin:0!important;max-width:none!important}
 }

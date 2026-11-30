@@ -2,9 +2,6 @@
    the updates in two columns, the figures as a table, the charts in two columns and the risks; then what changed, the
    explorer, the benchmark and the scores. Scoped to .ed-report.ed-data; the palette and type come from report.css. */
 .ed-report.ed-data .page{max-width:1160px}
-.ed-report.ed-data .switch{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;font-size:.86rem;margin-right:12px;vertical-align:middle}
-.ed-report .switch a,.ed-report .switch span{padding:3px 12px;text-decoration:none;color:var(--accent-ink)}
-.ed-report .switch .on{background:var(--accent);color:var(--on-dark)}
 .ed-report.ed-data .label{font-size:.86rem;letter-spacing:.07em;text-transform:uppercase;color:var(--fg);font-weight:700;display:block}
 
 /* selected data */

@@ -3,7 +3,7 @@ Contributors: emergingtextiles
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 License: Proprietary
 
 Country reports for EmergingData: the text is written in the editor with shortcodes; the figures, tiles, charts, benchmark table and scores are filled from the EmergingData API when the page is displayed.
@@ -81,6 +81,9 @@ The computed parts use the same rules as the prototype pages: a tile with a code
 Placeholders filled from the API in the series line, the footer and the ledes: {series} (date and number of series), {fetched}, {name}, {score_date}, {score_month}.
 
 == Changelog ==
+
+= 1.5.1 =
+The Print button in the accent colour; the view switch styled in the report view as in the data view.
 
 = 1.5.0 =
 Three subscriptions. Readers of the levels listed in the setting "Levels with daily data" (Monitoring, Integrating) get both views with the figures of the day; readers of any other level (Context) get the report view only, with the figures frozen at publication: the plugin stores the API data with the report when it is published or when its edition changes (the publishing script included), and the report box offers "Freeze with today's figures". The data view link of a Context reader leads to the Subscribe page. Also: the excerpt above the lock message in the standfirst's type, PMPro's second login line removed, the home page table printed whole.
