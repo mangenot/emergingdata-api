@@ -2,7 +2,8 @@
 // The data of the currency report, from market_daily: the dollar (the DXY index, the Fed's broad index, the Fed funds
 // target, the 2 and 10-year yields, the VIX) and the emerging currencies of the universe, each with its latest value,
 // its moves over one week, one month, three months, the year to date and twelve months, and its daily series over
-// the window. A move of a currency is the change of its rate per dollar: positive means weaker against the dollar.
+// the window. A move of a currency is the change of its value against the dollar (the inverse of its rate): positive
+// means stronger against the dollar, as the press and the central banks quote it.
 import { sbAll, authorized, fail } from './_lib.js';
 import { UNIVERSE } from './fx-run.js';
 
@@ -22,6 +23,8 @@ function at(series, date) {
   return best;
 }
 function pct(a, b) { return a && b && b[1] ? Math.round((a[1] / b[1] - 1) * 10000) / 100 : null; }
+// a currency: the change of its value against the dollar, i.e. of the inverse of its rate per dollar (positive = stronger)
+function value(a, b) { return a && b && a[1] ? Math.round((b[1] / a[1] - 1) * 10000) / 100 : null; }
 function diff(a, b) { return a && b ? Math.round((a[1] - b[1]) * 100) / 100 : null; }
 
 function summarize(series, kind) {
@@ -31,7 +34,7 @@ function summarize(series, kind) {
   const out = { latest: last[1], date };
   for (const [k, d] of Object.entries(points)) {
     const base = at(series, d);
-    out[k] = kind === 'rate' ? diff(last, base) : pct(last, base);
+    out[k] = kind === 'rate' ? diff(last, base) : (kind === 'value' ? value(last, base) : pct(last, base));
   }
   const win = series.filter(p => p[0] > points.y1);      // the range of the last twelve months
   out.high = Math.max(...win.map(p => p[1])); out.low = Math.min(...win.map(p => p[1]));
@@ -59,11 +62,11 @@ export default async function handler(req, res) {
       if (want.length && !want.includes(cur)) continue;
       const s = by[`FX:${cur}`] || [];
       if (!s.length) continue;
-      currencies[cur] = { name, group, ...summarize(s, 'pct'), series: s };
+      currencies[cur] = { name, group, ...summarize(s, 'value'), series: s };
     }
     const latest = Math.max(0, ...Object.values(currencies).map(c => +c.date.replace(/-/g, '')), ...Object.values(dollar).map(c => +c.date.replace(/-/g, '')));
     res.setHeader('Cache-Control', 's-maxage=1800, stale-while-revalidate=86400');
-    return res.status(200).json({ generated: new Date().toISOString(), from, latest: latest ? String(latest).replace(/(\d{4})(\d{2})(\d{2})/, '$1-$2-$3') : null, dollar, currencies, note: 'currency moves are changes of the rate per dollar: positive = weaker against the dollar; yields and the Fed target in points' });
+    return res.status(200).json({ generated: new Date().toISOString(), from, latest: latest ? String(latest).replace(/(\d{4})(\d{2})(\d{2})/, '$1-$2-$3') : null, dollar, currencies, note: 'latest, high, low and the series are rates per dollar; the moves of a currency are changes of its value against the dollar (positive = stronger); the dollar indices move as indices; yields and the Fed target in points' });
   } catch (e) {
     return fail(res, 502, e.message);
   }

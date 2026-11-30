@@ -2,10 +2,12 @@
 /**
  * The currency report: the forex market of the past weeks, from the daily market data of /api/fx (ED_Api::fx()).
  *   [ed_fx_dollar]                              the dollar block: index, Fed target, yields, VIX as tiles, two daily charts
- *   [ed_fx_table group="all|sourcing|market" sort="m1" limit="40"]   the table of the emerging currencies' moves
+ *   [ed_fx_table group="all|sourcing|market" sort="m1" order="losers|gainers" limit="40"]   the table of the moves
  *   [ed_fx_chart codes="IDR,COP,ZAR" months="3" index="1"]          one daily chart, one line per currency
  *   [ed_fx_currency code="IDR"]text[/ed_fx_currency]                one currency's block: text, tiles, its chart
- * A move is the change of the rate per dollar: positive means the currency weakened. The charts are drawn by fx.js
+ * A move of a currency is the change of its value against the dollar: positive means it strengthened. Its chart shows the
+ * rate per dollar on an inverted axis, so that the line falls when the currency weakens; a chart of several currencies
+ * rebases their values to 100. The charts are drawn by fx.js
  * from the JSON block #ed-fx-data (daily series), separately from the monthly charts of the country reports.
  */
 if (!defined('ABSPATH')) exit;
@@ -46,13 +48,12 @@ class ED_Fx {
     public static function block(): array { return ['CHARTS' => self::$charts, 'SERIES' => self::$series]; }
     public static function used(): bool { return (bool) self::$charts; }
 
-    /** A move as a cell: sign, colour (weaker = red), words. */
-    public static function move($v, string $unit = '%', bool $currency = true): string {
+    /** A move as a cell: sign, colour, arrow. A currency's move is the change of its value against the dollar: a gain is green, a loss red. */
+    public static function move($v, string $unit = '%'): string {
         if ($v === null) return '<span class="w">&ndash;</span>';
         $dir = abs($v) < ($unit === '%' ? 0.05 : 0.005) ? 'flat' : ($v > 0 ? 'up' : 'down');
-        $cls = $currency ? ($dir === 'up' ? 'down' : ($dir === 'down' ? 'up' : 'flat')) : $dir;     // for a currency, a rising rate per dollar is the bad direction
         $txt = $dir === 'flat' ? ED_Calc::fmt(0, $unit === '%' ? 1 : 2) . ($unit === '%' ? '%' : ' pts') : ED_Calc::signed($v, $unit === '%' ? 1 : 2, $unit === '%' ? '%' : ' pts');
-        return '<span class="dir ' . $cls . '">' . ED_Calc::ARROW[$dir] . '</span> <span class="num">' . $txt . '</span>';
+        return '<span class="dir ' . $dir . '">' . ED_Calc::ARROW[$dir] . '</span> <span class="num">' . $txt . '</span>';
     }
 
     /** up, down or flat for a trend label. */
@@ -97,12 +98,13 @@ add_shortcode('ed_fx_dollar', function ($atts) {
 // ---------------------------------------------------------------- the table of moves
 add_shortcode('ed_fx_table', function ($atts) {
     ed_sc_begin();
-    $a = shortcode_atts(['group' => 'all', 'sort' => 'm1', 'limit' => '40', 'title' => '', 'foot' => 'Rates per US dollar; a positive move is a weaker currency. Moves over one week, one month, three months, the year to date and twelve months to the latest date; the sourcing tag marks the currencies of the countries covered or to be covered.'], $atts, 'ed_fx_table');
+    $a = shortcode_atts(['group' => 'all', 'sort' => 'm1', 'order' => 'losers', 'limit' => '40', 'title' => '', 'foot' => 'Rates per US dollar; the moves are changes of the currency\'s value against the dollar, a loss in red, a gain in green, over one week, one month, three months, the year to date and twelve months to the latest date. The sourcing tag marks the currencies of the countries covered or to be covered.'], $atts, 'ed_fx_table');
     $D = ED_Fx::data();
     if (!$D || empty($D['currencies'])) return '<p class="small">The market data are not available at the moment.</p>';
     $rows = array_filter($D['currencies'], fn($c) => $a['group'] === 'all' || ($c['group'] ?? '') === $a['group']);
     $key = in_array($a['sort'], ['w1', 'm1', 'm3', 'ytd', 'y1'], true) ? $a['sort'] : 'm1';
-    uasort($rows, fn($x, $y) => (($y[$key] ?? -999) <=> ($x[$key] ?? -999)));
+    $losers = $a['order'] !== 'gainers';
+    uasort($rows, fn($x, $y) => $losers ? (($x[$key] ?? 999) <=> ($y[$key] ?? 999)) : (($y[$key] ?? -999) <=> ($x[$key] ?? -999)));
     $rows = array_slice($rows, 0, max(1, (int) $a['limit']), true);
     $dates = array_unique(array_map(fn($c) => $c['date'] ?? '', $rows));
     $one = count($dates) === 1;
@@ -132,7 +134,7 @@ add_shortcode('ed_fx_chart', function ($atts) {
     }
     if (!$series) return '';
     $index = $a['index'] === '1';
-    return ED_Fx::chart(['title' => $a['title'] ?: ($index ? 'Rates per dollar, rebased' : 'Rates per dollar'), 'unit' => $a['unit'] ?: ($index ? 'index = 100 at the start of the window; a rise is a weaker currency' : 'local currency per US dollar'), 'decimals' => (int) $a['decimals'], 'months' => (int) $a['months'], 'index' => $index, 'series' => $series]);
+    return ED_Fx::chart(['title' => $a['title'] ?: ($index ? 'Value against the dollar, rebased' : 'Rates per dollar'), 'unit' => $a['unit'] ?: ($index ? 'value against the US dollar, index = 100 at the start of the window; a rise is a stronger currency' : 'local currency per US dollar, axis inverted: a fall is a weaker currency'), 'decimals' => (int) $a['decimals'], 'months' => (int) $a['months'], 'index' => $index, 'value' => $index, 'invert' => !$index, 'series' => $series]);
 });
 
 // ---------------------------------------------------------------- one currency
@@ -147,12 +149,13 @@ add_shortcode('ed_fx_currency', function ($atts, $content = '') {
     if ($text !== '') $out .= ED_Render::paras($text);
     $tiles = [
         ['label' => 'Rate per dollar', 'value' => ED_Fx::fmt_rate($c['latest']), 'note' => esc_html(ED_Calc::date_label($c['date']) . '; range of the year ' . ED_Fx::fmt_rate($c['low']) . ' to ' . ED_Fx::fmt_rate($c['high']))],
-        ['label' => 'One week', 'value' => ED_Fx::move($c['w1'] ?? null), 'note' => $c['w1'] === null ? '' : ($c['w1'] > 0 ? 'weaker' : 'stronger') . ' against the dollar'],
-        ['label' => 'One month', 'value' => ED_Fx::move($c['m1'] ?? null), 'note' => $c['m1'] === null ? '' : ($c['m1'] > 0 ? 'weaker' : 'stronger') . ' against the dollar'],
+        ['label' => 'One week', 'value' => ED_Fx::move($c['w1'] ?? null), 'note' => $c['w1'] === null ? '' : (abs($c['w1']) < 0.05 ? 'unchanged' : ($c['w1'] > 0 ? 'stronger' : 'weaker')) . ' against the dollar'],
+        ['label' => 'One month', 'value' => ED_Fx::move($c['m1'] ?? null), 'note' => $c['m1'] === null ? '' : (abs($c['m1']) < 0.05 ? 'unchanged' : ($c['m1'] > 0 ? 'stronger' : 'weaker')) . ' against the dollar'],
         ['label' => 'Year to date', 'value' => ED_Fx::move($c['ytd'] ?? null), 'note' => esc_html('twelve months: ' . ($c['y1'] === null ? '–' : ED_Calc::signed($c['y1'], 1, '%')))],
     ];
     $out .= '<div class="figs">' . implode('', array_map([ED_Render::class, 'fig_html'], $tiles)) . '</div>';
-    $out .= ED_Fx::chart(['title' => $c['name'] . ' per dollar', 'unit' => 'daily, ' . esc_html($code) . ' per USD; a rise is a weaker ' . esc_html(strtolower(preg_replace('/^\S+\s/', '', $c['name']))), 'decimals' => $c['latest'] >= 1000 ? 0 : 2, 'months' => (int) $a['months'], 'series' => [['code' => "FX:$code", 'name' => $c['name'], 'color' => ED_FX_COLORS[0]]]]);
+    $short = strtolower(preg_replace('/^\S+\s/', '', $c['name']));
+    $out .= ED_Fx::chart(['title' => $c['name'] . ' against the dollar', 'unit' => 'daily, ' . esc_html($code) . ' per USD on an inverted axis: a fall is a weaker ' . esc_html($short) . ', a rise a stronger one', 'decimals' => $c['latest'] >= 1000 ? 0 : 2, 'months' => (int) $a['months'], 'invert' => true, 'series' => [['code' => "FX:$code", 'name' => $c['name'], 'color' => ED_FX_COLORS[0]]]]);
     return $out . '</section>';
 });
 
