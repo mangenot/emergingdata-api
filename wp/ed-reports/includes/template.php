@@ -82,9 +82,10 @@ function ed_reports_title_block(WP_Post $post): string {
     $edition = get_post_meta($post->ID, '_ed_edition', true) ?: $s['edition'];
     $sub = get_post_meta($post->ID, '_ed_subtitle', true);
     $meta = ED_Render::fill((string) get_post_meta($post->ID, '_ed_meta', true));
-    $switch = '<span class="switch">' . ($view === 'data' ? '<span class="on">Data view</span>' : '<a href="' . esc_url(ed_reports_view_url($post, 'data')) . '">Data view</a>')
+    $theme = function_exists('ed_theme_is') && ed_theme_is($post->ID);
+    $switch = $theme ? '' : '<span class="switch">' . ($view === 'data' ? '<span class="on">Data view</span>' : '<a href="' . esc_url(ed_reports_view_url($post, 'data')) . '">Data view</a>')
             . ($view === 'report' ? '<span class="on">Report view</span>' : '<a href="' . esc_url(ed_reports_view_url($post, 'report')) . '">Report view</a>') . '</span>';
-    $out = '<header class="mast"><div class="brand"><span class="wordmark">EmergingData</span><span>Country report</span></div>';
+    $out = '<header class="mast"><div class="brand"><span class="wordmark">EmergingData</span><span>' . ($theme ? 'Thematic report' : 'Country report') . '</span></div>';
     $out .= '<div class="edition">' . $switch . esc_html($edition) . ($s['show_print'] && $view === 'report' ? ' <button type="button" class="print" onclick="window.print()">Print</button>' : '') . '</div></header>';
     $out .= '<section class="title"><h1>' . esc_html(get_the_title($post)) . '</h1>';
     if ($sub) $out .= '<p class="sub">' . esc_html($sub) . '</p>';

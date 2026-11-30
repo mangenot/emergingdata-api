@@ -56,7 +56,7 @@
   function mIndex(ym) { var y = +ym.slice(0, 4), m = +ym.slice(5, 7); return (y - BASE) * 12 + (m - 1); }
   function monthLabel(i) { return MONTHS[((i % 12) + 12) % 12] + ' ' + (BASE + Math.floor(i / 12)); }
   var NX = mIndex(END_YEAR + '-12') + 1;
-  var W = 360, H = 190, PR = 46, PT = 10, PB = 24;
+  var W0 = 360, H0 = 190, PR = 46, PT = 10, PB = 24, W = W0, H = H0;
   function niceStep(range, n) { var raw = range / n, p = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), f = raw / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p; }
 
   function points(code, scale) {
@@ -69,12 +69,14 @@
 
   function chart(container, spec, opt) {
     opt = opt || {};
+    W = spec.wide ? 760 : W0; H = spec.wide ? 300 : H0;      // a wide chart keeps the type size of the others
     var series = [];
     (spec.series || []).forEach(function (s, k) { var p = s.pts || points(s.code, s.scale || 1); if (p && p.length) series.push({ name: s.name, pts: p, color: s.color || null, k: k }); });
     if (!series.length) return;
     var endI = 0; series.forEach(function (s) { endI = Math.max(endI, s.pts[s.pts.length - 1].i); });
-    var months = opt.months || 0;
+    var months = opt.months || spec.months || 0;
     if (months) series = series.map(function (s) { return { name: s.name, color: s.color, k: s.k, pts: s.pts.filter(function (p) { return p.i > endI - months; }) }; }).filter(function (s) { return s.pts.length; });
+    if (spec.index) series = series.map(function (s) { var b = s.pts[0].v || 1; return { name: s.name, color: s.color, k: s.k, pts: s.pts.map(function (p) { return { i: p.i, v: p.v / b * 100 }; }) }; });
     var all = [], first = NX; series.forEach(function (s) { s.pts.forEach(function (p) { all.push(p.v); if (p.i < first) first = p.i; }); });
     var X0 = months ? endI - months + 1 : Math.max(0, Math.floor(first / 12) * 12), NXc = months ? endI + 1 : NX, span = NXc - X0;
     var min = Math.min.apply(null, all), max = Math.max.apply(null, all);

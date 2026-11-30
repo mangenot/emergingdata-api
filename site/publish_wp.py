@@ -62,10 +62,12 @@ def whoami():
 
 
 def push(iso, publish, excerpts_only=False):
-    f = json.load(open(os.path.join(WP, f'{iso.lower()}.json'), encoding='utf-8'))
-    content = open(os.path.join(WP, f'{iso.lower()}.txt'), encoding='utf-8').read()
+    name = iso.lower()      # a country code, or theme_<name> for a thematic report
+    f = json.load(open(os.path.join(WP, f'{name}.json'), encoding='utf-8'))
+    content = open(os.path.join(WP, f'{name}.txt'), encoding='utf-8').read()
     body = dict(title=f['title'], slug=f['slug'], content=content, excerpt=f.get('excerpt', ''),
-                meta={'_ed_iso': f['iso'], '_ed_subtitle': f['subtitle'], '_ed_meta': f['meta'], '_ed_edition': f['edition']})
+                meta={'_ed_iso': f.get('iso', ''), '_ed_subtitle': f['subtitle'], '_ed_meta': f['meta'], '_ed_edition': f['edition'],
+                      '_ed_kind': f.get('kind', 'country'), '_ed_theme': f.get('theme', ''), '_ed_countries': f.get('countries', '')})
     existing = call('GET', 'country-reports', slug=f['slug'], status='publish,draft,pending,private', context='edit')
     if existing and excerpts_only:      # the excerpt alone: the text edited on the site is left untouched
         r = call('POST', f"country-reports/{existing[0]['id']}", dict(excerpt=body['excerpt']))
@@ -91,4 +93,4 @@ if __name__ == '__main__':
         raise SystemExit('WP_URL, WP_USER and WP_APP_PASSWORD must be set in the environment')
     whoami()
     for iso in (args or ['BGD', 'HND', 'KEN', 'KHM', 'PAK']):
-        push(iso.upper(), publish, excerpts_only)
+        push(iso, publish, excerpts_only)

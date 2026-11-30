@@ -3,7 +3,7 @@ Contributors: emergingtextiles
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.5.2
+Stable tag: 1.6.0
 License: Proprietary
 
 Country reports for EmergingData: the text is written in the editor with shortcodes; the figures, tiles, charts, benchmark table and scores are filled from the EmergingData API when the page is displayed.
@@ -24,6 +24,10 @@ The computed parts use the same rules as the prototype pages: a tile with a code
 [ed_home_hero]...[/ed_home_hero]            home page: the opening band with the text written in the page and the currencies chart
 [ed_home_strip]                             home page: the figures of the morning (title, lede, foot to replace the texts)
 [ed_home_changed]                           home page: the latest releases across the countries (items="14")
+[ed_themes_index title="Thematic reports"]  the latest thematic reports, as cards
+[ed_theme_table]                            thematic report: the cross-country currency table (title, foot)
+[ed_theme_chart code="FX_REAL" index="1" months="36" title="..." unit="..." decimals="0"]   one wide chart, one line per country
+[ed_theme_country iso="BGD" rate="124.3" rate_note="..."]one sentence per line[/ed_theme_country]   one country's block
 
 [ed_overview date="21 November 2026"]
   [ed_standfirst]The summary in bold.[/ed_standfirst]
@@ -81,6 +85,9 @@ The computed parts use the same rules as the prototype pages: a tile with a code
 Placeholders filled from the API in the series line, the footer and the ledes: {series} (date and number of series), {fetched}, {name}, {score_date}, {score_month}.
 
 == Changelog ==
+
+= 1.6.0 =
+Thematic reports: a report on one theme across the countries covered, in the same post type with Kind = theme, a theme code and its list of countries. The data of every country are loaded together, live or frozen with the report for Context readers. Three shortcodes: [ed_theme_table] (the cross-country currency table), [ed_theme_chart code="FX_REAL" index="1" months="36"] (one wide chart, one line per country, rebased to 100 when index="1"), [ed_theme_country iso="BGD"]text[/ed_theme_country] (one country's text, currency tiles and two charts). [ed_themes_index] lists the thematic reports (home page, reports index). A thematic report has the report view only. The publishing script converts specs/theme_<name>.py and pushes theme_<name>.
 
 = 1.5.2 =
 Context readers get both views, on the frozen figures (the comparisons of the explorer use the frozen figures of the other reports too).

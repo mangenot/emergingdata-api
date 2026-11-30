@@ -41,11 +41,18 @@ function ed_access_snapshot_of(string $iso): ?array {
 // ---------------------------------------------------------------- the frozen edition
 /** Fetch the figures of the day and store them with the report, keyed by its edition. */
 function ed_access_freeze(int $post_id, bool $force = false): bool {
+    $theme = function_exists('ed_theme_is') && ed_theme_is($post_id);
     $iso = strtoupper((string) get_post_meta($post_id, '_ed_iso', true));
-    if (!$iso) return false;
+    if (!$iso && !$theme) return false;
     $edition = (string) get_post_meta($post_id, '_ed_edition', true);
     if (!$force && get_post_meta($post_id, '_ed_snapshot_edition', true) === $edition && get_post_meta($post_id, '_ed_snapshot', true)) return true;
-    $data = ED_Api::page_data($iso, true);
+    if ($theme) {
+        $map = [];
+        foreach (ed_theme_countries($post_id) as $c) { $d = ED_Api::page_data($c, true); if ($d) $map[$c] = $d; }
+        $data = $map ? ['countries' => $map] : null;
+    } else {
+        $data = ED_Api::page_data($iso, true);
+    }
     if (!$data) return false;
     update_post_meta($post_id, '_ed_snapshot', wp_json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
     update_post_meta($post_id, '_ed_snapshot_edition', $edition);

@@ -4,7 +4,7 @@ its shortcodes in wp/<iso>.txt and the report fields (title, subtitle, series li
 wp/<iso>.json. The computed parts (tiles' trends, currency block, trade tiles, charts, benchmark, scores) are not
 converted: the plugin fills them from the API at display time.
 
-    python3 to_wp.py [ISO ...]        all five countries when none is given
+    python3 to_wp.py [ISO ...]        all five countries when none is given; theme_<name> converts specs/theme_<name>.py (a thematic report)
 """
 import html, json, os, sys, re
 from build_pages import load_spec, sections_of, EDITION
@@ -121,6 +121,64 @@ def convert(iso):
     print(f"{iso}: {len(content):,} bytes, {content.count('[ed_section')} sections, {content.count('[ed_fig ')} tiles, {content.count('[ed_chart ')} charts" + (f"; WARNING: 'pilot' appears {len(bad)} times" if bad else ''))
 
 
+def load_theme(name):
+    import importlib.util
+    path = os.path.join(HERE, 'specs', f'theme_{name}.py')
+    spec = importlib.util.spec_from_file_location(f'theme_{name}', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.SPEC
+
+
+def convert_theme(name):
+    """A thematic report: the overview, then sections whose blocks are the theme shortcodes."""
+    spec = load_theme(name)
+    out = []
+    ov = spec['overview']
+    body = []
+    for heading, paras in ov.get('paras', []):
+        if heading:
+            body.append(f'<h3>{heading}</h3>')
+        body += [f'<p>{p}</p>' for p in paras]
+    out.append(f"[ed_overview{attr('date', ov['date'])}]\n[ed_standfirst]{ov['standfirst']}[/ed_standfirst]\n" + '\n'.join(body)
+               + f"\n[ed_byline]{ov['byline']}[/ed_byline]\n[/ed_overview]")
+    for sec in spec['sections']:
+        s = [f"[ed_section{attr('title', sec['title'])}{attr('short', sec.get('short'))} fold=\"0\"]", f"[ed_lead]{sec['lead']}[/ed_lead]"]
+        if sec.get('text'):
+            s.append(f"[ed_text]\n{lines_of(sec['text'])}\n[/ed_text]")
+        for kind, b in sec.get('blocks', []):
+            if kind == 'table':
+                s.append('[ed_theme_table' + ''.join(attr(k, v) for k, v in b.items()) + ']')
+            elif kind == 'chart':
+                s.append('[ed_theme_chart' + ''.join(attr(k, v) for k, v in b.items()) + ']')
+        for c in sec.get('countries', []):
+            s.append(f"[ed_theme_country{attr('iso', c['iso'])}{attr('rate', c.get('rate'))}{attr('rate_note', c.get('rate_note'))}]\n{lines_of(c.get('text') or [])}\n[/ed_theme_country]")
+        risks = sec.get('risks') or []
+        if risks:
+            items = []
+            for r in risks:
+                watch = f"[ed_watch]{r['watch']}[/ed_watch]" if r.get('watch') else ''
+                items.append(f"  [ed_risk{attr('level', r['level'])}{attr('title', r['title'])}{attr('horizon', r['horizon'])}]{r['text']}{watch}[/ed_risk]")
+            s.append('[ed_risks]\n' + '\n'.join(items) + '\n[/ed_risks]')
+        s.append('[/ed_section]')
+        out.append('\n'.join(s))
+    out.append('[ed_method]\n[ed_sources]\n' + '\n'.join(spec.get('sources') or []) + '\n[/ed_sources]\n[/ed_method]')
+    content = '\n\n'.join(out) + '\n'
+    stand = html.unescape(re.sub(r'<[^>]+>', '', ov['standfirst'])).strip()
+    sentences = re.split(r'(?<=[.!?])\s+', stand)
+    fields = dict(kind='theme', theme=spec['theme'], countries=', '.join(spec['countries']), title=spec['name'], subtitle=spec['sub'], meta=spec['meta'],
+                  edition=EDITION, slug=spec['slug'], excerpt=' '.join(sentences[:2]).strip())
+    os.makedirs(OUT, exist_ok=True)
+    open(os.path.join(OUT, f'theme_{name}.txt'), 'w', encoding='utf-8').write(content)
+    json.dump(fields, open(os.path.join(OUT, f'theme_{name}.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+    bad = re.findall(r'\bpilot\b', content, re.I)
+    print(f"theme {name}: {len(content):,} bytes, {content.count('[ed_section')} sections, {content.count('[ed_theme_country')} countries" + (f"; WARNING: 'pilot' appears {len(bad)} times" if bad else ''))
+
+
 if __name__ == '__main__':
-    for iso in (sys.argv[1:] or ['BGD', 'HND', 'KEN', 'KHM', 'PAK']):
-        convert(iso.upper())
+    args = sys.argv[1:] or ['BGD', 'HND', 'KEN', 'KHM', 'PAK']
+    for a in args:
+        if a.lower().startswith('theme_'):
+            convert_theme(a[6:].lower())
+        else:
+            convert(a.upper())

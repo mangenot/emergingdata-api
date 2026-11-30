@@ -114,6 +114,7 @@ function ed_site_latest_reports(): array {
     ]);
     $by = [];
     foreach ($posts as $p) {
+        if (get_post_meta($p->ID, '_ed_kind', true) === 'theme') continue;
         $iso = strtoupper((string) get_post_meta($p->ID, '_ed_iso', true)) ?: 'P' . $p->ID;
         if (!isset($by[$iso])) $by[$iso] = $p;
     }

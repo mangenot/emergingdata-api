@@ -18,7 +18,7 @@ function ed_reports_register_post_type(): void {
         'show_in_rest' => true, 'rest_base' => 'country-reports',    // for the publishing script; the editor stays classic (below)
         'taxonomies' => ['country_tag'],
     ]);
-    foreach (['_ed_iso' => 'Country code', '_ed_subtitle' => 'Subtitle', '_ed_edition' => 'Edition', '_ed_meta' => 'Series line', '_ed_selected' => 'Selected data'] as $key => $desc) {
+    foreach (['_ed_iso' => 'Country code', '_ed_subtitle' => 'Subtitle', '_ed_edition' => 'Edition', '_ed_meta' => 'Series line', '_ed_selected' => 'Selected data', '_ed_kind' => 'Kind (country or theme)', '_ed_theme' => 'Theme code', '_ed_countries' => 'Countries of a thematic report'] as $key => $desc) {
         register_post_meta('country_report', $key, [
             'type' => 'string', 'single' => true, 'description' => $desc,
             'show_in_rest' => true, 'auth_callback' => fn() => current_user_can('edit_posts'),
@@ -58,7 +58,16 @@ function ed_reports_meta_box(WP_Post $post): void {
     $meta = get_post_meta($post->ID, '_ed_meta', true);
     $edition = get_post_meta($post->ID, '_ed_edition', true);
     $selected = get_post_meta($post->ID, '_ed_selected', true);
+    $kind = get_post_meta($post->ID, '_ed_kind', true) ?: 'country';
+    $theme = get_post_meta($post->ID, '_ed_theme', true);
+    $countries = get_post_meta($post->ID, '_ed_countries', true);
     ?>
+    <p><label for="ed_kind"><strong>Kind</strong></label><br>
+       <select id="ed_kind" name="ed_kind"><option value="country"<?php selected($kind, 'country'); ?>>Country report</option><option value="theme"<?php selected($kind, 'theme'); ?>>Thematic report</option></select></p>
+    <p><label for="ed_theme"><strong>Theme code</strong> (thematic report: currencies, wages, tariffs)</label><br>
+       <input type="text" id="ed_theme" name="ed_theme" value="<?php echo esc_attr($theme); ?>" style="width:100%" placeholder="currencies"></p>
+    <p><label for="ed_countries"><strong>Countries</strong> (thematic report: codes, comma separated; empty for the home page countries)</label><br>
+       <input type="text" id="ed_countries" name="ed_countries" value="<?php echo esc_attr($countries); ?>" style="width:100%;text-transform:uppercase" placeholder="BGD, KHM, HND, KEN, PAK"></p>
     <p><label for="ed_iso"><strong>Country code</strong> (ISO3, as in the API)</label><br>
        <input type="text" id="ed_iso" name="ed_iso" value="<?php echo esc_attr($iso); ?>" maxlength="3" style="width:6em;text-transform:uppercase" placeholder="HND"></p>
     <p><label for="ed_subtitle"><strong>Subtitle</strong></label><br>
@@ -71,7 +80,7 @@ function ed_reports_meta_box(WP_Post $post): void {
        <textarea id="ed_meta" name="ed_meta" rows="3" style="width:100%" placeholder="Series to {series}. Scores of 1 November 2026."><?php echo esc_textarea($meta); ?></textarea></p>
     <?php
     $data = $iso ? ED_Api::page_data($iso) : null;
-    if ($iso) {
+    if ($iso || $kind === 'theme') {
         echo '<p class="description">API: ' . ($data ? 'data of ' . esc_html(substr($data['generated'] ?? '', 0, 16)) . ' UTC, ' . count($data['series'] ?? []) . ' series' : 'no data for this code') . '</p>';
         $frozen = get_post_meta($post->ID, '_ed_snapshot_date', true);
         $url = wp_nonce_url(admin_url('admin-post.php?action=ed_freeze&post=' . $post->ID), 'ed_freeze_' . $post->ID);
@@ -88,6 +97,9 @@ add_action('save_post_country_report', function (int $post_id) {
     update_post_meta($post_id, '_ed_edition', sanitize_text_field(wp_unslash($_POST['ed_edition'] ?? '')));
     update_post_meta($post_id, '_ed_meta', wp_kses_post(wp_unslash($_POST['ed_meta'] ?? '')));
     update_post_meta($post_id, '_ed_selected', strtoupper(preg_replace('/[^A-Za-z0-9_, ]/', '', (string) ($_POST['ed_selected'] ?? ''))));
+    update_post_meta($post_id, '_ed_kind', ($_POST['ed_kind'] ?? '') === 'theme' ? 'theme' : 'country');
+    update_post_meta($post_id, '_ed_theme', sanitize_key($_POST['ed_theme'] ?? ''));
+    update_post_meta($post_id, '_ed_countries', strtoupper(preg_replace('/[^A-Za-z, ]/', '', (string) ($_POST['ed_countries'] ?? ''))));
 });
 
 // The country code and the API state in the list of reports.

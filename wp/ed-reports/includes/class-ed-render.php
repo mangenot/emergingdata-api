@@ -30,6 +30,15 @@ class ED_Render {
         self::$data = null;
         self::$charts = [];
         self::$section_n = 0;
+        if (function_exists('ed_theme_is') && ed_theme_is($post_id)) {          // a thematic report: every country's data together
+            $frozen = null;
+            if (function_exists('ed_access_tier') && ed_access_tier($post_id) === 'context') {
+                $frozen = ed_access_snapshot($post_id);
+                if (!$frozen && ed_access_freeze($post_id)) $frozen = ed_access_snapshot($post_id);
+            }
+            self::$data = $frozen && !empty($frozen['countries']) ? ed_theme_merge($frozen['countries'], $post_id) : ed_theme_data($post_id);
+            return;
+        }
         $iso = get_post_meta($post_id, '_ed_iso', true);
         if ($iso) {
             $frozen = null;
@@ -81,7 +90,8 @@ class ED_Render {
     public static function fill(string $text): string {
         $d = self::$data ?? [];
         $gen = isset($d['generated']) ? substr($d['generated'], 0, 10) : current_time('Y-m-d');
-        $n = count(array_filter(array_keys($d['series'] ?? []), fn($k) => $k !== 'FX_REAL'));
+        $n = count(array_filter(array_keys($d['series'] ?? []), fn($k) => !str_ends_with($k, 'FX_REAL')));
+        if (!empty($d['countries'])) $n = (int) round($n / max(1, count($d['countries'])));      // a thematic report: series per country
         $sd = $d['scores']['score_date'] ?? '';
         $post = self::$post_id ? get_post(self::$post_id) : null;
         $login = function_exists('pmpro_url') && pmpro_url('login') ? pmpro_url('login') : wp_login_url();

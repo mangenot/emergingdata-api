@@ -11,6 +11,7 @@ if (!defined('ABSPATH')) exit;
 function ed_reports_view(): string {
     $q = get_query_var('ed_view');
     if ($q === '' || $q === null) $q = isset($_GET['view']) ? sanitize_key($_GET['view']) : '';
+    if (is_singular('country_report') && function_exists('ed_theme_is') && ed_theme_is(get_queried_object_id())) return 'report';     // a thematic report has one view
     return ($q === 'report' || $q === 'data') ? $q : (ED_Api::setting('default_view') === 'report' ? 'report' : 'data');
 }
 

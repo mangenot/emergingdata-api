@@ -58,6 +58,9 @@ The reports move to the site through the ED Reports plugin (`wp/ed-reports`, zip
   environment; drafts unless `--publish`; an existing report with the same slug is updated in place). The GitHub
   Action "Publish reports to WordPress" (`.github/workflows/publish-reports.yml`, run by hand) does the same with
   the repository secrets.
+- Thematic reports (one theme across the countries): `specs/theme_<name>.py` (overview, sections with blocks `table`,
+  `chart`, per-country texts, risks), converted with `python3 to_wp.py theme_<name>` and pushed with
+  `python3 publish_wp.py theme_<name>`; the plugin renders them with the ed_theme_* shortcodes.
 - `setup_wp.py` sets up the site around the reports: the tagline and a few settings, the pages of `wp/pages/<slug>.html`
   (first line `title: ...`, then HTML, one block per paragraph of the file; created or updated in place by slug), the
   home page as the front page, the stock sample content to the trash. The GitHub Action "Set up the site"
