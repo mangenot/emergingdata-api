@@ -55,6 +55,9 @@ class ED_Fx {
         return '<span class="dir ' . $cls . '">' . ED_Calc::ARROW[$dir] . '</span> <span class="num">' . $txt . '</span>';
     }
 
+    /** up, down or flat for a trend label. */
+    public static function dir($v): string { return $v === null || abs((float) $v) < 1e-9 ? 'flat' : ((float) $v > 0 ? 'up' : 'down'); }
+
     public static function fmt_rate($v): string {
         if ($v === null) return '&ndash;';
         $v = (float) $v;
@@ -82,7 +85,7 @@ add_shortcode('ed_fx_dollar', function ($atts) {
         if (!$x) continue;
         $ago = $kind === 'pts' ? ED_Calc::fmt($x['latest'] - ($x['m1'] ?? 0), $dec) . '%' : ED_Calc::fmt($x['m1'] !== null ? $x['latest'] / (1 + $x['m1'] / 100) : null, $dec);
         $tiles[] = ['label' => $label, 'value' => ED_Calc::fmt($x['latest'], $dec) . ($kind === 'pts' ? '%' : ''), 'note' => esc_html(sprintf($note, $ago) . ', ' . ED_Calc::date_label($x['date'])),
-                    'trend' => ['dir' => $x['m1'] === null ? 'flat' : ($x['m1'] > 0 ? 'up' : ($x['m1'] < 0 ? 'down' : 'flat')), 'change' => ($kind === 'pts' ? ED_Calc::signed($x['m1'], 2, ' pts') : ED_Calc::signed($x['m1'], 1, '%')) . ' on the month', 'short' => $x['m3'] === null ? 'flat' : ($x['m3'] > 0 ? 'up' : 'down'), 'long' => $x['y1'] === null ? 'flat' : ($x['y1'] > 0 ? 'up' : 'down'), 'labels' => ['3 m', '12 m']]];
+                    'trend' => ['dir' => $x['m1'] === null ? 'flat' : ($x['m1'] > 0 ? 'up' : ($x['m1'] < 0 ? 'down' : 'flat')), 'change' => ($kind === 'pts' ? ED_Calc::signed($x['m1'], 2, ' pts') : ED_Calc::signed($x['m1'], 1, '%')) . ' on the month', 'short' => ED_Fx::dir($x['m3'] ?? null), 'long' => ED_Fx::dir($x['y1'] ?? null), 'labels' => ['3 m', '12 m']]];
     }
     $out = '<h3 class="block">' . esc_html($a['title']) . '</h3><div class="figs">' . implode('', array_map([ED_Render::class, 'fig_html'], $tiles)) . '</div>';
     $m = (int) $a['months'];

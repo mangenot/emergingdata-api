@@ -14,7 +14,7 @@ SPEC = {
  'overview': {
   'date': '30 November 2026',
   'standfirst': 'The dollar rose more than 2% in November to a twenty-month high, as the market made a Federal Reserve rate rise on 9 December a near certainty and the doubts on the AI trade sent money into US bonds rather than out of them. '
-                'The emerging currencies that live on carry and commodities paid for it: the Colombian peso lost about a tenth, the South African rand had its worst November since 2001 and the Indonesian rupiah fell to a record past 18,400 despite a fourth rate rise of the year. '
+                'The emerging currencies that live on carry and commodities paid for it: the Colombian peso lost about a tenth, the Mexican peso 5%, the South African rand had its worst November since 2001 and the Indonesian rupiah fell to a record past 18,400 despite a fourth rate rise of the year. '
                 'The currencies of apparel sourcing barely moved. The taka, the Pakistani rupee, the shilling, the riel and the lempira are within a per cent of where they were a month ago, the dong crept to a record on its reference rate while the banks held it, and the Egyptian pound went the other way, recovering 3% as the oil price fell by a fifth.',
   'paras': [
    (None, [
@@ -42,7 +42,7 @@ SPEC = {
     'Chair Warsh said he was unwilling to call financial conditions tight. The market took the hint: the probability of a rise on 9 December went from about three quarters before the meeting to 97% to 99% by the end of November, a further rise in January is priced at two in three, and the futures curve has the rate near 4.7% by September 2027.',
     'The ten-year yield peaked at 5.31% on 5 October and spent November near 5%; the two-year, which follows the Fed, stayed close to it. With the policy rate at 4% and heading higher, the dollar paid more than any other haven, and it behaved as one. '
     'When the AI stocks sold off in the second half of the month, the S&P 500 7% below its 6 October peak on 29 November, the money went into Treasuries and the dollar, not into gold, which lost 11% in the month, nor into platinum, down 15%, nor copper. '
-    'The dollar index reached 104.53 on 23 November, a twenty-month high, and closed the month at 104.1, up more than 2%; the euro ended at 1.09 and the yen at 159.4, within sight of the 160 that the Japanese authorities have defended, with the Bank of Japan, which has said it will keep raising its rate, meeting on 18 December.',
+    'The ICE dollar index reached 104.53 on 23 November, a twenty-month high, and closed the month at 104.1, up more than 2%, and the index of the tiles, computed on the ECB reference rates, ended the month at its high; the euro ended at 1.09 and the yen at 159.4, within sight of the 160 that the Japanese authorities have defended, with the Bank of Japan, which has said it will keep raising its rate, meeting on 18 December.',
     'Oil went the other way. Brent fell from above 110 dollars in October to 95 at the end of November, a loss of about a fifth in the month, the first monthly fall in five, as crude exports from the Gulf recovered to about 15 million barrels a day in September and October, their highest since before the war began. '
     'The attacks on tankers in the Strait of Hormuz continue, traffic has nonetheless increased, about 4 million barrels a day are still not reaching the market, and OPEC+ ended November without an agreement on 2027. '
     'A dollar at a twenty-month high and oil down by a fifth is an unusual pair, and a favourable one for the oil importers among the sourcing countries.',
@@ -55,9 +55,10 @@ SPEC = {
    'text': [
     'The table ranks the forty currencies of the universe by their move of the month against the dollar; a positive figure is a weaker currency. The losers of November are of two kinds. '
     'The first are the high-yielders that had been the trade of 2026, bought for their rates while the Fed was expected to cut: the Colombian peso, the rand, the Brazilian real, the Chilean and Mexican pesos. '
-    'Each had a local reason, the budget in Bogota and in Brasilia, copper for Chile, Banxico\'s cuts for Mexico, but the common one is that a dollar at 4% and rising removes the point of the carry, and that the AI selloff removed the appetite for risk that financed it.',
+    'Each had a local reason, the budget in Bogota and in Brasilia, copper for Chile, Banxico\'s cuts for Mexico, but the common one is that a dollar at 4% and rising removes the point of the carry, and that the AI selloff removed the appetite for risk that financed it; the central European currencies followed the euro down by 3% to 4%. '
+    'The real is the exception of the last week: it had passed 6 to the dollar on 23 November, a month after Lula\'s re-election, and recovered 6% in five days on the central bank\'s dollar auctions, a 50 billion reais adjustment for 2027 passed by Congress and the naming of Bradesco\'s chairman, Luiz Carlos Trabuco, as finance minister from January, before any fiscal plan was published.',
     'The second kind is the rupiah, which fell for reasons of its own, the MSCI consultation and a current account that no longer covers the outflow from equities, and which Bank Indonesia defended with a fourth rate rise of the year and intervention on three markets at once. '
-    'At the other end the currencies of the Asian surplus economies held or gained: the won and the Taiwan dollar on the chip exports that the AI trade still buys, the yuan on a trade surplus and a central bank that sets its rate; the won is about 8% stronger than at the start of the year and the yuan about 5%. '
+    'At the other end the Indian rupee and the Egyptian pound were the gainers of the month, and the currencies of the Asian surplus economies held or gained: the won and the Taiwan dollar on the chip exports that the AI trade still buys, the yuan on a trade surplus and a central bank that sets its rate; the won is about 8% stronger than at the start of the year and the yuan about 5%. '
     'The chart rebases the six largest moves of the quarter to 100 three months ago.',
    ],
    'blocks': [
@@ -69,7 +70,7 @@ SPEC = {
    'currencies': [
     {'code': 'IDR', 'text': [
       'The rupiah went through 18,000 to the dollar in the second week of November, touched 18,241 on 12 November with Bank Indonesia selling dollars, and set a record of 18,400 on 26 November. '
-      'It has lost 9.5% since the start of the year, 7.6% of it in the first half, by the governor\'s own count on 23 November, and sits at the bottom of the Asian table.',
+      'Its rate per dollar is 10% higher than at the start of the year, a loss of value of 9.5% by the governor\'s own count on 23 November, 7.6% of it in the first half, and it sits at the bottom of the Asian table.',
       'The driver of the month is MSCI. On 15 October the index provider opened a consultation on reclassifying Indonesia from emerging market to standalone status, citing opaque shareholding structures, suspected coordinated trading and the absence of enforcement, and said it expected to proceed unless the market showed material improvement; the feedback runs to 30 April 2027 and the decision is due by 30 June. '
       'In the meantime MSCI keeps its freeze on additions and on increases in the weights of Indonesian stocks and keeps deleting the companies its concentration screen identifies, 38 of them so far. '
       'A meeting between President Prabowo and MSCI\'s chief executive raised hopes in October; the proposal stood, and foreign money has been leaving the stock market since, while bonds and Bank Indonesia\'s own securities still drew a net IDR 131 trillion in the year to 23 November.',
@@ -84,7 +85,7 @@ SPEC = {
       'Around it the carry is fading, with growth forecasts for the region softening and no further rate rises expected from the central bank, the Fed is raising, the AI selloff took the appetite for risk, a shortage of dollars in the local system has raised the cost of borrowing for firms, and oil, which pays for the imports, has fallen from its October highs.',
     ]},
     {'code': 'ZAR', 'text': [
-      'The rand lost about 5% in November, its worst November since 2001, when it had lost 8%, and traded at 17.63 to the dollar on 25 November, its weakest in more than a year. '
+      'The rand lost more than 4% in November, its worst November since 2001, when it had lost 8%, and traded at 17.63 to the dollar on 25 November, its weakest in more than a year. '
       'The Reserve Bank held its rate on 19 November on a split vote and the currency fell through the decision.',
       'The reasons are the dollar, which the market expects to pay more after December and again in January, the metals, with gold down 11% in the month, platinum 15% and copper and aluminium lower, which the analysts call devastating for the mineral export revenues, the global selloff in technology stocks, and at home the coalition negotiations that followed the municipal elections, which the market reads as uncertainty over the next government. '
       'For sourcing the rand matters less as a cost than as a signal: it is the most traded of the African currencies and the first to move when the appetite for the continent turns.',
@@ -103,7 +104,7 @@ SPEC = {
     'The twelve-month moves in the table are accordingly small, and the real cost of each country moves with its inflation, which the country reports follow.',
     'The dong is the one to watch among the next wave. The State Bank of Vietnam set its reference rate at a record 25,679 to the dollar on 25 November, while the banks sold dollars at 25,970, hardly changed from the 25,890 of early November, when the dollar at the banks was at an eighteen-month low; '
     'the unofficial exchange points quoted 26,490, two per cent above the banks. A central rate that creeps to a record while the banks hold their price and the street trades above them is the pattern of a dollar shortage managed by rationing, and the premium is the figure to follow. '
-    'The lira has lost about 14.5% in the year on its managed crawl, with the policy rate at 36% and a decision due on 10 December; the yuan is about 5% stronger than in January. '
+    'The lira\'s rate per dollar has risen 18% in the year on its managed crawl, to 50.8, with the policy rate at 36% and a decision due on 10 December; the yuan is about 5% stronger than in January. '
     'The second chart follows the five currencies of the next wave of country reports: the rupiah, the dong, the Sri Lankan rupee, the cordoba and the Egyptian pound.',
    ],
    'blocks': [
@@ -121,7 +122,7 @@ SPEC = {
      'text': 'The consultation runs to 30 April and the decision is due by 30 June 2027, with an interim update possible before. Bank Indonesia\'s 2027 range of 17,800 to 18,200 assumes no exit; an exclusion would mean a further leg down and a central bank that has already used four rate rises. For a buyer the rupiah at 18,000 is a cheaper dollar wage and a dearer imported input; the risk is disorder, not level.',
      'watch': 'Bank Indonesia\'s December decision; the reserves of November, published in early December; MSCI\'s interim notes; the foreign flows into bonds and out of equities.'},
     {'level': 'medium', 'title': 'Colombia\'s budget vote', 'horizon': 'December',
-     'text': 'Congress votes on the austerity package in December. A package passed close to the proposal and an IMF agreement would recover a part of November\'s loss; a watered-down compromise would extend it. The peso at 3,600 is where it was in May.',
+     'text': 'Congress votes on the austerity package in December. A package passed close to the proposal and an IMF agreement would recover a part of November\'s loss; a watered-down compromise would extend it. The peso at 3,500 is back where it was in the spring.',
      'watch': 'The vote in Congress; the IMF mission; the oil price.'},
     {'level': 'medium', 'title': 'Oil and the Gulf', 'horizon': 'the winter',
      'text': 'Brent at 95 dollars after a fall of a fifth, Gulf exports back at 15 million barrels a day, attacks continuing, no OPEC+ agreement for 2027 and a forecast surplus next year: the direction favours the importers among the sourcing countries, Pakistan, Bangladesh, Egypt, Kenya and Sri Lanka, whose reserves and currencies carried the oil bill of 2026. A new closure of the strait reverses it in a week.',
