@@ -1,22 +1,22 @@
 {
- "fetched": "2026-11-30",
+ "fetched": "2026-12-01",
  "base": "https://emergingdata-api.vercel.app",
  "countries": {
   "BGD": {
    "series": 39,
    "last": "2026-11-01",
-   "stale": 12,
+   "stale": 13,
    "score_date": "2026-11-01"
   },
   "HND": {
    "series": 30,
-   "last": "2026-11-01",
+   "last": "2026-12-01",
    "stale": 13,
    "score_date": "2026-11-01"
   },
   "KEN": {
    "series": 31,
-   "last": "2026-11-01",
+   "last": "2026-12-01",
    "stale": 11,
    "score_date": "2026-11-01"
   },
@@ -28,7 +28,7 @@
   },
   "PAK": {
    "series": 30,
-   "last": "2026-11-01",
+   "last": "2026-12-01",
    "stale": 10,
    "score_date": "2026-11-01"
   }
