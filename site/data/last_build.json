@@ -26,7 +26,7 @@
   },
   "POL_UNREST": {
    "last": "2026-11",
-   "value": 3.0
+   "value": 158.0
   }
  },
  "BGD": {
@@ -48,7 +48,7 @@
   },
   "POL_UNREST": {
    "last": "2026-11",
-   "value": 136.0
+   "value": 621.0
   }
  },
  "PAK": {
@@ -70,7 +70,7 @@
   },
   "POL_UNREST": {
    "last": "2026-11",
-   "value": 34.0
+   "value": 395.0
   }
  },
  "KHM": {
@@ -79,20 +79,20 @@
    "value": 23898.33
   },
   "TRD_APP_EXP": {
-   "last": "2026-10",
-   "value": 999.43
+   "last": "2026-11",
+   "value": 909.37
   },
   "TRD_EXP": {
-   "last": "2026-10",
-   "value": 2931.27
+   "last": "2026-11",
+   "value": 2986.67
   },
   "TRD_IMP": {
-   "last": "2026-10",
-   "value": 3553.77
+   "last": "2026-11",
+   "value": 3124.96
   },
   "POL_UNREST": {
    "last": "2026-11",
-   "value": 2.0
+   "value": 21.0
   }
  },
  "HND": {
@@ -122,7 +122,7 @@
   },
   "POL_UNREST": {
    "last": "2026-11",
-   "value": 2.0
+   "value": 9.0
   }
  }
 }
