@@ -3,7 +3,7 @@ Contributors: emergingtextiles
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.7.2
+Stable tag: 1.7.3
 License: Proprietary
 
 Country reports for EmergingData: the text is written in the editor with shortcodes; the figures, tiles, charts, benchmark table and scores are filled from the EmergingData API when the page is displayed.
@@ -85,6 +85,9 @@ The computed parts use the same rules as the prototype pages: a tile with a code
 Placeholders filled from the API in the series line, the footer and the ledes: {series} (date and number of series), {fetched}, {name}, {score_date}, {score_month}.
 
 == Changelog ==
+
+= 1.7.3 =
+Colours of their own for the countries of the second wave (Indonesia, Vietnam, Sri Lanka, El Salvador, Nicaragua) on the home page, the cards and the thematic charts; a country report names its edition.
 
 = 1.7.2 =
 The currency report reads like the currencies: the moves are changes of value against the dollar (a loss in red, a gain in green, as the press quotes them; /api/fx now returns them that way), the chart of one currency shows its rate on an inverted axis so that the line falls when the currency weakens, and the charts of several currencies rebase their values to 100. The tables list the losers first ([ed_fx_table order="gainers"] for the reverse).
