@@ -6,7 +6,7 @@ SPEC = {'iso': 'IDN',
  'edition': 'December 2026 edition',
  'title': 'Indonesia Apparel Profile',
  'sub': 'Apparel sourcing: costs and risks',
- 'meta': 'Edition of 4 December 2026. Series to {series}; scores of 1 January in the appendix once the first scoring run has covered the country.',
+ 'meta': 'Edition of 4 December 2026. Series to {series}, scores of 1 December in the appendix.',
  'overview': {'date': '4 December 2026',
               'standfirst': 'Indonesia enters 2027 with a rupiah 9% weaker than a year ago, a central bank that has raised its rate four times since May to 6%, '
                             'and provincial minimum wages for 2027 that rise 14% in Central Java and 29% in West Java, the two provinces where the garments are made. '
@@ -115,11 +115,11 @@ SPEC = {'iso': 'IDN',
                    '2031, has kept the line. Inflation was 3.23% in October and 3.01% in November, core 2.56%, volatile food 5.81%, inside the 1.5 to 3.5% target for '
                    '2026 and 2027.',
                    'The banks are sound by the published figures: credit to the private sector grew 13.21% in the year to October, above the 8 to 12% the central bank '
-                   'projects for 2026, and non-performing loans are about 2% of the book. Foreigners hold 13% of tradable government bonds, up from 12.8% in July, '
+                   'projects for 2026, and gross non-performing loans were 2.07% of the book in September (OJK). Foreigners hold 13% of tradable government bonds, up from 12.8% in July, '
                    'while they have sold equities: the Jakarta composite lost 38% in the year to 27 November and the MSCI Indonesia index holds nine companies worth '
                    'USD 46 billion against eighteen worth 112 billion in August 2025.',
-                   'The scoring engine will read these inputs from the first of January, when the Indonesia sheet has pushed a full month of series; until then the '
-                   'appendix carries no scores for the country.'],
+                   'The scores of 1 December, the first for the country, put the cost pressure at 2.5 and the disruption risk at 1.8, the lowest of the six: the '
+                   'cheapest wage in dollars, the lowest inflation and an investment-grade external position against the highest tariff stack.'],
           'updates': [['down', 'Inflation 3.01% in November, from 3.23% in October and 3.28% in September; core 2.56%; target 1.5 to 3.5%.'],
                       ['up', 'BI-Rate 6.00% since 18 November (+25 bps), fourth rise of 2026 after 4.75% in September 2025; deposit facility 5.25%, lending facility 6.75%.'],
                       ['up', 'Reserves USD 146.8 billion at end-October, 5.3 months of imports, from 146.3 billion in September; November figure due around 7 December.'],
@@ -131,12 +131,11 @@ SPEC = {'iso': 'IDN',
                    {'label': 'Inflation', 'value': '3.01%', 'note': 'November 2026; target 1.5 to 3.5%', 'code': 'INF_CPI'},
                    {'label': 'BI-Rate', 'value': '6.00%', 'note': 'since 18 Nov 2026; 4.75% a year ago', 'code': 'FIN_POLICY'},
                    {'label': 'Bank credit', 'value': '+13.2%', 'note': 'year to October 2026 (BI)', 'code': 'FIN_CREDIT'},
+                   {'label': 'NPL ratio', 'value': '2.07%', 'note': 'gross, September 2026 (OJK)', 'code': 'FIN_NPL'},
                    {'label': 'Budget deficit', 'value': '2.85%', 'unit': 'of GDP', 'note': '2026 expected; 2.4% targeted for 2027; cap 3%',
                     'trend': {'dir': 'up', 'change': '2.8% in 2025', 'short': 'flat', 'long': 'up'}},
                    {'label': 'Public debt', 'value': '41%', 'unit': 'of GDP', 'note': 'central government, 2026 (IMF, Fitch)',
                     'trend': {'dir': 'up', 'change': '39% in 2024', 'short': 'flat', 'long': 'up'}},
-                   {'label': 'Revenue', 'value': '13%', 'unit': 'of GDP', 'note': '2026 to 2027 (Fitch); BBB median 25%',
-                    'trend': {'dir': 'flat', 'change': 'unchanged', 'short': 'flat', 'long': 'flat'}},
                    {'label': 'Sovereign rating', 'value': 'BBB', 'note': 'Moody\'s and Fitch negative outlook, S&P stable',
                     'trend': {'dir': 'down', 'change': 'two outlooks cut in 2026', 'short': 'down', 'long': 'flat'}}],
           'charts': ['EXT_RES', 'FX_USD', 'INF_CPI', 'FIN_POLICY', 'TRD'],
