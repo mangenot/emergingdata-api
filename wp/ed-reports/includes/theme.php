@@ -11,14 +11,14 @@
  */
 if (!defined('ABSPATH')) exit;
 
-const ED_THEME_HEX = ['HND' => '#0f5c6e', 'BGD' => '#c4772b', 'KEN' => '#5b7fa6', 'KHM' => '#8dbb4f', 'PAK' => '#a04a9c'];
+const ED_THEME_HEX = ['HND' => '#0f5c6e', 'BGD' => '#c4772b', 'KEN' => '#5b7fa6', 'KHM' => '#8dbb4f', 'PAK' => '#a04a9c', 'IDN' => '#b5413a', 'VNM' => '#2e8b8b', 'LKA' => '#8a6d2f', 'SLV' => '#5a4e8c', 'NIC' => '#6f7f3a'];
 
 /** A country's colour as a hex value, for the SVG lines. */
 function ed_theme_hex(string $iso): string {
-    static $extra = ['#0f5c6e', '#c4772b', '#5b7fa6', '#8dbb4f', '#a04a9c'];
+    static $extra = ['#0f5c6e', '#c4772b', '#5b7fa6', '#8dbb4f', '#a04a9c', '#b5413a', '#2e8b8b', '#8a6d2f', '#5a4e8c', '#6f7f3a'];
     if (isset(ED_THEME_HEX[$iso])) return ED_THEME_HEX[$iso];
     $i = array_search($iso, ed_home_countries(), true);
-    return $extra[($i === false ? crc32($iso) : $i) % 5];
+    return $extra[($i === false ? crc32($iso) : $i) % 10];
 }
 
 function ed_theme_is(int $post_id): bool {

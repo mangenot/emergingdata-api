@@ -12,7 +12,7 @@
 import crypto from 'node:crypto';
 import { sb, fail, writeObservations } from './_lib.js';
 
-const FIPS = { BGD: 'BG', PAK: 'PK', KEN: 'KE', KHM: 'CB', HND: 'HO' };   // GDELT locates events with FIPS country codes
+const FIPS = { BGD: 'BG', PAK: 'PK', KEN: 'KE', KHM: 'CB', HND: 'HO', IDN: 'ID', VNM: 'VM', LKA: 'CE', SLV: 'ES', NIC: 'NU', EGY: 'EG' };   // GDELT locates events with FIPS country codes
 const ISO = Object.fromEntries(Object.entries(FIPS).map(([iso, f]) => [f, iso]));
 const TABLE = 'gdelt-bq.gdeltv2.events_partitioned';
 const LAG_DAYS = 31;

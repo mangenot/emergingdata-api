@@ -1,6 +1,6 @@
 # EmergingData country pages
 
-The generator of the country report pages (the November 2026 edition: Bangladesh, Cambodia, Honduras, Kenya, Pakistan).
+The generator of the country report pages (the November 2026 edition: Bangladesh, Cambodia, Honduras, Kenya, Pakistan; Indonesia from the December 2026 edition, on the site only). A spec can name its own `edition`.
 Each page is one self-contained HTML file published as a claude.ai artifact, with a printable copy and a PDF.
 
     python3 build_pages.py --fetch            pull the database, then build the five pages

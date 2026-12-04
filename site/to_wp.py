@@ -118,7 +118,7 @@ def convert(iso):
     stand = html.unescape(re.sub(r'<[^>]+>', '', ov['standfirst'])).strip()
     sentences = re.split(r'(?<=[.!?])\s+', stand)
     excerpt = ' '.join(sentences[:2]).strip()
-    fields = dict(iso=iso, title=spec['name'], subtitle=spec['sub'], meta=spec['meta'], edition=EDITION, slug=f"{spec['name'].lower().replace(' ', '-')}-apparel", excerpt=excerpt)
+    fields = dict(iso=iso, title=spec['name'], subtitle=spec['sub'], meta=spec['meta'], edition=spec.get('edition', EDITION), slug=f"{spec['name'].lower().replace(' ', '-')}-apparel", excerpt=excerpt)
     os.makedirs(OUT, exist_ok=True)
     open(os.path.join(OUT, f'{iso.lower()}.txt'), 'w', encoding='utf-8').write(content)
     json.dump(fields, open(os.path.join(OUT, f'{iso.lower()}.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)

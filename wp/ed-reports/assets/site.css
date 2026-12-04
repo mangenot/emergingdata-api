@@ -5,7 +5,7 @@
 .ed-site{
   --bg:#ffffff; --fg:#17212a; --muted:#5b6871; --faint:#8a959d; --line:#d8dfe2; --grid:#e7ebed;
   --accent:#0f5c6e; --accent-deep:#0b4654; --accent-soft:#e2eef1; --accent-ink:#0f5c6e; --tint:#eef4f6; --on-dark:#ffffff; --on-dark-muted:#b9d6dd;
-  --s1:#1f8a4c; --s5:#c43d3d; --c1:#0f5c6e; --c2:#c4772b; --c3:#5b7fa6; --c4:#8dbb4f; --c5:#a04a9c;
+  --s1:#1f8a4c; --s5:#c43d3d; --c1:#0f5c6e; --c2:#c4772b; --c3:#5b7fa6; --c4:#8dbb4f; --c5:#a04a9c; --c6:#b5413a; --c7:#2e8b8b; --c8:#8a6d2f; --c9:#5a4e8c; --c10:#6f7f3a;
   --font-body:"Source Sans 3",Carlito,"Segoe UI",system-ui,sans-serif; --font-head:"Source Serif 4","Bitstream Charter",Georgia,"Times New Roman",serif;
   --col:1160px; --gutter:16px;
 }

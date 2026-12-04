@@ -8,7 +8,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-const ED_HOME_COLORS = ['HND' => 'var(--c1)', 'BGD' => 'var(--c2)', 'KEN' => 'var(--c3)', 'KHM' => 'var(--c4)', 'PAK' => 'var(--c5)'];
+const ED_HOME_COLORS = ['HND' => 'var(--c1)', 'BGD' => 'var(--c2)', 'KEN' => 'var(--c3)', 'KHM' => 'var(--c4)', 'PAK' => 'var(--c5)', 'IDN' => 'var(--c6)', 'VNM' => 'var(--c7)', 'LKA' => 'var(--c8)', 'SLV' => 'var(--c9)', 'NIC' => 'var(--c10)'];
 const ED_HOME_SKIP = '/PREM|PARALLEL|FX_REAL/';
 
 function ed_home_countries(): array {
@@ -17,10 +17,10 @@ function ed_home_countries(): array {
 }
 
 function ed_home_color(string $iso): string {
-    static $extra = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c5)'];
+    static $extra = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c5)', 'var(--c6)', 'var(--c7)', 'var(--c8)', 'var(--c9)', 'var(--c10)'];
     if (isset(ED_HOME_COLORS[$iso])) return ED_HOME_COLORS[$iso];
     $i = array_search($iso, ed_home_countries(), true);
-    return $extra[($i === false ? crc32($iso) : $i) % 5];
+    return $extra[($i === false ? crc32($iso) : $i) % 10];
 }
 
 /** The page data of every home page country, in the order of the setting (countries without data are left out). */
