@@ -218,8 +218,9 @@ SPEC = {'iso': 'IDN',
                    '100,000, the parliament attacked on 25 August, lawmakers\' houses looted, about ten dead including a motorcycle taxi driver run over by a '
                    'police vehicle; the government withdrew the allowances and the tax and suspended TikTok. The second wave, in June 2026, followed the 32% rise of the '
                    'Pertamax petrol price on 10 June, itself the consequence of the oil spike of the Gulf war; students marched in Jakarta, Bandung and Sumatra, stormed '
-                   'a university event and set the government a deadline. Both waves were urban and political, not industrial; the GDELT count of protest events '
-                   'will give their profile once the loader has run for Indonesia.',
+                   'a university event and set the government a deadline. Both waves were urban and political, not industrial. GDELT counted 1,080 protest events in August 2025 and 1,399 '
+                   'in September, four to five times the monthly average of about 300 since 2019, and 648 in June 2026; November 2026, at 241, '
+                   'was an ordinary month.',
                    'Labour is organised and loud: the KSPI confederation and the Labour Party marched on the palace in December 2025 and January 2026 for the 2026 '
                    'wages, and press for an end to outsourcing and for the wage formula. The 2027 round was decided on 21 November by the 38 governors on the '
                    'recommendations of their wage councils: Central Java +14.1% to IDR 2,655,454, Jakarta +7.1% to 6,136,941, West Java +29.4% to 3,000,000, Bali '
@@ -242,7 +243,7 @@ SPEC = {'iso': 'IDN',
                    {'label': 'Garment district wage', 'value': 'IDR 3,395,000', 'note': 'Kabupaten Semarang 2027, USD 185; Kota Semarang 4,011,616',
                     'trend': {'dir': 'up', 'change': 'about +8% for 2027', 'short': 'up', 'long': 'up'}},
                    {'label': 'Next wage review', 'value': 'Nov 2027', 'note': 'provincial wages for 2028 by 21 November'},
-                   {'label': 'Protest events', 'value': '–', 'unit': 'per month', 'note': 'GDELT count loaded with the first run', 'code': 'POL_UNREST'},
+                   {'label': 'Protest events', 'value': '241', 'unit': 'Nov 2026', 'note': '0.8 times the yearly average (GDELT); 1,399 in Sep 2025, 648 in Jun 2026', 'code': 'POL_UNREST'},
                    {'label': 'Next election', 'value': 'Feb 2029', 'note': 'presidential and legislative'},
                    {'label': 'Sanctions', 'value': 'None', 'note': 'OFAC, EU, UK'},
                    {'label': 'Corruption index', 'value': '34', 'unit': 'of 100', 'note': 'Transparency International, 2025; rank 109',
@@ -257,16 +258,16 @@ SPEC = {'iso': 'IDN',
                      'text': 'Two waves in fifteen months, on taxes, allowances and fuel, with the fuel price tied to an oil market that fell by a fifth in November; '
                              'a third wave needs a trigger and the government has removed two of them. The risk to a factory is the Jakarta port and road closures, '
                              'not the plants.',
-                     'watch': 'fuel price decisions, the GDELT count, the vice-presidential choice.'},
+                     'watch': 'fuel price decisions, the GDELT count against its average of 300 a month, the vice-presidential choice.'},
                     {'level': 'low', 'title': 'Institutions', 'horizon': 'to 2029',
                      'text': 'A consolidated presidency with the security services in civilian posts, a parliament that does not check it and a falling corruption '
                              'score: predictable for a buyer in the short run, costly for the rules in the long run.',
                      'watch': 'the wiretapping case, the KPK, the vice-presidential nominee.'}],
-          'gap': 'the GDELT protest series (first unrest-run for Indonesia), an own count of strikes in the garment districts, the WGI percentiles, garment employment '
-                 'from the ministry, the 2026 UMK of Kabupaten Semarang to verify.'},
+          'gap': 'an own count of strikes in the garment districts, the WGI percentiles, garment employment from the ministry, the 2026 UMK of Kabupaten '
+                 'Semarang to verify.'},
   'LOG': {'lead': 'Tanjung Priok handles about two thirds of the container trade and jammed in June with 10,000 boxes left uncollected; Patimban, the new deep-sea port '
                   'of West Java, and Tanjung Emas in Semarang serve the two garment belts. Freight from Asia to the US East Coast is about USD 7,400 per forty-foot box.',
-          'text': ['Indonesia\'s containers move through Tanjung Priok in Jakarta, about 7 million TEU a year, Tanjung Perak in Surabaya, Tanjung Emas in Semarang for '
+          'text': ['Indonesia\'s ports handled 14.7 million TEU in 2024; the containers move through Tanjung Priok in Jakarta, about half of them, Tanjung Perak in Surabaya, Tanjung Emas in Semarang for '
                    'the Central Java garment belt, and since 2021 Patimban in Subang, built with Japanese financing for the car industry and now sought as a second '
                    'gateway for West Java; the Cikarang dry port serves the Bekasi industrial zones. The World Bank\'s logistics index put Indonesia at 3.0 in 2023, '
                    'rank 61, the best of the countries covered with Vietnam, and its customs score at 2.8.',
@@ -291,8 +292,7 @@ SPEC = {'iso': 'IDN',
                     'trend': {'dir': 'up', 'change': '+4% on the week', 'short': 'up', 'long': 'up'}},
                    {'label': 'Shanghai to New York', 'value': 'USD 7,405', 'unit': '/40ft', 'note': '3 Dec 2026 (Drewry)',
                     'trend': {'dir': 'down', 'change': '−3% on the week', 'short': 'up', 'long': 'up'}},
-                   {'label': 'Container traffic', 'value': '7 m', 'unit': 'TEU', 'note': 'Tanjung Priok, 2025, approximate; to verify',
-                    'trend': {'dir': 'up', 'change': 'rising', 'short': 'up', 'long': 'up'}},
+                   {'label': 'Container traffic', 'value': '14.7 m', 'unit': 'TEU', 'note': 'all ports, 2024 (World Bank); Tanjung Priok about half', 'code': 'ENV_TEU'},
                    {'label': 'Logistics index', 'value': '3.0', 'unit': 'of 5', 'note': 'World Bank LPI 2023, rank 61; customs 2.8', 'code': 'ENV_LPI'},
                    {'label': 'Transit to US East Coast', 'value': '5 to 6', 'unit': 'weeks', 'note': 'via Singapore; West Coast about 3'},
                    {'label': 'Main ports', 'value': 'Priok, Emas', 'note': 'Jakarta and Semarang; Patimban, Surabaya'}],
@@ -312,7 +312,7 @@ SPEC = {'iso': 'IDN',
           'text': ['Indonesia generates about two thirds of its electricity from its own coal, the rest from gas, hydro and geothermal, through the state utility PLN, '
                    'whose tariffs the energy ministry sets every quarter; the industrial tariff I-3 (medium voltage, above 200 kVA) has stood at IDR 1,114.74 per '
                    'kWh since 2017 and was held again for the fourth quarter of 2026, about 6.1 US cents at the current rate, with a peak-hour multiplier and a '
-                   'capacity charge on top. The grid is reliable in Java; the losses are about 9% of output.',
+                   'capacity charge on top. The grid is reliable in Java; the losses are about 6% of output, the lowest of the countries covered.',
                    'Gas is the textile cost. The mills and the dyeing and finishing plants run on gas, and the special industrial price (HGBT) of USD 6 to 6.5 per '
                    'MMBtu, renewed for seven industries including textiles, covered less than 30% of needs in some regions in 2026 as the quotas were tightened, the '
                    'rest bought as LNG at about USD 20; on 29 June the energy minister cut the industrial LNG price to about USD 13 and the ceramics association '
@@ -336,7 +336,7 @@ SPEC = {'iso': 'IDN',
                    {'label': 'Petrol, Pertamax', 'value': '+32%', 'note': '10 June 2026; subsidised fuels held',
                     'trend': {'dir': 'up', 'change': 'June rise', 'short': 'flat', 'long': 'up'}},
                    {'label': 'Brent', 'value': 'USD 94', 'unit': '/bbl', 'note': 'November 2026 average; 107 in October', 'code': 'GLB_BRENT'},
-                   {'label': 'Grid losses', 'value': '9%', 'unit': 'of output', 'note': 'World Bank WDI, latest', 'code': 'ENV_ELOSS'},
+                   {'label': 'Grid losses', 'value': '6.1%', 'unit': 'of output', 'note': 'World Bank WDI, 2024', 'code': 'ENV_ELOSS'},
                    {'label': 'Coal in the mix', 'value': '2/3', 'note': 'of generation; gas, hydro, geothermal the rest'},
                    {'label': 'Outages', 'value': 'low', 'note': 'Java grid; no load-shedding reported in 2026'}],
           'charts': [],
