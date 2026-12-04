@@ -1,5 +1,5 @@
 /**
- * Indonesia-Country-Report: data engine. Version 1.0, 4 December 2026 (from the Kenya engine 1.2).
+ * Indonesia-Country-Report: data engine. Version 1.1, 4 December 2026 (from the Kenya engine 1.2; 1.1: the IMTS world code G001).
  *
  * Four automated sources:
  *   IMF Data Portal (SDMX 3.0): CPI index, exchange rates, reserves, and the monthly goods trade (merchandise trade
@@ -189,14 +189,14 @@ var TRADE_TRACKER = 'BPS Trade Tracker';    // Month, Exports (USD million), Imp
 
 // The IMF publishes the monthly goods trade in several dataflows whose keys differ; the candidates are tried in order
 // and the first that answers with data is kept (the Trade tabs say which one).
+// IMTS key: COUNTRY.INDICATOR.COUNTERPART_COUNTRY.FREQUENCY; the world total is the counterpart G001 (checked on the
+// IDN series, 4 December 2026: the partners are ISO3 codes and the aggregates G-codes).
 var TRADE_SOURCES = {
   exports: [
-    { flow: 'IMTS', key: COUNTRY + '.W00.XG_FOB_USD.M' }, { flow: 'IMTS', key: COUNTRY + '.XG_FOB_USD.W00.M' }, { flow: 'IMTS', key: COUNTRY + '.XG_FOB_USD.M' },
-    { flow: 'IFS',  key: COUNTRY + '.XG_FOB_USD.M' }
+    { flow: 'IMTS', key: COUNTRY + '.XG_FOB_USD.G001.M' }, { flow: 'IMTS', key: COUNTRY + '.XG_FOB_USD.W00.M' }
   ],
   imports: [
-    { flow: 'IMTS', key: COUNTRY + '.W00.MG_CIF_USD.M' }, { flow: 'IMTS', key: COUNTRY + '.MG_CIF_USD.W00.M' }, { flow: 'IMTS', key: COUNTRY + '.MG_CIF_USD.M' },
-    { flow: 'IFS',  key: COUNTRY + '.MG_CIF_USD.M' }
+    { flow: 'IMTS', key: COUNTRY + '.MG_CIF_USD.G001.M' }, { flow: 'IMTS', key: COUNTRY + '.MG_CIF_USD.W00.M' }
   ]
 };
 
