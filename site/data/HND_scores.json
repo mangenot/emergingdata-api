@@ -5,7 +5,7 @@
   {
    "country": "HND",
    "sector": "APP",
-   "score_date": "2026-11-01",
+   "score_date": "2026-12-01",
    "cost_pressure": 3.25,
    "cost_trend": "stable",
    "disruption_risk": 2.07,
@@ -21,12 +21,12 @@
      "inputs": {
       "next_election": "2029-11-25",
       "POL_SANCTIONS": "none",
-      "POL_UNREST_3m": 13,
-      "POL_UNREST_ratio": 0.35,
+      "POL_UNREST_3m": 12,
+      "POL_UNREST_ratio": 0.33,
       "POL_CPI_TI": 22
      },
      "notes": [
-      "risk by rule from the calendar, the sanctions flag and the unrest proxy (no own score): protest events at 0.35 times their yearly average (GDELT), no surge"
+      "risk by rule from the calendar, the sanctions flag and the unrest proxy (no own score): protest events at 0.33 times their yearly average (GDELT), no surge"
      ]
     },
     {
@@ -57,9 +57,9 @@
      "risk": 1,
      "risk_trend": "stable",
      "inputs": {
-      "EXT_RES_MOI": 7.7,
-      "EXT_RES_MOI_how": "reserves 11709 USD m at 2026-08 over average monthly imports 1515 (12 months to 2026-07)",
-      "EXT_RES_MOI_3m_ago": 7.7,
+      "EXT_RES_MOI": 7.5,
+      "EXT_RES_MOI_how": "reserves 11523 USD m at 2026-09 over average monthly imports 1535 (12 months to 2026-08)",
+      "EXT_RES_MOI_3m_ago": 7.5,
       "EXT_RESTR": "none",
       "EXT_RATING": "S&P BB- stable; Moody's B1 stable; Fitch not rated",
       "rating_grade": 12
@@ -76,10 +76,10 @@
      "risk": 1,
      "risk_trend": "stable",
      "inputs": {
-      "depreciation_12m": 3,
-      "FX_VOL": 0.3,
-      "depreciation_3m_annualised": 2.8,
-      "real_depreciation_12m": -0.5
+      "depreciation_12m": 2.6,
+      "FX_VOL": 0.2,
+      "depreciation_3m_annualised": 2,
+      "real_depreciation_12m": -0.9
      },
      "notes": [
       "cost from nominal depreciation less the inflation differential with the US (3% assumed), no REER series"
@@ -128,11 +128,11 @@
      "risk_trend": "stable",
      "inputs": {
       "next_wage_review": "2026-12-15",
-      "wage_usd": 481.02,
-      "wage_how": "HNL 12930.07 in force since 2026-01-01 at 26.88 per USD (2026-09)",
+      "wage_usd": 480.75,
+      "wage_how": "HNL 12930.07 in force since 2026-01-01 at 26.9 per USD (2026-10)",
       "wage_code": "LAB_SECW_USD",
       "rank_among_covered": 5,
-      "wage_usd_change_12m": 4.8
+      "wage_usd_change_12m": 5.2
      },
      "notes": [
       "no strike count: base risk 2 (occasional)",
@@ -207,35 +207,35 @@
     },
     "derived": {
      "EXT_RES_MOI": {
-      "value": 7.7,
-      "date": "2026-08-01",
-      "how": "reserves 11709 USD m at 2026-08 over average monthly imports 1515 (12 months to 2026-07)"
+      "value": 7.5,
+      "date": "2026-09-01",
+      "how": "reserves 11523 USD m at 2026-09 over average monthly imports 1535 (12 months to 2026-08)"
      },
      "FX_12M": {
-      "value": -3,
-      "date": "2026-09-01",
-      "how": "HNL per USD 26.88 at 2026-09 vs 26.08 a year earlier"
+      "value": -2.6,
+      "date": "2026-10-01",
+      "how": "HNL per USD 26.9 at 2026-10 vs 26.21 a year earlier"
      },
      "FX_VOL": {
-      "value": 0.3,
-      "date": "2026-09-01",
+      "value": 0.2,
+      "date": "2026-10-01",
       "how": "annualised standard deviation of monthly changes over 12 months"
      },
      "FIN_REAL": {
       "value": -0.5,
-      "date": "2026-11-01",
-      "how": "policy rate 6% (2026-11) minus inflation 6.53% (2026-06)"
+      "date": "2026-12-01",
+      "how": "policy rate 6% (2026-12) minus inflation 6.53% (2026-06)"
      },
      "LAB_SECW_USD": {
-      "value": 481.02,
+      "value": 480.75,
       "date": "2026-01-01",
-      "how": "HNL 12930.07 in force since 2026-01-01 at 26.88 per USD (2026-09)",
-      "change12": 4.8
+      "how": "HNL 12930.07 in force since 2026-01-01 at 26.9 per USD (2026-10)",
+      "change12": 5.2
      },
      "LAB_MINW_USD": {
-      "value": 554.95,
+      "value": 554.64,
       "date": "2026-01-01",
-      "how": "HNL 14917.2 in force since 2026-01-01 at 26.88 per USD (2026-09)",
+      "how": "HNL 14917.2 in force since 2026-01-01 at 26.9 per USD (2026-10)",
       "change12": null
      }
     }

@@ -5,11 +5,11 @@
   {
    "country": "BGD",
    "sector": "APP",
-   "score_date": "2026-11-01",
+   "score_date": "2026-12-01",
    "cost_pressure": 2.11,
    "cost_trend": "down",
-   "disruption_risk": 3,
-   "risk_trend": "stable",
+   "disruption_risk": 2.6,
+   "risk_trend": "down",
    "sections": [
     {
      "section": "POL",
@@ -21,12 +21,12 @@
      "inputs": {
       "next_election": "2031-02-01",
       "POL_SANCTIONS": "targeted",
-      "POL_UNREST_3m": 251,
-      "POL_UNREST_ratio": 0.4,
+      "POL_UNREST_3m": 365,
+      "POL_UNREST_ratio": 0.65,
       "POL_CPI_TI": 23
      },
      "notes": [
-      "risk by rule from the calendar, the sanctions flag and the unrest proxy (no own score): targeted designations of individuals or entities; protest events at 0.4 times their yearly average (GDELT), no surge"
+      "risk by rule from the calendar, the sanctions flag and the unrest proxy (no own score): targeted designations of individuals or entities; protest events at 0.65 times their yearly average (GDELT), no surge"
      ]
     },
     {
@@ -34,7 +34,7 @@
      "name": "Trade and tariffs",
      "cost": 1,
      "cost_trend": "stable",
-     "risk": 3,
+     "risk": 1,
      "risk_trend": "stable",
      "inputs": {
       "TRD_DEST_US": 17,
@@ -42,11 +42,10 @@
       "TRD_TARIFF_EU": 0,
       "main_market": "EU",
       "TRD_TARIFF_EU_6m_ago": 0,
-      "next_pref_review": "2026-11-24",
       "TRD_PREF": "EU EBA; LDC graduation 2026-11-24, deferral pending"
      },
      "notes": [
-      "preference review within 12 months (a graduation date is a review, not a loss: EBA and GSP run on for years after it)"
+      "no preference review in the calendar: preferences read as secure"
      ]
     },
     {
@@ -58,7 +57,7 @@
      "risk_trend": "stable",
      "inputs": {
       "EXT_RES_MOI": 4.9,
-      "EXT_RES_MOI_how": "reserves 31597 USD m at 2026-07 over average monthly imports 6387 (12 months to 2026-08)",
+      "EXT_RES_MOI_how": "reserves 31597 USD m at 2026-07 over average monthly imports 6497 (12 months to 2026-09)",
       "EXT_RES_MOI_3m_ago": 4.9,
       "EXT_IMF": "New programme under negotiation: USD 4.5 billion requested, agreement targeted December 2026",
       "EXT_RESTR": "partial",
@@ -91,14 +90,14 @@
      "section": "INF",
      "name": "Inflation and prices",
      "cost": 4,
-     "cost_trend": "stable",
+     "cost_trend": "down",
      "risk": 3,
-     "risk_trend": "stable",
+     "risk_trend": "down",
      "inputs": {
-      "INF_CPI": 8.26,
-      "INF_CPI_date": "2026-08",
-      "INF_CPI_3m_avg": 8.6,
-      "INF_CPI_prev3m_avg": 9.1,
+      "INF_CPI": 8.34,
+      "INF_CPI_date": "2026-09",
+      "INF_CPI_3m_avg": 8.3,
+      "INF_CPI_prev3m_avg": 9.2,
       "rank_among_covered": 4
      },
      "notes": [
@@ -198,12 +197,12 @@
      ]
     },
     "risk": {
-     "value": 3,
+     "value": 2.6,
      "covered": 75,
      "used": [
       "Politics and geopolitics 3 x 20",
       "External position 3 x 20",
-      "Trade dependence and preferences 3 x 15",
+      "Trade dependence and preferences 1 x 15",
       "Social climate and labour 3 x 20"
      ],
      "missing": [
@@ -215,7 +214,7 @@
      "EXT_RES_MOI": {
       "value": 4.9,
       "date": "2026-07-01",
-      "how": "reserves 31597 USD m at 2026-07 over average monthly imports 6387 (12 months to 2026-08)"
+      "how": "reserves 31597 USD m at 2026-07 over average monthly imports 6497 (12 months to 2026-09)"
      },
      "FX_12M": {
       "value": -1,
@@ -230,7 +229,7 @@
      "FIN_REAL": {
       "value": 1.2,
       "date": "2026-08-01",
-      "how": "policy rate 9.5% (2026-08) minus inflation 8.26% (2026-08)"
+      "how": "policy rate 9.5% (2026-08) minus inflation 8.34% (2026-09)"
      },
      "LAB_SECW_USD": {
       "value": 101.67,

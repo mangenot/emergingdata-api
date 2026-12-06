@@ -31,20 +31,20 @@
  },
  "BGD": {
   "EXT_RES": {
-   "last": "2026-07",
-   "value": 31596.81
+   "last": "2026-10",
+   "value": 31405.02
   },
   "INF_CPI": {
-   "last": "2026-09",
-   "value": 8.34
+   "last": "2026-10",
+   "value": 8.27
   },
   "FIN_POLICY": {
    "last": "2026-08",
    "value": 9.5
   },
   "EXT_REMIT": {
-   "last": "2026-09",
-   "value": 2766.24
+   "last": "2026-10",
+   "value": 2873.63
   },
   "POL_UNREST": {
    "last": "2026-11",

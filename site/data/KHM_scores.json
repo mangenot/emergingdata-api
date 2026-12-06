@@ -5,7 +5,7 @@
   {
    "country": "KHM",
    "sector": "APP",
-   "score_date": "2026-11-01",
+   "score_date": "2026-12-01",
    "cost_pressure": 4,
    "cost_trend": "stable",
    "disruption_risk": 2.2,
@@ -21,12 +21,12 @@
      "inputs": {
       "next_election": "2027-06-06",
       "security_event": "2025-07-24",
-      "POL_UNREST_3m": 18,
-      "POL_UNREST_ratio": 0.39,
+      "POL_UNREST_3m": 21,
+      "POL_UNREST_ratio": 0.48,
       "POL_CPI_TI": 21
      },
      "notes": [
-      "risk by rule from the calendar, the sanctions flag and the unrest proxy (no own score): election within 12 months (2027-06-06); security event in the last 18 months (2025-07-24); protest events at 0.39 times their yearly average (GDELT), no surge"
+      "risk by rule from the calendar, the sanctions flag and the unrest proxy (no own score): election within 12 months (2027-06-06); security event in the last 18 months (2025-07-24); protest events at 0.48 times their yearly average (GDELT), no surge"
      ]
     },
     {
@@ -57,9 +57,9 @@
      "risk": 1,
      "risk_trend": "stable",
      "inputs": {
-      "EXT_RES_MOI": 7.2,
-      "EXT_RES_MOI_how": "reserves 24446 USD m at 2026-07 over average monthly imports 3393 (12 months to 2026-10)",
-      "EXT_RES_MOI_3m_ago": 7.4,
+      "EXT_RES_MOI": 7,
+      "EXT_RES_MOI_how": "reserves 23898 USD m at 2026-09 over average monthly imports 3410 (12 months to 2026-11)",
+      "EXT_RES_MOI_3m_ago": 7.1,
       "EXT_IMF": "No programme; 2025 Article IV concluded 25 November 2025",
       "EXT_RESTR": "none"
      },
@@ -75,9 +75,9 @@
      "risk": 1,
      "risk_trend": "stable",
      "inputs": {
-      "depreciation_12m": 1,
+      "depreciation_12m": 1.2,
       "FX_VOL": 0,
-      "real_depreciation_12m": -0.8
+      "real_depreciation_12m": -1.7
      },
      "notes": [
       "dollarised economy: currency risk scored 1 and flagged",
@@ -92,10 +92,10 @@
      "risk": 2,
      "risk_trend": "down",
      "inputs": {
-      "INF_CPI": 4.787,
-      "INF_CPI_date": "2026-08",
-      "INF_CPI_3m_avg": 5.7,
-      "INF_CPI_prev3m_avg": 6.2,
+      "INF_CPI": 5.94,
+      "INF_CPI_date": "2026-10",
+      "INF_CPI_3m_avg": 5.3,
+      "INF_CPI_prev3m_avg": 6.5,
       "rank_among_covered": 1
      },
      "notes": [
@@ -201,18 +201,18 @@
     },
     "derived": {
      "EXT_RES_MOI": {
-      "value": 7.2,
-      "date": "2026-07-01",
-      "how": "reserves 24446 USD m at 2026-07 over average monthly imports 3393 (12 months to 2026-10)"
+      "value": 7,
+      "date": "2026-09-01",
+      "how": "reserves 23898 USD m at 2026-09 over average monthly imports 3410 (12 months to 2026-11)"
      },
      "FX_12M": {
-      "value": -1,
-      "date": "2026-08-01",
-      "how": "KHR per USD 4049.73 at 2026-08 vs 4008.37 a year earlier"
+      "value": -1.2,
+      "date": "2026-10-01",
+      "how": "KHR per USD 4072.95 at 2026-10 vs 4022.56 a year earlier"
      },
      "FX_VOL": {
       "value": 0,
-      "date": "2026-11-01",
+      "date": "2026-12-01",
       "how": "dollarised economy: no currency risk on USD contracts, flagged"
      },
      "LAB_SECW_USD": {

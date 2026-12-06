@@ -1,15 +1,15 @@
 {
  "sector": "APP",
- "count": 5,
+ "count": 6,
  "countries": [
   {
    "country": "BGD",
    "sector": "APP",
-   "score_date": "2026-11-01",
+   "score_date": "2026-12-01",
    "cost_pressure": 2.11,
    "cost_trend": "down",
-   "disruption_risk": 3,
-   "risk_trend": "stable",
+   "disruption_risk": 2.6,
+   "risk_trend": "down",
    "sections": [
     {
      "section": "POL",
@@ -21,12 +21,12 @@
      "inputs": {
       "next_election": "2031-02-01",
       "POL_SANCTIONS": "targeted",
-      "POL_UNREST_3m": 251,
-      "POL_UNREST_ratio": 0.4,
+      "POL_UNREST_3m": 365,
+      "POL_UNREST_ratio": 0.65,
       "POL_CPI_TI": 23
      },
      "notes": [
-      "risk by rule from the calendar, the sanctions flag and the unrest proxy (no own score): targeted designations of individuals or entities; protest events at 0.4 times their yearly average (GDELT), no surge"
+      "risk by rule from the calendar, the sanctions flag and the unrest proxy (no own score): targeted designations of individuals or entities; protest events at 0.65 times their yearly average (GDELT), no surge"
      ]
     },
     {
@@ -34,7 +34,7 @@
      "name": "Trade and tariffs",
      "cost": 1,
      "cost_trend": "stable",
-     "risk": 3,
+     "risk": 1,
      "risk_trend": "stable",
      "inputs": {
       "TRD_DEST_US": 17,
@@ -42,11 +42,10 @@
       "TRD_TARIFF_EU": 0,
       "main_market": "EU",
       "TRD_TARIFF_EU_6m_ago": 0,
-      "next_pref_review": "2026-11-24",
       "TRD_PREF": "EU EBA; LDC graduation 2026-11-24, deferral pending"
      },
      "notes": [
-      "preference review within 12 months (a graduation date is a review, not a loss: EBA and GSP run on for years after it)"
+      "no preference review in the calendar: preferences read as secure"
      ]
     },
     {
@@ -58,7 +57,7 @@
      "risk_trend": "stable",
      "inputs": {
       "EXT_RES_MOI": 4.9,
-      "EXT_RES_MOI_how": "reserves 31597 USD m at 2026-07 over average monthly imports 6387 (12 months to 2026-08)",
+      "EXT_RES_MOI_how": "reserves 31597 USD m at 2026-07 over average monthly imports 6497 (12 months to 2026-09)",
       "EXT_RES_MOI_3m_ago": 4.9,
       "EXT_IMF": "New programme under negotiation: USD 4.5 billion requested, agreement targeted December 2026",
       "EXT_RESTR": "partial",
@@ -91,14 +90,14 @@
      "section": "INF",
      "name": "Inflation and prices",
      "cost": 4,
-     "cost_trend": "stable",
+     "cost_trend": "down",
      "risk": 3,
-     "risk_trend": "stable",
+     "risk_trend": "down",
      "inputs": {
-      "INF_CPI": 8.26,
-      "INF_CPI_date": "2026-08",
-      "INF_CPI_3m_avg": 8.6,
-      "INF_CPI_prev3m_avg": 9.1,
+      "INF_CPI": 8.34,
+      "INF_CPI_date": "2026-09",
+      "INF_CPI_3m_avg": 8.3,
+      "INF_CPI_prev3m_avg": 9.2,
       "rank_among_covered": 4
      },
      "notes": [
@@ -198,12 +197,12 @@
      ]
     },
     "risk": {
-     "value": 3,
+     "value": 2.6,
      "covered": 75,
      "used": [
       "Politics and geopolitics 3 x 20",
       "External position 3 x 20",
-      "Trade dependence and preferences 3 x 15",
+      "Trade dependence and preferences 1 x 15",
       "Social climate and labour 3 x 20"
      ],
      "missing": [
@@ -215,7 +214,7 @@
      "EXT_RES_MOI": {
       "value": 4.9,
       "date": "2026-07-01",
-      "how": "reserves 31597 USD m at 2026-07 over average monthly imports 6387 (12 months to 2026-08)"
+      "how": "reserves 31597 USD m at 2026-07 over average monthly imports 6497 (12 months to 2026-09)"
      },
      "FX_12M": {
       "value": -1,
@@ -230,7 +229,7 @@
      "FIN_REAL": {
       "value": 1.2,
       "date": "2026-08-01",
-      "how": "policy rate 9.5% (2026-08) minus inflation 8.26% (2026-08)"
+      "how": "policy rate 9.5% (2026-08) minus inflation 8.34% (2026-09)"
      },
      "LAB_SECW_USD": {
       "value": 101.67,
@@ -244,7 +243,7 @@
   {
    "country": "HND",
    "sector": "APP",
-   "score_date": "2026-11-01",
+   "score_date": "2026-12-01",
    "cost_pressure": 3.25,
    "cost_trend": "stable",
    "disruption_risk": 2.07,
@@ -260,12 +259,12 @@
      "inputs": {
       "next_election": "2029-11-25",
       "POL_SANCTIONS": "none",
-      "POL_UNREST_3m": 13,
-      "POL_UNREST_ratio": 0.35,
+      "POL_UNREST_3m": 12,
+      "POL_UNREST_ratio": 0.33,
       "POL_CPI_TI": 22
      },
      "notes": [
-      "risk by rule from the calendar, the sanctions flag and the unrest proxy (no own score): protest events at 0.35 times their yearly average (GDELT), no surge"
+      "risk by rule from the calendar, the sanctions flag and the unrest proxy (no own score): protest events at 0.33 times their yearly average (GDELT), no surge"
      ]
     },
     {
@@ -296,9 +295,9 @@
      "risk": 1,
      "risk_trend": "stable",
      "inputs": {
-      "EXT_RES_MOI": 7.7,
-      "EXT_RES_MOI_how": "reserves 11709 USD m at 2026-08 over average monthly imports 1515 (12 months to 2026-07)",
-      "EXT_RES_MOI_3m_ago": 7.7,
+      "EXT_RES_MOI": 7.5,
+      "EXT_RES_MOI_how": "reserves 11523 USD m at 2026-09 over average monthly imports 1535 (12 months to 2026-08)",
+      "EXT_RES_MOI_3m_ago": 7.5,
       "EXT_RESTR": "none",
       "EXT_RATING": "S&P BB- stable; Moody's B1 stable; Fitch not rated",
       "rating_grade": 12
@@ -315,10 +314,10 @@
      "risk": 1,
      "risk_trend": "stable",
      "inputs": {
-      "depreciation_12m": 3,
-      "FX_VOL": 0.3,
-      "depreciation_3m_annualised": 2.8,
-      "real_depreciation_12m": -0.5
+      "depreciation_12m": 2.6,
+      "FX_VOL": 0.2,
+      "depreciation_3m_annualised": 2,
+      "real_depreciation_12m": -0.9
      },
      "notes": [
       "cost from nominal depreciation less the inflation differential with the US (3% assumed), no REER series"
@@ -367,11 +366,11 @@
      "risk_trend": "stable",
      "inputs": {
       "next_wage_review": "2026-12-15",
-      "wage_usd": 481.02,
-      "wage_how": "HNL 12930.07 in force since 2026-01-01 at 26.88 per USD (2026-09)",
+      "wage_usd": 480.75,
+      "wage_how": "HNL 12930.07 in force since 2026-01-01 at 26.9 per USD (2026-10)",
       "wage_code": "LAB_SECW_USD",
       "rank_among_covered": 5,
-      "wage_usd_change_12m": 4.8
+      "wage_usd_change_12m": 5.2
      },
      "notes": [
       "no strike count: base risk 2 (occasional)",
@@ -446,36 +445,269 @@
     },
     "derived": {
      "EXT_RES_MOI": {
-      "value": 7.7,
-      "date": "2026-08-01",
-      "how": "reserves 11709 USD m at 2026-08 over average monthly imports 1515 (12 months to 2026-07)"
+      "value": 7.5,
+      "date": "2026-09-01",
+      "how": "reserves 11523 USD m at 2026-09 over average monthly imports 1535 (12 months to 2026-08)"
      },
      "FX_12M": {
-      "value": -3,
-      "date": "2026-09-01",
-      "how": "HNL per USD 26.88 at 2026-09 vs 26.08 a year earlier"
+      "value": -2.6,
+      "date": "2026-10-01",
+      "how": "HNL per USD 26.9 at 2026-10 vs 26.21 a year earlier"
      },
      "FX_VOL": {
-      "value": 0.3,
-      "date": "2026-09-01",
+      "value": 0.2,
+      "date": "2026-10-01",
       "how": "annualised standard deviation of monthly changes over 12 months"
      },
      "FIN_REAL": {
       "value": -0.5,
-      "date": "2026-11-01",
-      "how": "policy rate 6% (2026-11) minus inflation 6.53% (2026-06)"
+      "date": "2026-12-01",
+      "how": "policy rate 6% (2026-12) minus inflation 6.53% (2026-06)"
      },
      "LAB_SECW_USD": {
-      "value": 481.02,
+      "value": 480.75,
       "date": "2026-01-01",
-      "how": "HNL 12930.07 in force since 2026-01-01 at 26.88 per USD (2026-09)",
-      "change12": 4.8
+      "how": "HNL 12930.07 in force since 2026-01-01 at 26.9 per USD (2026-10)",
+      "change12": 5.2
      },
      "LAB_MINW_USD": {
-      "value": 554.95,
+      "value": 554.64,
       "date": "2026-01-01",
-      "how": "HNL 14917.2 in force since 2026-01-01 at 26.88 per USD (2026-09)",
+      "how": "HNL 14917.2 in force since 2026-01-01 at 26.9 per USD (2026-10)",
       "change12": null
+     }
+    }
+   }
+  },
+  {
+   "country": "IDN",
+   "sector": "APP",
+   "score_date": "2026-12-01",
+   "cost_pressure": 2.5,
+   "cost_trend": "up",
+   "disruption_risk": 1.8,
+   "risk_trend": "stable",
+   "sections": [
+    {
+     "section": "POL",
+     "name": "Politics and geopolitics",
+     "cost": 3,
+     "cost_trend": "stable",
+     "risk": 2,
+     "risk_trend": "stable",
+     "inputs": {
+      "next_election": "2029-02-14",
+      "POL_SANCTIONS": "none",
+      "POL_UNREST_3m": 235,
+      "POL_UNREST_ratio": 0.61,
+      "POL_CPI_TI": 34
+     },
+     "notes": [
+      "risk by rule from the calendar, the sanctions flag and the unrest proxy (no own score): protest events at 0.61 times their yearly average (GDELT), no surge"
+     ]
+    },
+    {
+     "section": "TRD",
+     "name": "Trade and tariffs",
+     "cost": 5,
+     "cost_trend": "stable",
+     "risk": 3,
+     "risk_trend": "stable",
+     "inputs": {
+      "TRD_DEST_US": 50,
+      "TRD_DEST_EU": 14,
+      "TRD_TARIFF_US": 35,
+      "main_market": "US",
+      "TRD_TARIFF_US_6m_ago": 35,
+      "next_pref_review": "2026-12-31",
+      "TRD_PREF": "US: Agreement on Reciprocal Trade of 19 February 2026 (19% reciprocal tariff, 0% tariff-rate quota for textiles and apparel tied to US fibre inputs). EU: GSP ends 31 December 2026; CEPA signed 21 November 2026, provisional application expected early 2027, ratification pending. No LDC status, no AGOA-type preference."
+     },
+     "notes": [
+      "preference review within 12 months (a graduation date is a review, not a loss: EBA and GSP run on for years after it)"
+     ]
+    },
+    {
+     "section": "EXT",
+     "name": "External position and sovereign risk",
+     "cost": 1,
+     "cost_trend": "stable",
+     "risk": 1,
+     "risk_trend": "stable",
+     "inputs": {
+      "EXT_RES_MOI": 6.3,
+      "EXT_RES_MOI_how": "reserves 146276 USD m at 2026-09 over average monthly imports 23346 (12 months to 2026-10)",
+      "EXT_RES_MOI_3m_ago": 6.4,
+      "EXT_IMF": "none",
+      "EXT_RESTR": "none",
+      "EXT_RATING": "BBB (S&P stable, 13 July 2026; Fitch negative outlook since 4 March 2026; Moody's Baa2 negative outlook since 5 February 2026)",
+      "rating_grade": 9
+     },
+     "notes": [
+      "cost from the rating as a proxy for the sovereign spread (BB- or better 2, B+ and B 3, B- 4, CCC 5)"
+     ]
+    },
+    {
+     "section": "FX",
+     "name": "Currency",
+     "cost": 2,
+     "cost_trend": "up",
+     "risk": 2,
+     "risk_trend": "down",
+     "inputs": {
+      "depreciation_12m": 7.7,
+      "FX_VOL": 3.3,
+      "depreciation_3m_annualised": -0.5,
+      "real_depreciation_12m": 7.5
+     },
+     "notes": [
+      "cost from nominal depreciation less the inflation differential with the US (3% assumed), no REER series"
+     ]
+    },
+    {
+     "section": "INF",
+     "name": "Inflation and prices",
+     "cost": 1,
+     "cost_trend": "stable",
+     "risk": 1,
+     "risk_trend": "stable",
+     "inputs": {
+      "INF_CPI": 3.23,
+      "INF_CPI_date": "2026-10",
+      "INF_CPI_3m_avg": 3.2,
+      "INF_CPI_prev3m_avg": 3.1,
+      "rank_among_covered": 1
+     },
+     "notes": [
+      "cost = rank of the inflation rate among the covered countries (1 = lowest)"
+     ]
+    },
+    {
+     "section": "FIN",
+     "name": "Credit and financing costs",
+     "cost": 3,
+     "cost_trend": "stable",
+     "risk": null,
+     "risk_trend": "stable",
+     "inputs": {
+      "FIN_REAL": 2.8,
+      "FIN_POLICY": 6
+     },
+     "notes": [
+      "no NPL ratio: risk score empty",
+      "cost from the policy rate plus 4 points as a proxy for the lending rate"
+     ]
+    },
+    {
+     "section": "LAB",
+     "name": "Labour costs and social climate",
+     "cost": 1,
+     "cost_trend": "stable",
+     "risk": 2,
+     "risk_trend": "stable",
+     "inputs": {
+      "next_wage_review": "2027-11-21",
+      "wage_usd": 129.42,
+      "wage_how": "IDR 2327386 in force since 2026-01-01 at 17983.82 per USD (2026-10)",
+      "wage_code": "LAB_MINW_USD",
+      "rank_among_covered": 1,
+      "wage_usd_change_12m": -0.9
+     },
+     "notes": [
+      "no strike count: base risk 2 (occasional)",
+      "cost = rank of the USD wage among the covered countries (1 = cheapest)"
+     ]
+    },
+    {
+     "section": "INV",
+     "name": "Investment and capital markets",
+     "cost": null,
+     "cost_trend": "stable",
+     "risk": null,
+     "risk_trend": "stable",
+     "inputs": {},
+     "notes": [
+      "no FDI, portfolio flow or business climate series loaded: scores empty"
+     ]
+    },
+    {
+     "section": "ENV",
+     "name": "Energy, logistics and climate",
+     "cost": null,
+     "cost_trend": "stable",
+     "risk": null,
+     "risk_trend": "stable",
+     "inputs": {},
+     "notes": [
+      "no outage series: risk score empty",
+      "no electricity tariff: cost score empty"
+     ]
+    },
+    {
+     "section": "GLB",
+     "name": "Global drivers",
+     "cost": null,
+     "cost_trend": null,
+     "risk": null,
+     "risk_trend": null,
+     "inputs": null,
+     "notes": null
+    }
+   ],
+   "composite_detail": {
+    "cost": {
+     "value": 2.5,
+     "covered": 80,
+     "used": [
+      "Labour cost 1 x 30",
+      "Currency 2 x 20",
+      "Financing 3 x 10",
+      "Trade and tariffs 5 x 20"
+     ],
+     "missing": [
+      "Energy",
+      "Logistics and freight"
+     ]
+    },
+    "risk": {
+     "value": 1.8,
+     "covered": 75,
+     "used": [
+      "Politics and geopolitics 2 x 20",
+      "External position 1 x 20",
+      "Trade dependence and preferences 3 x 15",
+      "Social climate and labour 1.5 x 20"
+     ],
+     "missing": [
+      "Logistics and energy reliability",
+      "Climate"
+     ]
+    },
+    "derived": {
+     "EXT_RES_MOI": {
+      "value": 6.3,
+      "date": "2026-09-01",
+      "how": "reserves 146276 USD m at 2026-09 over average monthly imports 23346 (12 months to 2026-10)"
+     },
+     "FX_12M": {
+      "value": -7.7,
+      "date": "2026-10-01",
+      "how": "IDR per USD 17983.82 at 2026-10 vs 16607.35 a year earlier"
+     },
+     "FX_VOL": {
+      "value": 3.3,
+      "date": "2026-10-01",
+      "how": "annualised standard deviation of monthly changes over 12 months"
+     },
+     "FIN_REAL": {
+      "value": 2.8,
+      "date": "2026-12-01",
+      "how": "policy rate 6% (2026-12) minus inflation 3.23% (2026-10)"
+     },
+     "LAB_MINW_USD": {
+      "value": 129.42,
+      "date": "2026-01-01",
+      "how": "IDR 2327386 in force since 2026-01-01 at 17983.82 per USD (2026-10)",
+      "change12": -0.9
      }
     }
    }
@@ -483,7 +715,7 @@
   {
    "country": "KEN",
    "sector": "APP",
-   "score_date": "2026-11-01",
+   "score_date": "2026-12-01",
    "cost_pressure": 2.38,
    "cost_trend": "down",
    "disruption_risk": 2.47,
@@ -499,12 +731,12 @@
      "inputs": {
       "next_election": "2027-08-09",
       "POL_SANCTIONS": "none",
-      "POL_UNREST_3m": 180,
-      "POL_UNREST_ratio": 0.97,
+      "POL_UNREST_3m": 166,
+      "POL_UNREST_ratio": 0.88,
       "POL_CPI_TI": 32
      },
      "notes": [
-      "risk by rule from the calendar, the sanctions flag and the unrest proxy (no own score): election within 12 months (2027-08-09); protest events at 0.97 times their yearly average (GDELT), no surge"
+      "risk by rule from the calendar, the sanctions flag and the unrest proxy (no own score): election within 12 months (2027-08-09); protest events at 0.88 times their yearly average (GDELT), no surge"
      ]
     },
     {
@@ -535,9 +767,9 @@
      "risk": 1,
      "risk_trend": "stable",
      "inputs": {
-      "EXT_RES_MOI": 6.5,
-      "EXT_RES_MOI_how": "reserves 14729 USD m at 2026-08 over average monthly imports 2256 (12 months to 2026-07)",
-      "EXT_RES_MOI_3m_ago": 6.5,
+      "EXT_RES_MOI": 6.2,
+      "EXT_RES_MOI_how": "reserves 14696 USD m at 2026-09 over average monthly imports 2377 (12 months to 2026-09)",
+      "EXT_RES_MOI_3m_ago": 6.2,
       "EXT_RESTR": "none",
       "EXT_RATING": "Fitch B- stable; S&P B stable; Moody's B3 stable",
       "rating_grade": 15
@@ -554,11 +786,11 @@
      "risk": 1,
      "risk_trend": "stable",
      "inputs": {
-      "depreciation_12m": 0.2,
+      "depreciation_12m": 0.5,
       "FX_VOL": 0.5,
       "FX_PARALLEL": 0,
-      "depreciation_3m_annualised": 0.2,
-      "real_depreciation_12m": -4.1
+      "depreciation_3m_annualised": 1.6,
+      "real_depreciation_12m": -3.8
      },
      "notes": [
       "cost from nominal depreciation less the inflation differential with the US (3% assumed), no REER series"
@@ -609,8 +841,8 @@
      "risk_trend": "stable",
      "inputs": {
       "next_wage_review": "2027-05-01",
-      "wage_usd": 139.32,
-      "wage_how": "KES 18047.4 in force since 2026-05-01 at 129.54 per USD (2026-09)",
+      "wage_usd": 138.98,
+      "wage_how": "KES 18047.4 in force since 2026-05-01 at 129.86 per USD (2026-10)",
       "wage_code": "LAB_SECW_USD",
       "rank_among_covered": 2
      },
@@ -687,35 +919,35 @@
     },
     "derived": {
      "EXT_RES_MOI": {
-      "value": 6.5,
-      "date": "2026-08-01",
-      "how": "reserves 14729 USD m at 2026-08 over average monthly imports 2256 (12 months to 2026-07)"
+      "value": 6.2,
+      "date": "2026-09-01",
+      "how": "reserves 14696 USD m at 2026-09 over average monthly imports 2377 (12 months to 2026-09)"
      },
      "FX_12M": {
-      "value": -0.2,
-      "date": "2026-09-01",
-      "how": "KES per USD 129.54 at 2026-09 vs 129.24 a year earlier"
+      "value": -0.5,
+      "date": "2026-10-01",
+      "how": "KES per USD 129.86 at 2026-10 vs 129.24 a year earlier"
      },
      "FX_VOL": {
       "value": 0.5,
-      "date": "2026-09-01",
+      "date": "2026-10-01",
       "how": "annualised standard deviation of monthly changes over 12 months"
      },
      "FIN_REAL": {
       "value": 1.4,
-      "date": "2026-11-01",
-      "how": "policy rate 8.75% (2026-11) minus inflation 7.32% (2026-10)"
+      "date": "2026-12-01",
+      "how": "policy rate 8.75% (2026-12) minus inflation 7.32% (2026-10)"
      },
      "LAB_SECW_USD": {
-      "value": 139.32,
+      "value": 138.98,
       "date": "2026-05-01",
-      "how": "KES 18047.4 in force since 2026-05-01 at 129.54 per USD (2026-09)",
+      "how": "KES 18047.4 in force since 2026-05-01 at 129.86 per USD (2026-10)",
       "change12": null
      },
      "LAB_MINW_USD": {
-      "value": 139.32,
+      "value": 138.98,
       "date": "2026-05-01",
-      "how": "KES 18047.4 in force since 2026-05-01 at 129.54 per USD (2026-09)",
+      "how": "KES 18047.4 in force since 2026-05-01 at 129.86 per USD (2026-10)",
       "change12": null
      }
     }
@@ -724,7 +956,7 @@
   {
    "country": "KHM",
    "sector": "APP",
-   "score_date": "2026-11-01",
+   "score_date": "2026-12-01",
    "cost_pressure": 4,
    "cost_trend": "stable",
    "disruption_risk": 2.2,
@@ -740,12 +972,12 @@
      "inputs": {
       "next_election": "2027-06-06",
       "security_event": "2025-07-24",
-      "POL_UNREST_3m": 18,
-      "POL_UNREST_ratio": 0.39,
+      "POL_UNREST_3m": 21,
+      "POL_UNREST_ratio": 0.48,
       "POL_CPI_TI": 21
      },
      "notes": [
-      "risk by rule from the calendar, the sanctions flag and the unrest proxy (no own score): election within 12 months (2027-06-06); security event in the last 18 months (2025-07-24); protest events at 0.39 times their yearly average (GDELT), no surge"
+      "risk by rule from the calendar, the sanctions flag and the unrest proxy (no own score): election within 12 months (2027-06-06); security event in the last 18 months (2025-07-24); protest events at 0.48 times their yearly average (GDELT), no surge"
      ]
     },
     {
@@ -776,9 +1008,9 @@
      "risk": 1,
      "risk_trend": "stable",
      "inputs": {
-      "EXT_RES_MOI": 7.2,
-      "EXT_RES_MOI_how": "reserves 24446 USD m at 2026-07 over average monthly imports 3393 (12 months to 2026-10)",
-      "EXT_RES_MOI_3m_ago": 7.4,
+      "EXT_RES_MOI": 7,
+      "EXT_RES_MOI_how": "reserves 23898 USD m at 2026-09 over average monthly imports 3410 (12 months to 2026-11)",
+      "EXT_RES_MOI_3m_ago": 7.1,
       "EXT_IMF": "No programme; 2025 Article IV concluded 25 November 2025",
       "EXT_RESTR": "none"
      },
@@ -794,9 +1026,9 @@
      "risk": 1,
      "risk_trend": "stable",
      "inputs": {
-      "depreciation_12m": 1,
+      "depreciation_12m": 1.2,
       "FX_VOL": 0,
-      "real_depreciation_12m": -0.8
+      "real_depreciation_12m": -1.7
      },
      "notes": [
       "dollarised economy: currency risk scored 1 and flagged",
@@ -811,10 +1043,10 @@
      "risk": 2,
      "risk_trend": "down",
      "inputs": {
-      "INF_CPI": 4.787,
-      "INF_CPI_date": "2026-08",
-      "INF_CPI_3m_avg": 5.7,
-      "INF_CPI_prev3m_avg": 6.2,
+      "INF_CPI": 5.94,
+      "INF_CPI_date": "2026-10",
+      "INF_CPI_3m_avg": 5.3,
+      "INF_CPI_prev3m_avg": 6.5,
       "rank_among_covered": 1
      },
      "notes": [
@@ -920,18 +1152,18 @@
     },
     "derived": {
      "EXT_RES_MOI": {
-      "value": 7.2,
-      "date": "2026-07-01",
-      "how": "reserves 24446 USD m at 2026-07 over average monthly imports 3393 (12 months to 2026-10)"
+      "value": 7,
+      "date": "2026-09-01",
+      "how": "reserves 23898 USD m at 2026-09 over average monthly imports 3410 (12 months to 2026-11)"
      },
      "FX_12M": {
-      "value": -1,
-      "date": "2026-08-01",
-      "how": "KHR per USD 4049.73 at 2026-08 vs 4008.37 a year earlier"
+      "value": -1.2,
+      "date": "2026-10-01",
+      "how": "KHR per USD 4072.95 at 2026-10 vs 4022.56 a year earlier"
      },
      "FX_VOL": {
       "value": 0,
-      "date": "2026-11-01",
+      "date": "2026-12-01",
       "how": "dollarised economy: no currency risk on USD contracts, flagged"
      },
      "LAB_SECW_USD": {
@@ -950,10 +1182,10 @@
   {
    "country": "PAK",
    "sector": "APP",
-   "score_date": "2026-11-01",
+   "score_date": "2026-12-01",
    "cost_pressure": 2.88,
    "cost_trend": "up",
-   "disruption_risk": 2.6,
+   "disruption_risk": 2.73,
    "risk_trend": "down",
    "sections": [
     {
@@ -966,12 +1198,12 @@
      "inputs": {
       "next_election": "2029-02-01",
       "POL_SANCTIONS": "targeted",
-      "POL_UNREST_3m": 590,
-      "POL_UNREST_ratio": 0.89,
+      "POL_UNREST_3m": 487,
+      "POL_UNREST_ratio": 0.75,
       "POL_CPI_TI": 27
      },
      "notes": [
-      "risk by rule from the calendar, the sanctions flag and the unrest proxy (no own score): targeted designations of individuals or entities; protest events at 0.89 times their yearly average (GDELT), no surge"
+      "risk by rule from the calendar, the sanctions flag and the unrest proxy (no own score): targeted designations of individuals or entities; protest events at 0.75 times their yearly average (GDELT), no surge"
      ]
     },
     {
@@ -1000,11 +1232,11 @@
      "cost": 3,
      "cost_trend": "stable",
      "risk": 2,
-     "risk_trend": "down",
+     "risk_trend": "stable",
      "inputs": {
-      "EXT_RES_MOI": 5.7,
-      "EXT_RES_MOI_how": "reserves 31584 USD m at 2026-09 over average monthly imports 5563 (12 months to 2026-09)",
-      "EXT_RES_MOI_3m_ago": 5.1,
+      "EXT_RES_MOI": 5.5,
+      "EXT_RES_MOI_how": "reserves 31080 USD m at 2026-10 over average monthly imports 5601 (12 months to 2026-10)",
+      "EXT_RES_MOI_3m_ago": 5.7,
       "EXT_IMF": "Staff-level agreement on the 4th EFF and 3rd RSF reviews; USD 1.2 billion pending board approval",
       "EXT_RATING": "Fitch B- stable; S&P B stable; Moody's B3 stable",
       "rating_grade": 15
@@ -1024,7 +1256,7 @@
       "depreciation_12m": -1.6,
       "FX_VOL": 0,
       "depreciation_3m_annualised": -1.5,
-      "real_depreciation_12m": -8.2
+      "real_depreciation_12m": -8.3
      },
      "notes": [
       "cost from nominal depreciation less the inflation differential with the US (3% assumed), no REER series"
@@ -1034,14 +1266,14 @@
      "section": "INF",
      "name": "Inflation and prices",
      "cost": 5,
-     "cost_trend": "stable",
+     "cost_trend": "down",
      "risk": 3,
-     "risk_trend": "stable",
+     "risk_trend": "down",
      "inputs": {
-      "INF_CPI": 9.61,
-      "INF_CPI_date": "2026-10",
-      "INF_CPI_3m_avg": 10.3,
-      "INF_CPI_prev3m_avg": 10.6,
+      "INF_CPI": 9.74,
+      "INF_CPI_date": "2026-11",
+      "INF_CPI_3m_avg": 9.9,
+      "INF_CPI_prev3m_avg": 10.5,
       "rank_among_covered": 5
      },
      "notes": [
@@ -1059,7 +1291,7 @@
       "FIN_NPL": 5.5,
       "FIN_NPL_date": "2026-06",
       "FIN_NPL_previous": 6.1,
-      "FIN_REAL": 2.4,
+      "FIN_REAL": 2.3,
       "FIN_POLICY": 12
      },
      "notes": [
@@ -1071,7 +1303,7 @@
      "name": "Labour costs and social climate",
      "cost": 3,
      "cost_trend": "stable",
-     "risk": 2,
+     "risk": 3,
      "risk_trend": "stable",
      "inputs": {
       "next_wage_review": "2027-06-15",
@@ -1083,6 +1315,7 @@
      },
      "notes": [
       "no strike count: base risk 2 (occasional)",
+      "one notch added: wage review due within 6 months (2027-06-15)",
       "cost = rank of the USD wage among the covered countries (1 = cheapest)"
      ]
     },
@@ -1138,13 +1371,13 @@
      ]
     },
     "risk": {
-     "value": 2.6,
+     "value": 2.73,
      "covered": 75,
      "used": [
       "Politics and geopolitics 3 x 20",
       "External position 2 x 20",
       "Trade dependence and preferences 3 x 15",
-      "Social climate and labour 2.5 x 20"
+      "Social climate and labour 3 x 20"
      ],
      "missing": [
       "Logistics and energy reliability",
@@ -1153,9 +1386,9 @@
     },
     "derived": {
      "EXT_RES_MOI": {
-      "value": 5.7,
-      "date": "2026-09-01",
-      "how": "reserves 31584 USD m at 2026-09 over average monthly imports 5563 (12 months to 2026-09)"
+      "value": 5.5,
+      "date": "2026-10-01",
+      "how": "reserves 31080 USD m at 2026-10 over average monthly imports 5601 (12 months to 2026-10)"
      },
      "FX_12M": {
       "value": 1.6,
@@ -1168,9 +1401,9 @@
       "how": "annualised standard deviation of monthly changes over 12 months"
      },
      "FIN_REAL": {
-      "value": 2.4,
-      "date": "2026-11-01",
-      "how": "policy rate 12% (2026-11) minus inflation 9.61% (2026-10)"
+      "value": 2.3,
+      "date": "2026-12-01",
+      "how": "policy rate 12% (2026-12) minus inflation 9.74% (2026-11)"
      },
      "LAB_SECW_USD": {
       "value": 144.29,
