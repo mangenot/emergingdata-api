@@ -133,13 +133,13 @@ body.admin-bar .ed-report section[id]{scroll-margin-top:88px}
 .ed-report .updates li .d{position:absolute;left:.2em;top:.75em}
 .ed-report .charts{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px 22px;margin-top:18px}
 .ed-report .charts:has(> .chart:only-child){grid-template-columns:minmax(280px,560px)}
-.ed-report .chart{min-width:0}
+.ed-report .chart{min-width:0;display:flex;flex-direction:column}      /* the plots of a row line up whatever the length of the unit line */
 .ed-report .chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-bottom:4px;border-bottom:1px solid var(--line)}
 .ed-report .chart-head h3{font-family:var(--font-body);font-size:1rem;font-weight:600}
 .ed-report .chart-head .last{font-size:.9rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 .ed-report .chart-unit{font-size:.8rem;color:var(--muted);margin-top:4px}
 .ed-report .chart-unit .chg{display:inline-block;margin-left:.5em;color:var(--fg);font-variant-numeric:tabular-nums}
-.ed-report .chart-body{position:relative;margin-top:4px}
+.ed-report .chart-body{position:relative;margin-top:auto;padding-top:4px}
 .ed-report .chart svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
 .ed-report .chart .grid{stroke:var(--grid);stroke-width:1}
 .ed-report .chart .axis{stroke:var(--line);stroke-width:1}
@@ -276,7 +276,7 @@ body.admin-bar .ed-report section[id]{scroll-margin-top:88px}
 .ed-report .chart.fx .chart-unit{font-size:.8rem;color:var(--muted);margin-top:4px}
 .ed-report .chart.fx .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;color:var(--muted);margin-top:6px}
 .ed-report .chart.fx .legend i{display:inline-block;width:12px;height:3px;border:0;border-radius:2px;vertical-align:middle;margin-right:5px}
-.ed-report .chart.fx .chart-body{position:relative;margin-top:6px}
+.ed-report .chart.fx .chart-body{position:relative;margin-top:auto;padding-top:6px}
 .ed-report .chart.fx svg{width:100%;height:auto;display:block;overflow:visible}
 .ed-report .chart.fx .grid{stroke:var(--grid);stroke-width:1} .ed-report .chart.fx .axis{stroke:var(--line);stroke-width:1} .ed-report .chart.fx .axis.base{stroke:var(--faint)}
 .ed-report .chart.fx .tick,.ed-report .chart.fx .xl{font-family:var(--font-body);font-size:10.5px;fill:var(--faint)}
