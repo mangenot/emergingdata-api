@@ -95,6 +95,16 @@ body.admin-bar .ed-report section[id]{scroll-margin-top:88px}
   .ed-report .chapter>.figs{grid-template-columns:repeat(4,1fr)}
 }
 
+/* the weekly version: the This week block under the standfirst, the masthead's update note, the editor's preview links */
+.ed-report .thisweek{border-left:3px solid var(--accent);padding:4px 16px 6px;margin:16px 0 6px;max-width:74ch}
+.ed-report .thisweek .tw-label{display:block;font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;color:var(--accent-ink);font-weight:600;margin-bottom:4px}
+.ed-report .thisweek p{margin:0 0 .6em;max-width:none}
+.ed-report .thisweek p:last-child{margin-bottom:0}
+.ed-report.ed-data .thisweek p{font-size:1.02rem;line-height:1.55}
+.ed-report .mast .upd{color:var(--accent-ink)}
+.ed-report .mast .preview{font-size:.78rem;color:var(--faint)} .ed-report .mast .preview a{color:var(--accent-ink);text-decoration:none} .ed-report .mast .preview b{color:var(--fg);font-weight:600}
+@media print{.ed-report .mast .preview{display:none}.ed-report .thisweek{break-inside:avoid;max-width:none}}
+
 /* report text */
 .ed-report .report{max-width:74ch}
 .ed-report .report p.body{font-family:var(--font-head);font-size:1.12rem;line-height:1.55;margin-top:10px}

@@ -135,6 +135,7 @@ function ed_reports_data_view(WP_Post $post): string {
         if ($ov['byline'] !== '') { if ($more !== '') $more .= '<p class="small">' . $ov['byline'] . '</p>'; else $vis .= '<p class="small">' . $ov['byline'] . '</p>'; }
         $out .= '<section class="stand" id="overview" data-short="Overview"><h2>Overview <span class="date">' . esc_html($ov['date']) . '</span></h2>'
               . ($ov['standfirst'] !== '' ? '<p class="excerpt">' . $ov['standfirst'] . '</p>' : '')
+              . (function_exists('ed_access_week_block') ? ed_access_week_block($post->ID) : '')
               . '<div class="ov">' . $vis . ($more !== '' ? '<div class="ed-more" hidden>' . $more . '</div>' : '') . '</div>'
               . ($more !== '' ? ed_reports_more_button('Read the full overview') : '') . '</section>';
     }
@@ -212,10 +213,10 @@ function ed_reports_data_view(WP_Post $post): string {
 function ed_reports_compare_block(array $D): array {
     $codes = ['INF_CPI', 'FX_REAL', 'FIN_POLICY', 'TRD_APP_EXP', 'POL_UNREST'];
     $out = [];
-    $frozen = function_exists('ed_access_tier') && ed_access_tier(get_the_ID()) === 'context';     // a Context reader compares frozen figures
+    $post_id = (int) get_the_ID();
     foreach ($D['bench'] ?? [] as $row) {
         $iso = $row['iso'];
-        $d = $iso === ($D['country'] ?? '') ? $D : ($frozen ? ed_access_snapshot_of($iso) : ED_Api::page_data($iso));
+        $d = $iso === ($D['country'] ?? '') ? $D : (function_exists('ed_access_data_of') ? ed_access_data_of($iso, $post_id) : ED_Api::page_data($iso));     // the other countries from the same copy as the page
         if (!$d) continue;
         $entry = ['name' => $d['name'] ?? $iso];
         foreach ($codes as $c) { if ($c === 'FX_REAL') { if (!empty($d['fx_real'])) $entry[$c] = $d['fx_real']; } elseif (!empty($d['series'][$c])) $entry[$c] = $d['series'][$c]; }

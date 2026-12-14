@@ -30,22 +30,13 @@ class ED_Render {
         self::$data = null;
         self::$charts = [];
         self::$section_n = 0;
+        $frozen = function_exists('ed_access_data') ? ed_access_data($post_id) : null;      // the reader's copy (weekly or edition), or null for the API
         if (function_exists('ed_theme_is') && ed_theme_is($post_id)) {          // a thematic report: every country's data together
-            $frozen = null;
-            if (function_exists('ed_access_tier') && ed_access_tier($post_id) === 'context') {
-                $frozen = ed_access_snapshot($post_id);
-                if (!$frozen && ed_access_freeze($post_id)) $frozen = ed_access_snapshot($post_id);
-            }
             self::$data = $frozen && !empty($frozen['countries']) ? ed_theme_merge($frozen['countries'], $post_id, $frozen['fx'] ?? null) : ed_theme_data($post_id);
             return;
         }
         $iso = get_post_meta($post_id, '_ed_iso', true);
         if ($iso) {
-            $frozen = null;
-            if (function_exists('ed_access_tier') && ed_access_tier($post_id) === 'context') {       // the figures of the edition day
-                $frozen = ed_access_snapshot($post_id);
-                if (!$frozen && ed_access_freeze($post_id)) $frozen = ed_access_snapshot($post_id);
-            }
             self::$data = $frozen ?: ED_Api::page_data($iso);
             if (self::$data) {
                 $S = self::$data['series'] ?? [];

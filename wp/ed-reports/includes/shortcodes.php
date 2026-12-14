@@ -65,6 +65,7 @@ add_shortcode('ed_overview', function ($atts, $content = '') {
     $text = '<div class="ovbody">' . $body . '</div>' . ($byline ? '<p class="small">' . $byline . '</p>' : '');
     return '<section class="report overview" id="overview" data-short="Overview"><h2>Overview <span class="date num">' . esc_html($a['date']) . '</span></h2>'
          . ($standfirst ? '<p class="standfirst">' . $standfirst . '</p>' : '')
+         . (function_exists('ed_access_week_block') ? ed_access_week_block((int) get_the_ID()) : '')
          . ($rail !== '' ? '<div class="rbk ov"><aside class="rbr">' . $rail . '</aside><div class="rbt">' . $text . '</div></div>' : $text)
          . '</section>';
 });

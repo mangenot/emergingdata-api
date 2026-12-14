@@ -18,11 +18,12 @@ function ed_reports_register_post_type(): void {
         'show_in_rest' => true, 'rest_base' => 'country-reports',    // for the publishing script; the editor stays classic (below)
         'taxonomies' => ['country_tag'],
     ]);
-    foreach (['_ed_iso' => 'Country code', '_ed_subtitle' => 'Subtitle', '_ed_edition' => 'Edition', '_ed_meta' => 'Series line', '_ed_selected' => 'Selected data', '_ed_kind' => 'Kind (country or theme)', '_ed_theme' => 'Theme code', '_ed_countries' => 'Countries of a thematic report'] as $key => $desc) {
+    foreach (['_ed_iso' => 'Country code', '_ed_subtitle' => 'Subtitle', '_ed_edition' => 'Edition', '_ed_meta' => 'Series line', '_ed_selected' => 'Selected data', '_ed_kind' => 'Kind (country or theme)', '_ed_theme' => 'Theme code', '_ed_countries' => 'Countries of a thematic report',
+              '_ed_week_text' => 'This week (weekly version): one paragraph per line', '_ed_week_text_date' => 'Date of the This week text (Y-m-d)'] as $key => $desc) {
         register_post_meta('country_report', $key, [
             'type' => 'string', 'single' => true, 'description' => $desc,
             'show_in_rest' => true, 'auth_callback' => fn() => current_user_can('edit_posts'),
-            'sanitize_callback' => $key === '_ed_meta' ? 'wp_kses_post' : 'sanitize_text_field',
+            'sanitize_callback' => in_array($key, ['_ed_meta', '_ed_week_text'], true) ? 'wp_kses_post' : 'sanitize_text_field',
         ]);
     }
     register_taxonomy('country_tag', 'country_report', [
@@ -49,7 +50,21 @@ add_action('wp', function () {
 // ---------------------------------------------------------------- the report fields
 add_action('add_meta_boxes', function () {
     add_meta_box('ed_report_fields', 'Report', 'ed_reports_meta_box', 'country_report', 'side', 'high');
+    add_meta_box('ed_report_week', 'This week (weekly version)', 'ed_reports_week_box', 'country_report', 'normal', 'high');
 });
+
+/** The weekly text: shown under the standfirst to the readers of the weekly version, never to the monthly edition. */
+function ed_reports_week_box(WP_Post $post): void {
+    $text = get_post_meta($post->ID, '_ed_week_text', true);
+    $date = get_post_meta($post->ID, '_ed_week_text_date', true) ?: current_time('Y-m-d');
+    ?>
+    <p><label for="ed_week_text_date"><strong>Date</strong> (shown in the label, "This week · 15 December 2026")</label><br>
+       <input type="date" id="ed_week_text_date" name="ed_week_text_date" value="<?php echo esc_attr($date); ?>"></p>
+    <p><label for="ed_week_text"><strong>Text</strong> (one paragraph per line; a few short paragraphs on the week; empty for no block)</label><br>
+       <textarea id="ed_week_text" name="ed_week_text" rows="7" style="width:100%"><?php echo esc_textarea($text); ?></textarea></p>
+    <p class="description">Readers of the levels with weekly data see this block under the standfirst, in both views and in print, with the figures of the weekly copy; readers of the monthly edition see neither. The box is emptied when the edition changes.</p>
+    <?php
+}
 
 function ed_reports_meta_box(WP_Post $post): void {
     wp_nonce_field('ed_report_fields', 'ed_report_fields_nonce');
@@ -84,7 +99,11 @@ function ed_reports_meta_box(WP_Post $post): void {
         echo '<p class="description">API: ' . ($data ? 'data of ' . esc_html(substr($data['generated'] ?? '', 0, 16)) . ' UTC, ' . count($data['series'] ?? []) . ' series' : 'no data for this code') . '</p>';
         $frozen = get_post_meta($post->ID, '_ed_snapshot_date', true);
         $url = wp_nonce_url(admin_url('admin-post.php?action=ed_freeze&post=' . $post->ID), 'ed_freeze_' . $post->ID);
-        echo '<p class="description">Frozen edition (Context readers): ' . ($frozen ? 'figures of ' . esc_html($frozen) . ' for the ' . esc_html(get_post_meta($post->ID, '_ed_snapshot_edition', true) ?: 'edition') : 'none yet; frozen at publication') . '. <a href="' . esc_url($url) . '">Freeze with today\'s figures</a></p>';
+        echo '<p class="description">Monthly edition (Context readers): ' . ($frozen ? 'figures of ' . esc_html($frozen) . ' for the ' . esc_html(get_post_meta($post->ID, '_ed_snapshot_edition', true) ?: 'edition') : 'none yet; frozen at publication') . '. <a href="' . esc_url($url) . '">Freeze with today\'s figures</a></p>';
+        $week = get_post_meta($post->ID, '_ed_week_date', true);
+        $wurl = wp_nonce_url(admin_url('admin-post.php?action=ed_freeze_week&post=' . $post->ID), 'ed_freeze_week_' . $post->ID);
+        echo '<p class="description">Weekly version (levels with weekly data): ' . ($week ? 'figures of ' . esc_html($week) . (function_exists('ed_access_week_fresh') && !ed_access_week_fresh($post->ID) ? ', renewed at the next display' : '') : 'none yet; taken at the first display') . '. <a href="' . esc_url($wurl) . '">Freeze this week now</a></p>';
+        if ($post->post_status === 'publish') echo '<p class="description">View as <a href="' . esc_url(add_query_arg('as', 'weekly', get_permalink($post))) . '">weekly</a> &middot; <a href="' . esc_url(add_query_arg('as', 'monthly', get_permalink($post))) . '">monthly</a></p>';
     }
 }
 
@@ -100,6 +119,11 @@ add_action('save_post_country_report', function (int $post_id) {
     update_post_meta($post_id, '_ed_kind', ($_POST['ed_kind'] ?? '') === 'theme' ? 'theme' : 'country');
     update_post_meta($post_id, '_ed_theme', sanitize_key($_POST['ed_theme'] ?? ''));
     update_post_meta($post_id, '_ed_countries', strtoupper(preg_replace('/[^A-Za-z, ]/', '', (string) ($_POST['ed_countries'] ?? ''))));
+    if (isset($_POST['ed_week_text'])) {
+        update_post_meta($post_id, '_ed_week_text', wp_kses_post(wp_unslash($_POST['ed_week_text'])));
+        $d = preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) ($_POST['ed_week_text_date'] ?? '')) ? $_POST['ed_week_text_date'] : '';
+        update_post_meta($post_id, '_ed_week_text_date', $d);
+    }
 });
 
 // The country code and the API state in the list of reports.

@@ -42,9 +42,11 @@ class ED_Calc {
         return self::MONTHS[(int) substr($ym, 5, 2) - 1] . ' ' . substr($ym, 0, 4);
     }
 
-    public static function date_label(?string $iso): string {
+    public static function date_label(?string $iso, bool $weekday = false): string {
         if (!$iso || strlen($iso) < 10) return '';
-        return ((int) substr($iso, 8, 2)) . ' ' . self::MONTH_NAMES[(int) substr($iso, 5, 2) - 1] . ' ' . substr($iso, 0, 4);
+        $label = ((int) substr($iso, 8, 2)) . ' ' . self::MONTH_NAMES[(int) substr($iso, 5, 2) - 1] . ' ' . substr($iso, 0, 4);
+        if ($weekday) { $t = strtotime(substr($iso, 0, 10) . ' 12:00:00 UTC'); if ($t) $label = gmdate('l', $t) . ' ' . $label; }
+        return $label;
     }
 
     /** '+1.2%' or '−0.4%' with the Unicode minus. */

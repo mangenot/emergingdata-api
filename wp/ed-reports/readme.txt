@@ -3,7 +3,7 @@ Contributors: emergingtextiles
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.8.6
+Stable tag: 1.9.0
 License: Proprietary
 
 Country reports for EmergingData: the text is written in the editor with shortcodes; the figures, tiles, charts, benchmark table and scores are filled from the EmergingData API when the page is displayed.
@@ -13,7 +13,7 @@ Country reports for EmergingData: the text is written in the editor with shortco
 1. Settings > ED Reports: the API base (https://emergingdata-api.vercel.app), the client key if the API requires one, the cache (minutes), and the texts shared by every report (the global block, the benchmark note, the scores line, the method points, the footer).
 2. Country reports > Add report: the title is the country name; in the Report box, the country code (HND), the subtitle, the edition and the series line. The text goes in the editor (Text tab), with the shortcodes below. The classic editor is used for this post type, and nothing in the content is rewritten (no automatic paragraphs, no typographic quotes).
 3. The page: two views at one address. The data view (default, the screen view) shows the selected data, the overview with its first paragraphs and the rest opening in place, each section with its lead and first paragraphs ("Read the full analysis" opens the rest in place; "Expand all" in the contents bar opens every text), the updates, the figures as a table, the charts and the risks, then what changed, the explorer, the benchmark and the scores. The report view (/report/ after the address, opened by the Print link) is the printable report, laid out by blocks: each text block with its figures and the month's updates beside it and its charts in a band below, the overview with the selected data and the exchange rate beside its text. The plugin's template wraps the report in the theme's header and footer, without sidebar. Print renders the report on A4 (light palette, nothing split across pages).
-4. Access: when Paid Memberships Pro is active, every report needs an active level. The levels listed under "Levels with daily data" get both views with the figures of the day; any other level gets the same views with the figures frozen at publication (stored with the report; "Freeze with today's figures" in the report box renews them). The figures sent to the browser follow the same rule. Editors always see everything.
+4. Access: when Paid Memberships Pro is active, every report needs an active level. Three copies, none of them read from the API when a page is displayed: the levels listed under "Levels with weekly data" (Monitoring, Integrating) get the weekly version, the figures frozen every Monday at 8:00 site time (renewed at the first display after that hour, or with "Freeze this week now" in the report box) and the "This week" text written in the report's edit screen, under the standfirst in both views; any other level (Context) gets the monthly edition, the figures frozen with the report when it is published or when its edition changes ("Freeze with today's figures" renews them), without the weekly text; editors see live figures and each copy with the "view as" links of the masthead (?as=weekly, ?as=monthly). The masthead says "updated Monday ..." on the weekly version and the footer says which figures the page holds. A new edition starts both copies with the same figures and empties the This week box.
 5. Data: one API call per country (/api/page-data), cached for the number of minutes set; the last good answer is kept and used if the API does not answer. "Clear the API cache" on the settings page forces a new call.
 
 The computed parts use the same rules as the prototype pages: a tile with a code shows the change on the month and the direction over three and twelve months (rates in points with a 0.15 point threshold, levels in per cent with 1%); the currency block shows the rate, the nominal and real twelve-month moves and the wage in dollars; the trade section opens with the import cost in local currency and the export cost in dollars, and its first update line says the same in words; the benchmark table lists every scored country ordered by cost pressure; the scores table shows the engine's section scores with a line of its inputs.
@@ -85,6 +85,9 @@ The computed parts use the same rules as the prototype pages: a tile with a code
 Placeholders filled from the API in the series line, the footer and the ledes: {series} (date and number of series), {fetched}, {name}, {score_date}, {score_month}.
 
 == Changelog ==
+
+= 1.9.0 =
+The weekly version for the levels with weekly data: a weekly frozen copy of the figures, renewed every Monday at 8:00 site time (at the first display after that hour, or by hand with "Freeze this week now"), and a "This week" text written in the report's edit screen and shown under the standfirst in the data view, the report view and print, with its date; the masthead says "updated Monday ..." and the footer which figures the page holds. The monthly edition (Context) is unchanged and never shows the weekly text. Editors see live figures and each copy with "view as weekly / monthly / live" in the masthead. The comparisons of the explorer follow the same copy as the page. The setting "Levels with daily data" becomes "Levels with weekly data" (same values).
 
 = 1.8.6 =
 Report view, the rows beside a text: the figures back to their 1.8.4 size; the text of the rows larger (names 16 px, notes and change lines 14 px), in the figures and in the selected data alike.

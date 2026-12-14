@@ -87,9 +87,9 @@ function ed_reports_settings_page(): void {
           <tr><th scope="row"><label for="ed_theme_footer">Footer line, thematic reports</label></th>
               <td><input type="text" id="ed_theme_footer" name="<?php echo $o; ?>[theme_footer]" value="<?php echo esc_attr($s['theme_footer']); ?>" class="large-text">
                   <p class="description">{name} and {fetched} are filled in; for the currency report {fetched} is the latest market date.</p></td></tr>
-          <tr><th scope="row"><label for="ed_live_levels">Levels with daily data</label></th>
+          <tr><th scope="row"><label for="ed_live_levels">Levels with weekly data</label></th>
               <td><input type="text" id="ed_live_levels" name="<?php echo $o; ?>[live_levels]" value="<?php echo esc_attr($s['live_levels']); ?>" class="regular-text">
-                  <p class="description">The numbers of the Paid Memberships Pro levels that get the figures of the day and the data view (Monitoring, Integrating). Readers of any other level (Context) get the same views with the figures frozen at publication.</p></td></tr>
+                  <p class="description">The numbers of the Paid Memberships Pro levels that get the weekly version (Monitoring, Integrating): the figures frozen every Monday at 8:00 and the "This week" text of each report. Readers of any other level (Context) get the monthly edition, with the figures frozen at publication. Editors see live figures, and each copy with "view as" in the masthead.</p></td></tr>
           <tr><th scope="row"><label for="ed_paywall_out">Report locked, visitor</label></th>
               <td><textarea id="ed_paywall_out" name="<?php echo $o; ?>[paywall_out]" rows="2" class="large-text code"><?php echo esc_textarea($s['paywall_out']); ?></textarea>
                   <p class="description">Shown in place of a report to a reader who is not logged in (Paid Memberships Pro active). {login} and {home} are filled in.</p></td></tr>
