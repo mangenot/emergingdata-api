@@ -63,7 +63,16 @@ body.admin-bar .ed-report section[id]{scroll-margin-top:88px}
 .ed-report .rbk .rbt{max-width:66ch;min-width:0}
 .ed-report .rbk .rbt>h3.block:first-child{margin-top:1.1rem}
 .ed-report .rbk .rbr{min-width:0;display:flex;flex-direction:column;gap:22px;order:2}      /* the rail is written before the text (it floats beside it on paper) and shown after it or beside it on screen */
-.ed-report .rbr .figs{grid-template-columns:1fr 1fr;gap:12px 18px;margin-top:0}
+/* beside a text, the figures are rows like the selected data, not tiles: label and note on the left, value and change on the right */
+.ed-report .rbr .figs{display:block;margin-top:0}
+.ed-report .rbr .fig{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"label v" "s trend";gap:1px 12px;align-items:baseline;border-top:1px solid var(--grid);padding:7px 0;min-width:0}
+.ed-report .rbr .fig:first-child{border-top:0;padding-top:0}
+.ed-report .rbr .fig .label{grid-area:label;font-size:.9rem;letter-spacing:0;text-transform:none;font-weight:400;color:var(--fg);line-height:1.35}
+.ed-report .rbr .fig .v{grid-area:v;font-family:var(--font-head);font-size:.98rem;font-weight:600;line-height:1.35;margin:0;text-align:right;white-space:nowrap}
+.ed-report .rbr .fig .v small{font-size:.72rem;margin-left:.15em}
+.ed-report .rbr .fig .s{grid-area:s;font-size:.76rem;color:var(--faint);margin:0;line-height:1.35}
+.ed-report .rbr .fig .trend{grid-area:trend;margin:0;text-align:right;font-size:.76rem;line-height:1.4;white-space:nowrap}
+.ed-report .rbr .fig .trend .h{font-size:.64rem}
 .ed-report .rbr .updates{margin-top:0;font-size:.9rem;max-width:none}
 .ed-report .rbr .rlabel{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;display:block;margin-bottom:6px}
 .ed-report .rbr .sel{font-size:.9rem}
@@ -255,7 +264,7 @@ body.admin-bar .ed-report section[id]{scroll-margin-top:88px}
   .ed-report .rbr .sel>div{gap:2px 8px}
   .ed-report .rbr .sel .d{font-size:9.5px}
   .ed-report .rbr .sel .chg{font-size:9.5px}
-  .ed-report .rbr .figs{grid-template-columns:1fr;gap:8px}
+  .ed-report .rbr .fig .label{font-size:11px} .ed-report .rbr .fig .v{font-size:12px} .ed-report .rbr .fig .s,.ed-report .rbr .fig .trend{font-size:9.5px}
   .ed-report .rbr .updates li{font-size:.84rem}
   .ed-report .rband .charts{grid-template-columns:1fr 1fr}
   .ed-report .overview p.small{font-size:.86rem;line-height:1.5}
