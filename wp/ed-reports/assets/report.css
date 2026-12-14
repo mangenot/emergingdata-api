@@ -68,8 +68,8 @@ body.admin-bar .ed-report section[id]{scroll-margin-top:88px}
 .ed-report .rbr .fig{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"label v" "s trend";gap:1px 12px;align-items:baseline;border-top:1px solid var(--grid);padding:7px 0;min-width:0}
 .ed-report .rbr .fig:first-child{border-top:0;padding-top:0}
 .ed-report .rbr .fig .label{grid-area:label;font-size:.9rem;letter-spacing:0;text-transform:none;font-weight:400;color:var(--fg);line-height:1.35}
-.ed-report .rbr .fig .v{grid-area:v;font-family:var(--font-head);font-size:.98rem;font-weight:600;line-height:1.35;margin:0;text-align:right;white-space:nowrap}
-.ed-report .rbr .fig .v small{font-size:.72rem;margin-left:.15em}
+.ed-report .rbr .fig .v{grid-area:v;font-family:var(--font-head);font-size:1.3rem;font-weight:600;line-height:1.2;margin:0;text-align:right;white-space:nowrap}
+.ed-report .rbr .fig .v small{font-size:.76rem;margin-left:.15em}
 .ed-report .rbr .fig .s{grid-area:s;font-size:.76rem;color:var(--faint);margin:0;line-height:1.35}
 .ed-report .rbr .fig .trend{grid-area:trend;margin:0;text-align:right;font-size:.76rem;line-height:1.4;white-space:nowrap}
 .ed-report .rbr .fig .trend .h{font-size:.64rem}
@@ -78,7 +78,7 @@ body.admin-bar .ed-report section[id]{scroll-margin-top:88px}
 .ed-report .rbr .sel{font-size:.9rem}
 .ed-report .rbr .sel>div{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline;border-top:1px solid var(--grid);padding:7px 0}
 .ed-report .rbr .sel .n{color:var(--fg)} .ed-report .rbr .sel .d{color:var(--faint);font-size:.76rem;display:block}
-.ed-report .rbr .sel .v{font-family:var(--font-head);font-weight:600;white-space:nowrap;text-align:right}
+.ed-report .rbr .sel .v{font-family:var(--font-head);font-weight:600;white-space:nowrap;text-align:right;font-size:1.1rem;line-height:1.25}
 .ed-report .rbr .sel .chg{font-size:.78rem;display:block;font-family:var(--font-body);font-weight:400;color:var(--muted)}
 .ed-report .rbr .charts,.ed-report .rbr .charts:has(> .chart:only-child){grid-template-columns:minmax(0,1fr);margin-top:0}
 .ed-report .rband{margin-top:22px}
@@ -264,7 +264,7 @@ body.admin-bar .ed-report section[id]{scroll-margin-top:88px}
   .ed-report .rbr .sel>div{gap:2px 8px}
   .ed-report .rbr .sel .d{font-size:9.5px}
   .ed-report .rbr .sel .chg{font-size:9.5px}
-  .ed-report .rbr .fig .label{font-size:11px} .ed-report .rbr .fig .v{font-size:12px} .ed-report .rbr .fig .s,.ed-report .rbr .fig .trend{font-size:9.5px}
+  .ed-report .rbr .fig .label{font-size:11px} .ed-report .rbr .fig .v{font-size:15px} .ed-report .rbr .sel .v{font-size:13px} .ed-report .rbr .fig .s,.ed-report .rbr .fig .trend,.ed-report .rbr .sel .chg{font-size:9.5px}
   .ed-report .rbr .updates li{font-size:.84rem}
   .ed-report .rband .charts{grid-template-columns:1fr 1fr}
   .ed-report .overview p.small{font-size:.86rem;line-height:1.5}
