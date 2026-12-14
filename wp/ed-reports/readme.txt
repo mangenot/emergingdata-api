@@ -3,7 +3,7 @@ Contributors: emergingtextiles
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.10.2
+Stable tag: 1.10.3
 License: Proprietary
 
 Country reports for EmergingData: the text is written in the editor with shortcodes; the figures, tiles, charts, benchmark table and scores are filled from the EmergingData API when the page is displayed.
@@ -85,6 +85,9 @@ The computed parts use the same rules as the prototype pages: a tile with a code
 Placeholders filled from the API in the series line, the footer and the ledes: {series} (date and number of series), {fetched}, {name}, {score_date}, {score_month}.
 
 == Changelog ==
+
+= 1.10.3 =
+A lighter background for the This week panels.
 
 = 1.10.2 =
 An overview saved through the visual editor, which drops the <p> tags and leaves blank lines between paragraphs, reads correctly again in both views; the report editor now opens in its Text mode only, so the markup is no longer rewritten.

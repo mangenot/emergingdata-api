@@ -96,7 +96,9 @@ body.admin-bar .ed-report section[id]{scroll-margin-top:88px}
 }
 
 /* the weekly version: the This week block under the standfirst, the masthead's update note, the editor's preview links */
-.ed-report .thisweek{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 6px 6px 0;padding:12px 20px 14px;margin:16px 0 8px;max-width:74ch}
+.ed-report .thisweek{background:var(--week-bg,#f4f8f9);border-left:4px solid var(--accent);border-radius:0 6px 6px 0;padding:12px 20px 14px;margin:16px 0 8px;max-width:74ch}
+.ed-report[data-theme="dark"] .thisweek{--week-bg:#172023}
+@media (prefers-color-scheme:dark){.ed-report:not([data-theme="light"]) .thisweek{--week-bg:#172023}}
 .ed-report .thisweek .tw-label{display:block;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);font-weight:700;margin-bottom:6px}
 .ed-report .thisweek p{margin:0 0 .65em;max-width:none;color:var(--fg)}
 .ed-report .thisweek p:last-child{margin-bottom:0}
@@ -108,7 +110,7 @@ body.admin-bar .ed-report section[id]{scroll-margin-top:88px}
 .ed-report .rbk.ov .rbt>.thisweek:first-child{margin-top:.4rem}
 .ed-report .mast .upd{color:var(--accent-ink)}
 .ed-report .mast .preview{font-size:.78rem;color:var(--faint)} .ed-report .mast .preview a{color:var(--accent-ink);text-decoration:none} .ed-report .mast .preview b{color:var(--fg);font-weight:600}
-@media print{.ed-report .mast .preview{display:none}.ed-report .thisweek{break-inside:avoid;max-width:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{.ed-report .mast .preview{display:none}.ed-report .thisweek{--week-bg:#f4f8f9;break-inside:avoid;max-width:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
 /* report text */
 .ed-report .report{max-width:74ch}
