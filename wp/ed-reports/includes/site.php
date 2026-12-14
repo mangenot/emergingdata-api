@@ -154,7 +154,7 @@ function ed_site_reports_index(array $a = []): string {
               . '<p class="ed">' . esc_html($edition) . ($date !== '' ? ' &middot; ' . esc_html($date) : '') . $draft . '</p>'
               . ($iso ? ed_home_card_extras($iso) : '')
               . '<p class="text">' . esc_html(ed_site_excerpt($p)) . '</p>'
-              . '<p class="links"><a href="' . esc_url(function_exists('ed_reports_view_url') ? ed_reports_view_url($p, 'data') : $url) . '">Data view</a> <a href="' . esc_url(function_exists('ed_reports_view_url') ? ed_reports_view_url($p, 'report') : $url) . '">Report</a></p>'
+              . '<p class="links"><a href="' . esc_url($url) . '">Open the report</a></p>'
               . '</article>';
     }
     return $head . $out . '</div>';

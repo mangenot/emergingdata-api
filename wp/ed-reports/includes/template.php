@@ -83,16 +83,19 @@ function ed_reports_title_block(WP_Post $post): string {
     $sub = get_post_meta($post->ID, '_ed_subtitle', true);
     $meta = ED_Render::fill((string) get_post_meta($post->ID, '_ed_meta', true));
     $theme = function_exists('ed_theme_is') && ed_theme_is($post->ID);
-    $switch = $theme ? '' : '<span class="switch">' . ($view === 'data' ? '<span class="on">Data view</span>' : '<a href="' . esc_url(ed_reports_view_url($post, 'data')) . '">Data view</a>')
-            . ($view === 'report' ? '<span class="on">Report view</span>' : '<a href="' . esc_url(ed_reports_view_url($post, 'report')) . '">Report view</a>') . '</span>';
+    // the data view is the screen view; the report view is the printable report, reached by the Print link and kept readable on screen
+    $switch = $theme || $view === 'data' ? '' : '<span class="switch"><a href="' . esc_url(ed_reports_view_url($post, 'data')) . '">Data view</a><span class="on">Report view</span></span>';
+    $print = '';
+    if ($s['show_print']) $print = $view === 'report' ? ' <button type="button" class="print" onclick="window.print()">Print</button>'
+                                                      : ' <a class="print" href="' . esc_url(ed_reports_view_url($post, 'report') . '#print') . '" target="_blank" rel="noopener">Print</a>';
     $out = '<header class="mast"><div class="brand"><span class="wordmark">EmergingData</span><span>' . ($theme ? 'Thematic report' : 'Country report') . '</span></div>';
-    $out .= '<div class="edition">' . $switch . esc_html($edition) . ($s['show_print'] && $view === 'report' ? ' <button type="button" class="print" onclick="window.print()">Print</button>' : '') . '</div></header>';
+    $out .= '<div class="edition">' . $switch . esc_html($edition) . $print . '</div></header>';
     $out .= '<section class="title"><h1>' . esc_html(get_the_title($post)) . '</h1>';
     if ($sub) $out .= '<p class="sub">' . esc_html($sub) . '</p>';
     if ($meta) $out .= '<p class="meta num">' . $meta . '</p>';
     $out .= '</section>';
     // the contents bar is a sibling of the title, not its child, so that it stays on screen down the whole report
-    $out .= '<nav class="contents" aria-label="Contents" id="ed-contents" data-fold="' . (ED_Api::setting('fold') ? '1' : '0') . '"></nav>';
+    $out .= '<nav class="contents" aria-label="Contents" id="ed-contents"></nav>';
     return $out;
 }
 

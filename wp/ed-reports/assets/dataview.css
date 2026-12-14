@@ -1,4 +1,4 @@
-/* ED Reports, data view: the selected data, the overview excerpt, every section in full with its lead, a few paragraphs,
+/* ED Reports, data view: the overview and every section with its lead and a few paragraphs (the rest opens in place),
    the updates in two columns, the figures as a table, the charts in two columns and the risks; then what changed, the
    explorer, the benchmark and the scores. Scoped to .ed-report.ed-data; the palette and type come from report.css. */
 .ed-report.ed-data .page{max-width:1160px}
@@ -21,10 +21,11 @@
 .ed-report.ed-data .stand h2{font-size:1.55rem;margin-bottom:10px}
 .ed-report.ed-data .stand h2 .date{font-family:var(--font-body);font-size:.9rem;font-weight:400;color:var(--muted);margin-left:.5em}
 .ed-report.ed-data .stand .excerpt{font-family:var(--font-head);font-size:1.08rem;font-weight:400;line-height:1.5;max-width:90ch}
-.ed-report.ed-data .stand .more{margin-top:10px}
 .ed-report.ed-data .btn{font:inherit;border:1px solid var(--line);border-radius:4px;padding:3px 10px;color:var(--accent-ink);font-size:.84rem;background:none;cursor:pointer}
 .ed-report.ed-data .btn:hover{border-color:var(--accent-ink)}
-.ed-report.ed-data .stand .ov{margin-top:18px;columns:2;column-gap:44px}
+.ed-report.ed-data .morebtn{margin:12px 0 0}
+.ed-report.ed-data .ed-more[hidden]{display:none!important}
+.ed-report.ed-data .stand .ov{margin-top:16px;max-width:80ch}
 .ed-report.ed-data .stand .ov p{font-size:1.02rem;line-height:1.55;margin:0 0 .85rem;max-width:none}
 .ed-report.ed-data .stand .ov h3{font-size:1.05rem;margin:.5rem 0 .25rem;break-after:avoid}
 .ed-report.ed-data .stand .ov p.small{color:var(--muted);font-size:.85rem}
@@ -39,6 +40,9 @@
 .ed-report.ed-data .sec .lead{font-family:var(--font-head);font-size:1.18rem;font-weight:400;line-height:1.45;max-width:80ch}
 .ed-report.ed-data .sec .text{max-width:80ch;display:flex;flex-direction:column;gap:10px}
 .ed-report.ed-data .sec .text p{font-size:1.02rem;margin:0}
+.ed-report.ed-data .sec .text .ed-more{display:flex;flex-direction:column;gap:10px}
+.ed-report.ed-data .sec .text h3{font-size:1.05rem;margin:6px 0 0}
+.ed-report.ed-data .sec .morebtn{margin-top:-8px}
 .ed-report.ed-data .sec .blk{margin-top:30px}
 .ed-report.ed-data .sec .blk>.label{margin-bottom:4px}
 .ed-report.ed-data .updates{list-style:none;margin:8px 0 0;padding:0;columns:2;column-gap:36px;border:0;max-width:none}
@@ -96,5 +100,5 @@
 .ed-report.ed-data .sources{columns:2;column-gap:32px;font-size:.9rem;color:var(--muted);margin-top:10px;padding-left:1.2em}
 .ed-report.ed-data .sources li{break-inside:avoid;margin:4px 0}
 @media (max-width:980px){.ed-report.ed-data .two{grid-template-columns:1fr}.ed-report.ed-data .sec{padding:20px 20px 18px}}
-@media (max-width:700px){.ed-report.ed-data .latest,.ed-report.ed-data .updates,.ed-report.ed-data .stand .ov,.ed-report.ed-data .sources{columns:1}.ed-report.ed-data .charts{grid-template-columns:1fr}.ed-report.ed-data .feed li{grid-template-columns:60px 1fr auto}.ed-report.ed-data .feed .chg{grid-column:2/-1;text-align:left;min-width:0}}
-@media print{.ed-report.ed-data .switch,.ed-report.ed-data .explore{display:none}}
+@media (max-width:700px){.ed-report.ed-data .latest,.ed-report.ed-data .updates,.ed-report.ed-data .sources{columns:1}.ed-report.ed-data .charts{grid-template-columns:1fr}.ed-report.ed-data .feed li{grid-template-columns:60px 1fr auto}.ed-report.ed-data .feed .chg{grid-column:2/-1;text-align:left;min-width:0}}
+@media print{.ed-report.ed-data .switch,.ed-report.ed-data .explore,.ed-report.ed-data .morebtn,.ed-report.ed-data .print{display:none}}

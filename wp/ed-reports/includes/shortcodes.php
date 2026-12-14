@@ -9,7 +9,7 @@
  *   [ed_section key="FIN"] ... [/ed_section]      a numbered section; keys FIN, EXT, POL, LOG, ENE
  *     [ed_lead]...[/ed_lead]                      the conclusion in bold
  *     [ed_currency then="Public finances and the banks" rate="26.91" rate_note="HNL per USD, 20 Nov 2026"]text[/ed_currency]
- *     [ed_text]one sentence per line; a blank line starts a new paragraph[/ed_text]
+ *     [ed_text]one paragraph per line[/ed_text]
  *     [ed_updates][ed_update dir="up"]...[/ed_update] ...[/ed_updates]      in the EXT section the currency line is added
  *     [ed_figs][ed_fig label="Reserves" value="USD 9.1 bn" code="EXT_RES"]note[/ed_fig] ...[/ed_figs]
  *       value="auto" decimals="1" scale="0.001" takes the latest value of the code; trend="up|+3% on the week|up|down|Oct 2026" sets one by hand
@@ -22,7 +22,7 @@
 if (!defined('ABSPATH')) exit;
 
 // markers left outside a section are removed from the final content
-add_filter('the_content', function ($c) { return is_singular('country_report') ? ED_Render::fold($c, false) : $c; }, 12);
+add_filter('the_content', function ($c) { return is_singular('country_report') ? ED_Render::unmark($c) : $c; }, 12);
 
 /** The raw inner text of every [tag]...[/tag] in a content string, in order (used for lists of items). */
 function ed_sc_items(string $content, string $tag): array {
@@ -61,11 +61,60 @@ add_shortcode('ed_overview', function ($atts, $content = '') {
     $standfirst = ed_sc_take($content, 'ed_standfirst');
     $byline = ed_sc_take($content, 'ed_byline');
     $body = do_shortcode(trim($content));
+    $rail = ed_sc_overview_rail();
+    $text = '<div class="ovbody">' . $body . '</div>' . ($byline ? '<p class="small">' . $byline . '</p>' : '');
     return '<section class="report overview" id="overview" data-short="Overview"><h2>Overview <span class="date num">' . esc_html($a['date']) . '</span></h2>'
          . ($standfirst ? '<p class="standfirst">' . $standfirst . '</p>' : '')
-         . '<div class="ovbody">' . $body . '</div>'
-         . ($byline ? '<p class="small">' . $byline . '</p>' : '') . '</section>';
+         . ($rail !== '' ? '<div class="rbk ov"><div class="rbt">' . $text . '</div><aside class="rbr">' . $rail . '</aside></div>' : $text)
+         . '</section>';
 });
+
+/** Beside the overview text of a country report: the selected data of the data view and the exchange rate chart. */
+function ed_sc_overview_rail(): string {
+    $d = ED_Render::data();
+    if (!$d || !empty($d['countries']) || !function_exists('ed_reports_selected_rows')) return '';
+    $rows = ed_reports_selected_rows((int) get_the_ID(), $d, ED_Render::series(), current_time('Y-m'));
+    $out = '';
+    if ($rows) $out .= '<div class="ritem"><span class="rlabel">Selected data</span><div class="sel">' . implode('', $rows) . '</div></div>';
+    if (!empty(ED_Render::series()['FX_USD'])) $out .= '<div class="ritem"><div class="charts" data-charts="FX_USD"></div></div>';
+    return $out;
+}
+
+/**
+ * The layout of a country section: each text block with its figures and the month's updates beside it and its charts
+ * in a band below; the risks and the "to add" line keep the full width. The shortcodes mark their pieces with HTML
+ * comments; a heading marker opens a new block.
+ */
+function ed_sc_blocks(string $body): string {
+    $re = '/<!--ed:(h3|text|updates|figs|charts)(?::\d+)?-->(.*?)<!--\/ed:\1-->/s';
+    $out = ''; $pos = 0;
+    $blk = ['h3' => '', 'text' => '', 'figs' => '', 'updates' => '', 'charts' => ''];
+    $flush = function () use (&$blk, &$out) {
+        $rail = ($blk['figs'] !== '' ? '<div class="ritem"><span class="rlabel">The figures</span>' . $blk['figs'] . '</div>' : '')
+              . ($blk['updates'] !== '' ? '<div class="ritem"><span class="rlabel">The month\'s updates</span>' . $blk['updates'] . '</div>' : '');
+        if ($blk['text'] !== '' || $blk['h3'] !== '') {
+            $out .= '<div class="rbk' . ($rail === '' ? ' solo' : '') . '"><div class="rbt">' . $blk['h3'] . $blk['text'] . '</div>' . ($rail !== '' ? '<aside class="rbr">' . $rail . '</aside>' : '') . '</div>';
+        } elseif ($rail !== '') {
+            $out .= $rail;       // figures or updates without a text: as they are
+        }
+        if ($blk['charts'] !== '') $out .= '<div class="rband">' . $blk['charts'] . '</div>';
+        $blk = ['h3' => '', 'text' => '', 'figs' => '', 'updates' => '', 'charts' => ''];
+    };
+    $clean = fn($s) => trim(preg_replace('/^(?:\s|<br\s*\/?>|<p>\s*<\/p>)+|(?:\s|<br\s*\/?>|<p>\s*<\/p>)+$/', '', $s));
+    if (preg_match_all($re, $body, $m, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) {
+        foreach ($m as $x) {
+            $between = $clean(substr($body, $pos, $x[0][1] - $pos));
+            if ($between !== '') { $flush(); $out .= $between; }
+            $pos = $x[0][1] + strlen($x[0][0]);
+            $kind = $x[1][0]; $inner = $x[2][0];
+            if ($kind === 'h3') { if ($blk['text'] !== '' || $blk['h3'] !== '') $flush(); $blk['h3'] = $inner; }
+            else $blk[$kind] .= $inner;
+        }
+    }
+    $tail = $clean(substr($body, $pos));
+    $flush();
+    return $out . $tail;
+}
 
 add_shortcode('ed_global', function ($atts, $content = '') {
     ed_sc_begin();
@@ -97,8 +146,8 @@ add_shortcode('ed_section', function ($atts, $content = '') {
     $GLOBALS['ed_current_section'] = $key;
     $body = do_shortcode(trim((string) $content));
     $GLOBALS['ed_current_section'] = '';
-    $fold = $a['fold'] !== '' ? $a['fold'] === '1' : (bool) ED_Api::setting('fold');
-    $body = ED_Render::fold($body, $fold);
+    $body = isset(ED_Render::SECTIONS[$key]) ? ed_sc_blocks($body) : $body;      // a country section is laid out by blocks; a thematic one as written
+    $body = ED_Render::unmark($body);
     return '<section class="chapter" id="c' . $n . '" data-key="' . esc_attr($key) . '" data-short="' . esc_attr($n . ' ' . $short) . '"><h2><span class="n">' . $n . '</span>' . esc_html($title) . '</h2>' . $body . '</section>';
 });
 
@@ -107,13 +156,8 @@ add_shortcode('ed_lead', function ($atts, $content = '') {
 });
 
 add_shortcode('ed_text', function ($atts, $content = '') {
-    $paras = preg_split('/\n\s*\n/', trim((string) $content));
-    $out = '';
-    foreach ($paras as $p) {
-        $p = trim($p);
-        if ($p !== '') $out .= '<p class="text">' . ED_Render::lines($p) . '</p>';
-    }
-    return $out;
+    $out = ED_Render::paras((string) $content);
+    return $out === '' ? '' : '<!--ed:text-->' . $out . '<!--/ed:text-->';
 });
 
 add_shortcode('ed_currency', function ($atts, $content = '') {
@@ -121,17 +165,17 @@ add_shortcode('ed_currency', function ($atts, $content = '') {
     $a = shortcode_atts(['then' => 'Public finances and the banks', 'rate' => '', 'rate_note' => '', 'title' => 'The currency'], $atts);
     $d = ED_Render::data();
     $F = $d['currency_figures'] ?? null;
-    $out = '<h3 class="block">' . esc_html($a['title']) . '</h3>';
+    $out = '<!--ed:h3--><h3 class="block">' . esc_html($a['title']) . '</h3><!--/ed:h3-->';
     $text = trim((string) $content);
-    if ($text !== '') $out .= '<p class="text">' . ED_Render::lines($text) . '</p>';
+    if ($text !== '') $out .= '<!--ed:text-->' . ED_Render::paras($text) . '<!--/ed:text-->';
     if ($F) {
         $figs = ED_Calc::currency_tiles($F, $a['rate'], $a['rate_note']);
-        $out .= '<div class="figs">' . implode('', array_map([ED_Render::class, 'fig_html'], $figs)) . '</div>';
-        $out .= '<div class="charts" data-charts="FX_USD,FX_REAL"></div>';
+        $out .= '<!--ed:figs:' . count($figs) . '--><div class="figs">' . implode('', array_map([ED_Render::class, 'fig_html'], $figs)) . '</div><!--/ed:figs-->';
+        $out .= '<!--ed:charts--><div class="charts" data-charts="FX_USD,FX_REAL"></div><!--/ed:charts-->';
     } else {
-        $out .= '<p class="small">The currency figures are not available at the moment.</p>';
+        $out .= '<!--ed:text--><p class="small">The currency figures are not available at the moment.</p><!--/ed:text-->';
     }
-    if ($a['then'] !== '') $out .= '<h3 class="block">' . esc_html($a['then']) . '</h3>';
+    if ($a['then'] !== '') $out .= '<!--ed:h3--><h3 class="block">' . esc_html($a['then']) . '</h3><!--/ed:h3-->';
     return $out;
 });
 
@@ -199,7 +243,7 @@ add_shortcode('ed_charts', function ($atts, $content = '') {
     if ($a['codes'] !== '') $codes = array_merge(array_map('trim', explode(',', strtoupper($a['codes']))), $codes);
     $codes = array_values(array_unique(array_filter($codes)));
     if (!$codes) return '';
-    return '<div class="charts" data-charts="' . esc_attr(implode(',', $codes)) . '"></div>';
+    return '<!--ed:charts--><div class="charts" data-charts="' . esc_attr(implode(',', $codes)) . '"></div><!--/ed:charts-->';
 });
 
 add_shortcode('ed_chart', function ($atts, $content = '') {

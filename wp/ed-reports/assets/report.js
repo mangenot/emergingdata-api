@@ -14,12 +14,12 @@
 
   /* ---------- contents line: one link per section present ---------- */
   var nav = root.querySelector('#ed-contents');
-  var folds = root.querySelectorAll('details.fold');
+  var mores = root.querySelectorAll('.ed-more');
   if (nav) {
     var links = [], secs = root.querySelectorAll('section[id][data-short]');
     secs.forEach(function (sec) { links.push('<a href="#' + esc(sec.id) + '">' + esc(sec.getAttribute('data-short')) + '</a>'); });
-    nav.innerHTML = '<div class="links">' + links.join('') + '</div>' + (folds.length ? '<div class="tools"><button type="button" class="fold-all"></button></div>' : '');
-    if (!links.length && !folds.length) nav.style.display = 'none';
+    nav.innerHTML = '<div class="links">' + links.join('') + '</div>' + (mores.length ? '<div class="tools"><button type="button" class="fold-all"></button></div>' : '');
+    if (!links.length && !mores.length) nav.style.display = 'none';
     /* the section in view is underlined */
     if (window.IntersectionObserver && secs.length) {
       var current = null;
@@ -31,18 +31,21 @@
       secs.forEach(function (sec) { io.observe(sec); });
     }
   }
-  /* the folds: all open or all closed from the bar, the choice kept in this browser */
-  if (folds.length) {
+  /* the texts folded in place (.ed-more): the button of a section opens its own; the bar opens or closes them all */
+  var openSection = function (sec, open) {
+    sec.querySelectorAll('.ed-more').forEach(function (m) { m.hidden = !open; });
+    sec.querySelectorAll('.more-btn').forEach(function (b) { b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.textContent = b.getAttribute(open ? 'data-close' : 'data-open'); });
+  };
+  var openAll = function (open) { root.querySelectorAll('section').forEach(function (s) { if (s.querySelector('.ed-more')) openSection(s, open); }); };
+  if (mores.length) {
     var btn = nav ? nav.querySelector('.fold-all') : null;
-    var allOpen = function () { var n = 0; folds.forEach(function (d) { if (d.open) n++; }); return n === folds.length; };
+    var allOpen = function () { var n = 0; mores.forEach(function (m) { if (!m.hidden) n++; }); return n === mores.length; };
     var label = function () { if (btn) btn.textContent = allOpen() ? 'Collapse all' : 'Expand all'; };
-    var setAll = function (open) { folds.forEach(function (d) { d.open = open; }); label(); try { localStorage.setItem('ed-fold', open ? 'open' : 'closed'); } catch (e) {} };
-    try { if (localStorage.getItem('ed-fold') === 'open') folds.forEach(function (d) { d.open = true; }); } catch (e) {}
+    root.querySelectorAll('.more-btn').forEach(function (b) {
+      b.addEventListener('click', function () { var sec = b.closest('section') || root; openSection(sec, b.getAttribute('aria-expanded') !== 'true'); label(); });
+    });
+    if (btn) btn.addEventListener('click', function () { openAll(!allOpen()); label(); });
     label();
-    if (btn) btn.addEventListener('click', function () { setAll(!allOpen()); });
-    folds.forEach(function (d) { d.addEventListener('toggle', label); });
-    /* a link to a section opens its fold */
-    if (nav) nav.addEventListener('click', function (e) { var a = e.target.closest('a'); if (!a) return; var sec = root.querySelector(a.getAttribute('href')); if (sec) sec.querySelectorAll('details.fold').forEach(function (d) { d.open = true; }); label(); });
   }
 
   var block = document.getElementById('ed-report-data');
@@ -210,11 +213,25 @@
 
   window.EDReport = { chart: chart, points: points, mIndex: mIndex, monthLabel: monthLabel, fmt: fmt, esc: esc, DATA: DATA, S: S };
 
-  /* printing from a browser: open every details element first, close again afterwards */
+  /* printing from a browser: open every details element and every folded text first, close again afterwards */
   var wasOpen = null;
-  var openForPrint = function () { if (wasOpen) return; wasOpen = []; root.querySelectorAll('details').forEach(function (d) { wasOpen.push(d.open); d.open = true; }); };
-  var closeAfterPrint = function () { if (!wasOpen) return; root.querySelectorAll('details').forEach(function (d, i) { d.open = !!wasOpen[i]; }); wasOpen = null; };
+  var openForPrint = function () {
+    if (wasOpen) return;
+    wasOpen = { details: [], mores: [] };
+    root.querySelectorAll('details').forEach(function (d) { wasOpen.details.push(d.open); d.open = true; });
+    mores.forEach(function (m) { wasOpen.mores.push(m.hidden); });
+    openAll(true);
+  };
+  var closeAfterPrint = function () {
+    if (!wasOpen) return;
+    root.querySelectorAll('details').forEach(function (d, i) { d.open = !!wasOpen.details[i]; });
+    mores.forEach(function (m, i) { m.hidden = !!wasOpen.mores[i]; });
+    root.querySelectorAll('section').forEach(function (s) { var m = s.querySelector('.ed-more'); if (m) s.querySelectorAll('.more-btn').forEach(function (b) { b.setAttribute('aria-expanded', m.hidden ? 'false' : 'true'); b.textContent = b.getAttribute(m.hidden ? 'data-open' : 'data-close'); }); });
+    wasOpen = null;
+  };
   window.addEventListener('beforeprint', openForPrint);
   window.addEventListener('afterprint', closeAfterPrint);
   if (window.matchMedia) { var mq = window.matchMedia('print'); if (mq.addEventListener) mq.addEventListener('change', function (e) { if (e.matches) openForPrint(); else closeAfterPrint(); }); }
+  /* the Print link of the data view opens the report with #print: the dialog comes once the charts are drawn */
+  if (location.hash === '#print') setTimeout(function () { window.print(); }, 400);
 })();

@@ -64,19 +64,8 @@ function ed_reports_last_actual(array $S, string $code, string $this_month): arr
     return [null, null];
 }
 
-/** The whole body of the data view (after the title block). */
-function ed_reports_data_view(WP_Post $post): string {
-    ED_Render::begin($post->ID);
-    $D = ED_Render::data();
-    $S = ED_Render::series();
-    $R = ED_Parse::report($post->post_content);
-    foreach ($R['charts'] as $code => $spec) ED_Render::add_chart($code, $spec);
-    $s = ED_Api::settings();
-    $this_month = current_time('Y-m');
-    $report_url = ed_reports_view_url($post, 'report');
-    $out = '';
-
-    // ---- selected data
+/** The selected data of a country: the currency lines, then the series chosen for the post (or the six freshest). */
+function ed_reports_selected_rows(int $post_id, array $D, array $S, string $this_month): array {
     $rows = [];
     $F = $D['currency_figures'] ?? null;
     if ($F) {
@@ -87,7 +76,7 @@ function ed_reports_data_view(WP_Post $post): string {
         if ($w && !empty($w['now'])) $rows[] = ed_reports_sel_row(esc_html($w['label'] ?? 'Minimum wage'), 'USD a month, at the latest rate', 'USD ' . ED_Calc::fmt($w['now'], 0), isset($w['chg']) && $w['chg'] !== null ? ed_reports_dir_span(ED_Calc::direction($w['chg'], false, 0.5), ED_Calc::pct($w['chg']) . ' on a year earlier, in dollars') : '');
     }
     $meta = $D['indicators'] ?? [];
-    $selected = array_filter(array_map('trim', explode(',', strtoupper((string) get_post_meta($post->ID, '_ed_selected', true)))));
+    $selected = array_filter(array_map('trim', explode(',', strtoupper((string) get_post_meta($post_id, '_ed_selected', true)))));
     if (!$selected) {
         $cands = [];
         foreach ($S as $code => $ser) {
@@ -106,23 +95,49 @@ function ed_reports_data_view(WP_Post $post): string {
         $rate = in_array($code, ED_Calc::RATE_CODES, true);
         $rows[] = ed_reports_sel_row(esc_html($meta[$code]['name'] ?? $code), esc_html(ED_Calc::month_label($m) . ' · ' . ($meta[$code]['unit'] ?? '')), ED_Calc::fmt($v, $rate ? 2 : (abs($v) >= 100 ? 0 : 2)), $tr ? ed_reports_dir_span($tr['dir'], $tr['change']) : '');
     }
+    return $rows;
+}
+
+/** The button under a text whose rest is folded in place. */
+function ed_reports_more_button(string $open): string {
+    return '<p class="morebtn"><button type="button" class="btn more-btn" aria-expanded="false" data-open="' . esc_attr($open) . '" data-close="Show less">' . esc_html($open) . '</button></p>';
+}
+
+/** The whole body of the data view (after the title block). */
+function ed_reports_data_view(WP_Post $post): string {
+    ED_Render::begin($post->ID);
+    $D = ED_Render::data();
+    $S = ED_Render::series();
+    $R = ED_Parse::report($post->post_content);
+    foreach ($R['charts'] as $code => $spec) ED_Render::add_chart($code, $spec);
+    $s = ED_Api::settings();
+    $this_month = current_time('Y-m');
+    $F = $D['currency_figures'] ?? null;
+    $meta = $D['indicators'] ?? [];
+    $out = '';
+
+    // ---- selected data
+    $rows = ed_reports_selected_rows($post->ID, $D, $S, $this_month);
     $strip = $rows ? '<section class="strip" aria-label="Selected data"><div class="card"><span class="label">Selected data</span><div class="latest two-col">' . implode('', $rows) . '</div></div></section>' : '';
 
-    // ---- overview
+    // ---- overview: the standfirst and the first paragraphs; the rest opens in place
+    $n_paras = max(0, (int) $s['data_paragraphs']);
     if ($R['overview']) {
         $ov = $R['overview'];
-        $body = '';
-        foreach ($ov['paras'] as [$h, $ps]) { if ($h !== '') $body .= '<h3>' . $h . '</h3>'; foreach ($ps as $p) $body .= '<p>' . $p . '</p>'; }
-        if ($ov['byline'] !== '') $body .= '<p class="small">' . $ov['byline'] . '</p>';
+        $vis = ''; $more = ''; $count = 0;
+        foreach ($ov['paras'] as [$h, $ps]) {
+            if ($h !== '') { if ($count < $n_paras) $vis .= '<h3>' . $h . '</h3>'; else $more .= '<h3>' . $h . '</h3>'; }
+            foreach ($ps as $p) { if ($count < $n_paras) { $vis .= '<p>' . $p . '</p>'; $count++; } else $more .= '<p>' . $p . '</p>'; }
+        }
+        if ($ov['byline'] !== '') { if ($more !== '') $more .= '<p class="small">' . $ov['byline'] . '</p>'; else $vis .= '<p class="small">' . $ov['byline'] . '</p>'; }
         $out .= '<section class="stand" id="overview" data-short="Overview"><h2>Overview <span class="date">' . esc_html($ov['date']) . '</span></h2>'
               . ($ov['standfirst'] !== '' ? '<p class="excerpt">' . $ov['standfirst'] . '</p>' : '')
-              . '<div class="more"><button type="button" class="btn ov-btn" aria-expanded="false">Read the full overview</button></div>'
-              . '<div class="ov" hidden>' . $body . '</div></section>';
+              . '<div class="ov">' . $vis . ($more !== '' ? '<div class="ed-more" hidden>' . $more . '</div>' : '') . '</div>'
+              . ($more !== '' ? ed_reports_more_button('Read the full overview') : '') . '</section>';
     }
     $out .= $strip;      // the selected data come after the overview
 
-    // ---- sections
-    $n_paras = max(0, (int) $s['data_paragraphs']);
+    // ---- sections: the lead and the first paragraphs; the full analysis opens in place
     $out .= '<div class="sections">';
     foreach ($R['sections'] as $n => $sec) {
         $num = $n + 1;
@@ -131,10 +146,16 @@ function ed_reports_data_view(WP_Post $post): string {
         if ($sec['key'] === 'EXT' && $F) { [$tfigs, $upd] = ED_Calc::trade_tiles($F); if ($upd) array_unshift($ups, $upd); $figs = array_merge(array_map(fn($t) => ['label' => $t['label'], 'value' => $t['value'], 'unit' => $t['unit'] ?? '', 'code' => '', 'note' => $t['note'], 'decimals' => 0, 'scale' => '', 'trend' => $t['trend']], $tfigs), $figs); }
         usort($ups, fn($x, $y) => (ED_Calc::DIR_ORDER[$x[0]] ?? 1) <=> (ED_Calc::DIR_ORDER[$y[0]] ?? 1));
         $out .= '<section class="sec" id="c' . $num . '" data-key="' . esc_attr($sec['key']) . '" data-short="' . esc_attr($num . ' ' . $sec['short']) . '">';
-        $out .= '<div class="head"><h2><span class="n">' . $num . '</span>' . esc_html($sec['title']) . '</h2><a href="' . esc_url($report_url . '#c' . $num) . '">Full analysis in the report &#8599;</a></div>';
+        $out .= '<div class="head"><h2><span class="n">' . $num . '</span>' . esc_html($sec['title']) . '</h2></div>';
         if ($sec['lead'] !== '') $out .= '<p class="lead">' . $sec['lead'] . '</p>';
-        $paras = array_slice($sec['text'], 0, $n_paras);
-        if ($paras) $out .= '<div class="text">' . implode('', array_map(fn($p) => '<p>' . $p . '</p>', $paras)) . '</div>';
+        $pre = '';      // the currency block of the finances section stands before the text; it opens with the rest
+        if ($sec['currency_text']) $pre = '<h3>' . esc_html($sec['currency_title']) . '</h3>' . implode('', array_map(fn($p) => '<p>' . $p . '</p>', $sec['currency_text'])) . ($sec['text'] ? '<h3>' . esc_html($sec['currency_then']) . '</h3>' : '');
+        $vis = array_slice($sec['text'], 0, $n_paras);
+        $rest = array_slice($sec['text'], $n_paras);
+        $text = ($pre !== '' ? '<div class="ed-more" hidden>' . $pre . '</div>' : '') . implode('', array_map(fn($p) => '<p>' . $p . '</p>', $vis))
+              . ($rest ? '<div class="ed-more" hidden>' . implode('', array_map(fn($p) => '<p>' . $p . '</p>', $rest)) . '</div>' : '');
+        if ($text !== '') $out .= '<div class="text">' . $text . '</div>';
+        if ($pre !== '' || $rest) $out .= ed_reports_more_button('Read the full analysis');
         if ($ups) { $out .= '<div class="blk"><span class="label">The month\'s updates</span><ul class="updates">'; foreach ($ups as [$d, $t]) $out .= '<li><span class="d dir ' . $d . '">' . ED_Calc::ARROW[$d] . '</span>' . $t . '</li>'; $out .= '</ul></div>'; }
         if ($figs) $out .= '<div class="blk"><span class="label">The figures</span>' . ed_reports_fig_table($figs, $S) . '</div>';
         $codes = array_values(array_filter($sec['charts'], fn($c) => isset(ED_Render::charts()[$c])));

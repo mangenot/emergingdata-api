@@ -134,13 +134,12 @@ class ED_Render {
         return $out . '</ul>';
     }
 
-    /** One sentence per line: newlines become <br>. */
-    /** Paragraphs separated by blank lines, each with its line breaks. */
+    /** One paragraph per line (blank lines are skipped), as the data view reads the same text. */
     public static function paras(string $text): string {
         $out = '';
-        foreach (preg_split('/\n\s*\n/', trim($text)) as $p) {
+        foreach (preg_split('/\r?\n/', trim($text)) as $p) {
             $p = trim($p);
-            if ($p !== '') $out .= '<p class="text">' . self::lines($p) . '</p>';
+            if ($p !== '') $out .= '<p class="text">' . $p . '</p>';
         }
         return $out;
     }
@@ -151,20 +150,9 @@ class ED_Render {
         return $text;
     }
 
-    /** Fold the month's updates and the figures of a section behind one line (or just drop the markers). */
-    public static function fold(string $body, bool $fold): string {
-        $one = function ($html, $ups, $figs) use ($fold) {
-            if (!$fold) return $html;
-            $parts = [];
-            if ($ups) $parts[] = 'updates (' . $ups . ')';
-            if ($figs) $parts[] = 'figures (' . $figs . ')';
-            $what = "The month's " . ($parts ? implode(' and ', $parts) : 'details');
-            return '<details class="fold"><summary><span class="what">' . esc_html($what) . '</span><span class="toggle" aria-hidden="true"></span></summary><div class="fold-body">' . $html . '</div></details>';
-        };
-        $body = preg_replace_callback('/<!--ed:updates:(\d+)-->(.*?)<!--\/ed:updates-->\s*<!--ed:figs:(\d+)-->(.*?)<!--\/ed:figs-->/s', fn($m) => $one($m[2] . $m[4], (int) $m[1], (int) $m[3]), $body);
-        $body = preg_replace_callback('/<!--ed:updates:(\d+)-->(.*?)<!--\/ed:updates-->/s', fn($m) => $one($m[2], (int) $m[1], 0), $body);
-        $body = preg_replace_callback('/<!--ed:figs:(\d+)-->(.*?)<!--\/ed:figs-->/s', fn($m) => $one($m[2], 0, (int) $m[1]), $body);
-        return $body;
+    /** Drop the layout markers the shortcodes leave around their pieces (see ed_sc_blocks). */
+    public static function unmark(string $body): string {
+        return preg_replace('/<!--\/?ed:[a-z0-9:]+-->/', '', $body);
     }
 
     /** The latest value of a series formatted for a tile, with its month as the note. */

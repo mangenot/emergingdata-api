@@ -68,9 +68,13 @@ class ED_Parse {
         foreach (self::items($content, 'ed_section') as [$a, $inner]) {
             $key = strtoupper(self::att($a['key'] ?? ''));
             $def = ED_Render::SECTIONS[$key] ?? [self::att($a['title'] ?? 'Section'), self::att($a['short'] ?? ($a['title'] ?? 'Section'))];
-            $sec = ['key' => $key, 'title' => $a['title'] ?? $def[0], 'short' => $a['short'] ?? $def[1], 'lead' => '', 'text' => [], 'updates' => [], 'figs' => [], 'charts' => [], 'risks' => [], 'gap' => '', 'currency_text' => []];
+            $sec = ['key' => $key, 'title' => $a['title'] ?? $def[0], 'short' => $a['short'] ?? $def[1], 'lead' => '', 'text' => [], 'updates' => [], 'figs' => [], 'charts' => [], 'risks' => [], 'gap' => '', 'currency_text' => [], 'currency_title' => '', 'currency_then' => ''];
             if ($x = self::first($inner, 'ed_lead')) $sec['lead'] = trim($x[1]);
-            if ($x = self::first($inner, 'ed_currency')) $sec['currency_text'] = self::paragraphs($x[1]);
+            if ($x = self::first($inner, 'ed_currency')) {
+                $sec['currency_text'] = self::paragraphs($x[1]);
+                $sec['currency_title'] = self::att($x[0]['title'] ?? 'The currency');
+                $sec['currency_then'] = self::att($x[0]['then'] ?? 'Public finances and the banks');
+            }
             foreach (self::items($inner, 'ed_text') as [, $t]) $sec['text'] = array_merge($sec['text'], self::paragraphs($t));
             foreach (self::items($inner, 'ed_update') as [$ia, $t]) {
                 $dir = strtolower($ia['dir'] ?? 'flat');

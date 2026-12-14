@@ -30,7 +30,6 @@ class ED_Api {
             'live_levels'   => '2, 3',
             'site_footer'   => 'EmergingData, by <a href="https://emergingtextiles.com">EmergingTextiles.com</a> &middot; <a href="{home}methodology/">Methodology</a> &middot; <a href="{home}legal-notice/">Legal notice</a> &middot; <a href="{home}privacy/">Privacy</a> &middot; &copy; {year} EmergingTextiles.com SARL',
             'show_print'    => 1,
-            'fold'          => 1,
             'default_view'  => 'data',
             'data_paragraphs' => 2,
         ];

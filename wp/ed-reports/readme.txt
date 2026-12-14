@@ -3,7 +3,7 @@ Contributors: emergingtextiles
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.7.7
+Stable tag: 1.8.0
 License: Proprietary
 
 Country reports for EmergingData: the text is written in the editor with shortcodes; the figures, tiles, charts, benchmark table and scores are filled from the EmergingData API when the page is displayed.
@@ -12,7 +12,7 @@ Country reports for EmergingData: the text is written in the editor with shortco
 
 1. Settings > ED Reports: the API base (https://emergingdata-api.vercel.app), the client key if the API requires one, the cache (minutes), and the texts shared by every report (the global block, the benchmark note, the scores line, the method points, the footer).
 2. Country reports > Add report: the title is the country name; in the Report box, the country code (HND), the subtitle, the edition and the series line. The text goes in the editor (Text tab), with the shortcodes below. The classic editor is used for this post type, and nothing in the content is rewritten (no automatic paragraphs, no typographic quotes).
-3. The page: two views at one address. The data view (default) shows the selected data, the overview excerpt, each section with its lead, a few paragraphs, the updates, the figures as a table, the charts and the risks, then what changed, the explorer, the benchmark and the scores; the report view (/report/ after the address) is the full text as printed. The plugin's template wraps the report in the theme's header and footer, without sidebar. The report's stylesheet and script are the ones of the prototype pages, scoped to the report. A Print button prints the report on A4 (light palette, nothing split across pages).
+3. The page: two views at one address. The data view (default, the screen view) shows the selected data, the overview with its first paragraphs and the rest opening in place, each section with its lead and first paragraphs ("Read the full analysis" opens the rest in place; "Expand all" in the contents bar opens every text), the updates, the figures as a table, the charts and the risks, then what changed, the explorer, the benchmark and the scores. The report view (/report/ after the address, opened by the Print link) is the printable report, laid out by blocks: each text block with its figures and the month's updates beside it and its charts in a band below, the overview with the selected data and the exchange rate beside its text. The plugin's template wraps the report in the theme's header and footer, without sidebar. Print renders the report on A4 (light palette, nothing split across pages).
 4. Access: when Paid Memberships Pro is active, every report needs an active level. The levels listed under "Levels with daily data" get both views with the figures of the day; any other level gets the same views with the figures frozen at publication (stored with the report; "Freeze with today's figures" in the report box renews them). The figures sent to the browser follow the same rule. Editors always see everything.
 5. Data: one API call per country (/api/page-data), cached for the number of minutes set; the last good answer is kept and used if the API does not answer. "Clear the API cache" on the settings page forces a new call.
 
@@ -38,7 +38,7 @@ The computed parts use the same rules as the prototype pages: a tile with a code
 
 [ed_global]                                 the shared block, from the settings (Label|text lines)
 
-[ed_section key="FIN"]                      keys: FIN, EXT, POL, LOG, ENE (title="..." short="..." for another section; fold="0" keeps its updates and figures open)
+[ed_section key="FIN"]                      keys: FIN, EXT, POL, LOG, ENE (title="..." short="..." for another section)
   [ed_lead]The conclusion in bold.[/ed_lead]
   [ed_currency then="Public finances and the banks" rate="26.91" rate_note="HNL per USD, 20 Nov 2026 (BCH reference)"]
   One sentence per line.
@@ -85,6 +85,9 @@ The computed parts use the same rules as the prototype pages: a tile with a code
 Placeholders filled from the API in the series line, the footer and the ledes: {series} (date and number of series), {fetched}, {name}, {score_date}, {score_month}.
 
 == Changelog ==
+
+= 1.8.0 =
+One screen view, one printable report. The data view is the screen view: the overview shows its first paragraphs and the sections their lead and first paragraphs, "Read the full analysis" and "Read the full overview" open the rest in place, "Expand all" in the contents bar opens every text, and the Print link opens the printable report. The report view is laid out by blocks: each text block with its figures and the month's updates beside it and its charts in a band below, the overview with the selected data and the exchange rate beside its text; nothing is folded any more (the "Screen reading" setting goes). The report cards carry one link. In print the page keeps its full scale (the benchmark table no longer shrinks the whole document) and the blocks print as on screen. Each line of a text is a paragraph in both views.
 
 = 1.7.7 =
 The main text of the report view is set at 18 px on screen (one notch above the original 17); the standfirst and the section leads return to their earlier sizes.

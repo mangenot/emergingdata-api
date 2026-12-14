@@ -1,12 +1,9 @@
-/* ED Reports, data view: the overview button and the explorer (one indicator, a range, the other countries).
-   The charts, the contents bar, the benchmark and the scores are drawn by report.js, which runs first. */
+/* ED Reports, data view: the explorer (one indicator, a range, the other countries). The charts, the contents bar,
+   the texts that open in place, the benchmark and the scores are handled by report.js, which runs first. */
 (function () {
   'use strict';
   var root = document.querySelector('.ed-report.ed-data');
   if (!root) return;
-  var btn = root.querySelector('.ov-btn'), ov = root.querySelector('.stand .ov');
-  if (btn && ov) btn.addEventListener('click', function () { var open = ov.hidden; ov.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false'); btn.textContent = open ? 'Hide the full overview' : 'Read the full overview'; });
-
   var R = window.EDReport, box = root.querySelector('#ed-explore');
   if (!R || !box) return;
   var DATA = R.DATA, S = R.S, CMP = DATA.COMPARE || {}, ISO = DATA.ISO, NAME = DATA.NAME || ISO, CUR = DATA.CURRENCY || 'local currency';
