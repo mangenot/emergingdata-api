@@ -2,8 +2,9 @@
 /**
  * What a reader gets, by subscription level: the tiers, the copy a page is built from, and the two frozen copies.
  *   editor   can edit the report: live figures (or either copy with ?as=weekly / ?as=monthly, to see what readers see).
- *   live     a level listed in the setting "Levels with daily data" (Monitoring, Integrating): the weekly version,
- *            the figures frozen on Monday morning (the weekly copy) and the "This week" text written in the report box.
+ *   live     a level listed in the setting "Levels with weekly data" (Monitoring, Integrating): the weekly edition,
+ *            the figures frozen on Monday morning (the weekly copy) and the "This week" texts written in the report box,
+ *            one for the overview and one per section; the monthly texts stay behind a button.
  *   context  any other active level (Context): the monthly edition, the figures frozen with the report when it was
  *            published (the edition copy), without the weekly text.
  *   none     no active level: the lock message.
@@ -117,7 +118,10 @@ function ed_access_freeze(int $post_id, bool $force = false): bool {
     ed_access_store($post_id, '_ed_week_snapshot', $data);
     update_post_meta($post_id, '_ed_week_taken', current_time('Y-m-d H:i'));
     update_post_meta($post_id, '_ed_week_date', current_time('Y-m-d'));
-    if (!$same && empty($_POST['ed_week_text'])) { delete_post_meta($post_id, '_ed_week_text'); delete_post_meta($post_id, '_ed_week_text_date'); }     // a new edition starts without the old weekly text
+    if (!$same && empty($_POST['ed_week_text'])) {      // a new edition starts without the old weekly texts
+        foreach (['', 'FIN', 'EXT', 'POL', 'LOG', 'ENE'] as $k) delete_post_meta($post_id, ed_access_week_key($k));
+        delete_post_meta($post_id, '_ed_week_text_date');
+    }
     return true;
 }
 
@@ -148,11 +152,18 @@ function ed_access_week_fresh(int $post_id): bool {
     return $taken !== '' && $taken >= ed_access_week_start() && get_post_meta($post_id, '_ed_week_snapshot', true) !== '';
 }
 
-/** The weekly copy: renewed at the first display after the week starts, or by hand. */
+/** The weekly copy: renewed at the first display after the week starts, or by hand; the copy it replaces is kept
+ *  as the previous week's, so that the weekly edition can say what changed since. */
 function ed_access_week_freeze(int $post_id, bool $force = false): bool {
     if (!$force && ed_access_week_fresh($post_id)) return true;
     $data = ed_access_fetch($post_id);
     if (!$data) return false;
+    $had = get_post_meta($post_id, '_ed_week_snapshot', true);
+    $had_date = (string) get_post_meta($post_id, '_ed_week_date', true);
+    if ($had && $had_date !== '' && $had_date !== current_time('Y-m-d')) {       // a renewal on the same day keeps the same previous copy
+        update_post_meta($post_id, '_ed_week_prev', $had);
+        update_post_meta($post_id, '_ed_week_prev_date', $had_date);
+    }
     ed_access_store($post_id, '_ed_week_snapshot', $data);
     update_post_meta($post_id, '_ed_week_taken', current_time('Y-m-d H:i'));
     update_post_meta($post_id, '_ed_week_date', current_time('Y-m-d'));
@@ -166,22 +177,48 @@ function ed_access_week_snapshot(int $post_id): ?array {
     return is_array($data) ? $data : null;
 }
 
-// ---------------------------------------------------------------- the "This week" text
-/** The weekly text of a report: ['date' => 'Y-m-d', 'paras' => [...]] or null when there is none. */
-function ed_access_week_text(int $post_id): ?array {
-    $text = trim((string) get_post_meta($post_id, '_ed_week_text', true));
+/** The previous week's copy and its date: ['data' => ..., 'date' => 'Y-m-d'] or null. */
+function ed_access_week_prev(int $post_id): ?array {
+    $json = get_post_meta($post_id, '_ed_week_prev', true);
+    if (!$json) return null;
+    $data = json_decode($json, true);
+    return is_array($data) ? ['data' => $data, 'date' => (string) get_post_meta($post_id, '_ed_week_prev_date', true)] : null;
+}
+
+// ---------------------------------------------------------------- the "This week" texts
+/** The meta key of a weekly text: the overview ('') or a section (FIN, EXT, POL, LOG, ENE). */
+function ed_access_week_key(string $section = ''): string {
+    return '_ed_week_text' . ($section !== '' ? '_' . strtoupper($section) : '');
+}
+
+/** The weekly text of a report's overview or section: ['date' => 'Y-m-d', 'paras' => [...]] or null when there is none. */
+function ed_access_week_text(int $post_id, string $section = ''): ?array {
+    $text = trim((string) get_post_meta($post_id, ed_access_week_key($section), true));
     if ($text === '') return null;
     $paras = array_values(array_filter(array_map('trim', preg_split('/\r?\n/', $text)), fn($p) => $p !== ''));
     return ['date' => (string) get_post_meta($post_id, '_ed_week_text_date', true) ?: (string) get_post_meta($post_id, '_ed_week_date', true), 'paras' => $paras];
 }
 
-/** The "This week" block, for readers of the weekly version (and editors); nothing for the monthly edition. */
-function ed_access_week_block(int $post_id): string {
-    if (ed_access_mode($post_id) === 'edition') return '';
-    $w = ed_access_week_text($post_id);
+/** Whether the page shows the weekly texts: the weekly edition and the editor's live view, never the monthly edition. */
+function ed_access_weekly(int $post_id): bool {
+    return ed_access_mode($post_id) !== 'edition';
+}
+
+/** The "This week" block of the overview or of a section; nothing for the monthly edition or without a text. */
+function ed_access_week_block(int $post_id, string $section = ''): string {
+    if (!ed_access_weekly($post_id)) return '';
+    $w = ed_access_week_text($post_id, $section);
     if (!$w) return '';
     $label = 'This week' . ($w['date'] ? ' &middot; ' . esc_html(ED_Calc::date_label($w['date'])) : '');
     return '<div class="thisweek"><span class="tw-label">' . $label . '</span>' . implode('', array_map(fn($p) => '<p>' . wp_kses_post($p) . '</p>', $w['paras'])) . '</div>';
+}
+
+/** The masthead's edition text for the reader's mode. */
+function ed_access_edition_label(int $post_id, string $edition): string {
+    $mode = ed_access_mode($post_id);
+    if ($mode === 'week') { $d = (string) get_post_meta($post_id, '_ed_week_date', true); return 'Weekly edition' . ($d ? ' &middot; ' . esc_html(ED_Calc::date_label($d, true)) : ''); }
+    if ($mode === 'live') return esc_html($edition) . ' &middot; live';
+    return esc_html($edition);
 }
 
 /** The line that says which figures the page holds. */
@@ -189,7 +226,7 @@ function ed_access_figures_line(int $post_id): string {
     switch (ed_access_mode($post_id)) {
         case 'week':
             $d = (string) get_post_meta($post_id, '_ed_week_date', true);
-            return $d ? 'Figures frozen on ' . ED_Calc::date_label($d, true) . '; next update ' . ED_Calc::date_label(ed_access_week_next(), true) . '.' : '';
+            return $d ? 'Figures of ' . ED_Calc::date_label($d, true) . '; next weekly edition ' . ED_Calc::date_label(ed_access_week_next(), true) . '.' : '';
         case 'edition':
             $d = (string) get_post_meta($post_id, '_ed_snapshot_date', true);
             return $d ? 'Figures of the edition, frozen on ' . ED_Calc::date_label($d) . '.' : '';

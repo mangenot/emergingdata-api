@@ -91,8 +91,7 @@ function ed_reports_title_block(WP_Post $post): string {
     if ($s['show_print']) $print = $view === 'report' ? ' <button type="button" class="print" onclick="window.print()">Print</button>'
                                                       : ' <a class="print" href="' . esc_url($keep(ed_reports_view_url($post, 'report')) . '#print') . '" target="_blank" rel="noopener">Print</a>';
     $mode = function_exists('ed_access_mode') ? ed_access_mode($post->ID) : 'live';
-    $updated = '';
-    if ($mode === 'week' && ($wd = (string) get_post_meta($post->ID, '_ed_week_date', true))) $updated = ' <span class="upd">&middot; updated ' . esc_html(ED_Calc::date_label($wd, true)) . '</span>';
+    $label = function_exists('ed_access_edition_label') && !$theme ? ed_access_edition_label($post->ID, $edition) : esc_html($edition);
     $preview = '';
     if (function_exists('ed_access_tier') && ed_access_tier($post->ID) === 'editor') {        // the editor sees each copy as its readers do
         $base = remove_query_arg('as');
@@ -101,7 +100,7 @@ function ed_reports_title_block(WP_Post $post): string {
                  . ' &middot; ' . ($mode === 'live' ? '<b>live</b>' : '<a href="' . esc_url($base) . '">live</a>') . '</span>';
     }
     $out = '<header class="mast"><div class="brand"><span class="wordmark">EmergingData</span><span>' . ($theme ? 'Thematic report' : 'Country report') . '</span>' . $preview . '</div>';
-    $out .= '<div class="edition">' . $switch . esc_html($edition) . $updated . $print . '</div></header>';
+    $out .= '<div class="edition">' . $switch . $label . $print . '</div></header>';
     $out .= '<section class="title"><h1>' . esc_html(get_the_title($post)) . '</h1>';
     if ($sub) $out .= '<p class="sub">' . esc_html($sub) . '</p>';
     if ($meta) $out .= '<p class="meta num">' . $meta . '</p>';

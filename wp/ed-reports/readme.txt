@@ -3,7 +3,7 @@ Contributors: emergingtextiles
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.9.0
+Stable tag: 1.10.0
 License: Proprietary
 
 Country reports for EmergingData: the text is written in the editor with shortcodes; the figures, tiles, charts, benchmark table and scores are filled from the EmergingData API when the page is displayed.
@@ -85,6 +85,9 @@ The computed parts use the same rules as the prototype pages: a tile with a code
 Placeholders filled from the API in the series line, the footer and the ledes: {series} (date and number of series), {fetched}, {name}, {score_date}, {score_month}.
 
 == Changelog ==
+
+= 1.10.0 =
+Two editions of each report. The weekly edition, for the levels with weekly data, focuses on the last seven days: under the standfirst and under each section lead, the "This week" texts (one for the overview and one per section, written in the report's edit screen; the latest ones show), with the figures of the Monday copy, the charts and the risks; the monthly analysis and the month's updates stay behind "Read the monthly analysis" (the monthly overview behind "Read the monthly overview"). "What changed since Monday ..." lists the series whose latest observation is new or revised since the previous week's copy, which the plugin now keeps. The masthead reads "Weekly edition · Monday 15 December 2026", the footer gives the figures' date and the next weekly edition. The report view and the PDF of the weekly edition carry the week's texts beside the figures, the charts in bands, and leave the monthly text out. The monthly edition (Context) is unchanged.
 
 = 1.9.0 =
 The weekly version for the levels with weekly data: a weekly frozen copy of the figures, renewed every Monday at 8:00 site time (at the first display after that hour, or by hand with "Freeze this week now"), and a "This week" text written in the report's edit screen and shown under the standfirst in the data view, the report view and print, with its date; the masthead says "updated Monday ..." and the footer which figures the page holds. The monthly edition (Context) is unchanged and never shows the weekly text. Editors see live figures and each copy with "view as weekly / monthly / live" in the masthead. The comparisons of the explorer follow the same copy as the page. The setting "Levels with daily data" becomes "Levels with weekly data" (same values).

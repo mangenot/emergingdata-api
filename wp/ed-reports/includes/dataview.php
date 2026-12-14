@@ -123,8 +123,10 @@ function ed_reports_data_view(WP_Post $post): string {
     $rows = ed_reports_selected_rows($post->ID, $D, $S, $this_month);
     $strip = $rows ? '<section class="strip" aria-label="Selected data"><div class="card"><span class="label">Selected data</span><div class="latest two-col">' . implode('', $rows) . '</div></div></section>' : '';
 
-    // ---- overview: the standfirst and the first paragraphs; the rest opens in place
-    $n_paras = max(0, (int) $s['data_paragraphs']);
+    // ---- overview: the standfirst and the first paragraphs, the rest opening in place; in the weekly edition the
+    //      "This week" text, and the whole monthly overview behind the button
+    $weekly = function_exists('ed_access_mode') && ed_access_mode($post->ID) === 'week';
+    $n_paras = $weekly ? 0 : max(0, (int) $s['data_paragraphs']);
     if ($R['overview']) {
         $ov = $R['overview'];
         $vis = ''; $more = ''; $count = 0;
@@ -137,7 +139,7 @@ function ed_reports_data_view(WP_Post $post): string {
               . ($ov['standfirst'] !== '' ? '<p class="excerpt">' . $ov['standfirst'] . '</p>' : '')
               . (function_exists('ed_access_week_block') ? ed_access_week_block($post->ID) : '')
               . '<div class="ov">' . $vis . ($more !== '' ? '<div class="ed-more" hidden>' . $more . '</div>' : '') . '</div>'
-              . ($more !== '' ? ed_reports_more_button('Read the full overview') : '') . '</section>';
+              . ($more !== '' ? ed_reports_more_button($weekly ? 'Read the monthly overview' : 'Read the full overview') : '') . '</section>';
     }
     $out .= $strip;      // the selected data come after the overview
 
@@ -152,15 +154,18 @@ function ed_reports_data_view(WP_Post $post): string {
         $out .= '<section class="sec" id="c' . $num . '" data-key="' . esc_attr($sec['key']) . '" data-short="' . esc_attr($num . ' ' . $sec['short']) . '">';
         $out .= '<div class="head"><h2><span class="n">' . $num . '</span>' . esc_html($sec['title']) . '</h2></div>';
         if ($sec['lead'] !== '') $out .= '<p class="lead">' . $sec['lead'] . '</p>';
+        if (function_exists('ed_access_week_block')) $out .= ed_access_week_block($post->ID, $sec['key']);
         $pre = '';      // the currency block of the finances section stands before the text; it opens with the rest
         if ($sec['currency_text']) $pre = '<h3>' . esc_html($sec['currency_title']) . '</h3>' . implode('', array_map(fn($p) => '<p>' . $p . '</p>', $sec['currency_text'])) . ($sec['text'] ? '<h3>' . esc_html($sec['currency_then']) . '</h3>' : '');
         $vis = array_slice($sec['text'], 0, $n_paras);
         $rest = array_slice($sec['text'], $n_paras);
+        $updates = '';
+        if ($ups) { $updates = '<div class="blk"><span class="label">The month\'s updates</span><ul class="updates">'; foreach ($ups as [$d, $t]) $updates .= '<li><span class="d dir ' . $d . '">' . ED_Calc::ARROW[$d] . '</span>' . $t . '</li>'; $updates .= '</ul></div>'; }
         $text = ($pre !== '' ? '<div class="ed-more" hidden>' . $pre . '</div>' : '') . implode('', array_map(fn($p) => '<p>' . $p . '</p>', $vis))
-              . ($rest ? '<div class="ed-more" hidden>' . implode('', array_map(fn($p) => '<p>' . $p . '</p>', $rest)) . '</div>' : '');
+              . ($rest || ($weekly && $updates !== '') ? '<div class="ed-more" hidden>' . implode('', array_map(fn($p) => '<p>' . $p . '</p>', $rest)) . ($weekly ? $updates : '') . '</div>' : '');
         if ($text !== '') $out .= '<div class="text">' . $text . '</div>';
-        if ($pre !== '' || $rest) $out .= ed_reports_more_button('Read the full analysis');
-        if ($ups) { $out .= '<div class="blk"><span class="label">The month\'s updates</span><ul class="updates">'; foreach ($ups as [$d, $t]) $out .= '<li><span class="d dir ' . $d . '">' . ED_Calc::ARROW[$d] . '</span>' . $t . '</li>'; $out .= '</ul></div>'; }
+        if ($pre !== '' || $rest || ($weekly && $updates !== '')) $out .= ed_reports_more_button($weekly ? 'Read the monthly analysis' : 'Read the full analysis');
+        if (!$weekly) $out .= $updates;
         if ($figs) $out .= '<div class="blk"><span class="label">The figures</span>' . ed_reports_fig_table($figs, $S) . '</div>';
         $codes = array_values(array_filter($sec['charts'], fn($c) => isset(ED_Render::charts()[$c])));
         if ($codes) $out .= '<div class="blk"><span class="label">Charts</span><div class="charts" data-charts="' . esc_attr(implode(',', $codes)) . '"></div></div>';
@@ -174,24 +179,33 @@ function ed_reports_data_view(WP_Post $post): string {
     }
     $out .= '</div>';
 
-    // ---- what changed and the explorer
+    // ---- what changed and the explorer: the releases of the last two months, or in the weekly edition the series
+    //      whose latest observation is new or revised since the previous Monday's copy
     $feed = [];
+    $prev = $weekly && function_exists('ed_access_week_prev') ? ed_access_week_prev($post->ID) : null;
+    $PS = $prev['data']['series'] ?? null;
     $cutoff = ED_Calc::add_months($this_month, -2);
     foreach ($S as $code => $ser) {
         if (in_array($code, ['FX_REAL'], true) || empty($meta[$code]) || !preg_match('/month|week|daily/i', $meta[$code]['frequency'] ?? '')) continue;
         [$v, $m] = ed_reports_last_actual($S, $code, $this_month);
-        if ($v === null || $m < $cutoff) continue;
+        if ($v === null) continue;
+        if ($PS !== null) {
+            [$pv, $pm] = ed_reports_last_actual($PS, $code, $this_month);
+            if ($pm === $m && $pv !== null && abs((float) $pv - (float) $v) <= abs((float) $v) * 0.0005) continue;     // same observation, same value
+        } elseif ($m < $cutoff) continue;
         $feed[] = [$m, $code, $v];
     }
     usort($feed, fn($a, $b) => strcmp($b[0], $a[0]) ?: strcmp($a[1], $b[1]));
-    $out .= '<section class="block" id="changed" data-short="What changed"><h2>What changed</h2><p class="lede">The series that moved in the last two months, newest first, with the change on the month.</p><div class="two">';
+    $title = $PS !== null ? 'What changed since ' . ED_Calc::date_label($prev['date'], true) : 'What changed';
+    $lede = $PS !== null ? 'The series with a new or revised latest observation in the weekly copy of ' . ED_Calc::date_label((string) get_post_meta($post->ID, '_ed_week_date', true), true) . ', newest first, with the change on the month.' : 'The series that moved in the last two months, newest first, with the change on the month.';
+    $out .= '<section class="block" id="changed" data-short="What changed"><h2>' . esc_html($title) . '</h2><p class="lede">' . esc_html($lede) . '</p><div class="two">';
     $out .= '<ul class="feed">';
     foreach ($feed as [$m, $code, $v]) {
         $tr = ED_Calc::series_trend($S, $code);
         $rate = in_array($code, ED_Calc::RATE_CODES, true);
         $out .= '<li><span class="dt">' . esc_html(ED_Calc::month_label($m)) . '</span><span>' . esc_html($meta[$code]['name'] ?? $code) . '<br><span class="sect">' . esc_html(rtrim($meta[$code]['section_code'] ?? substr($code, 0, 3), '_') . ' · ' . ($meta[$code]['unit'] ?? '')) . '</span></span><span class="v num">' . ED_Calc::fmt($v, $rate ? 2 : (abs($v) >= 100 ? 0 : 2)) . '</span><span class="chg num">' . ($tr ? ed_reports_dir_span($tr['dir'], $tr['change']) : '') . '</span></li>';
     }
-    if (!$feed) $out .= '<li><span class="dt"></span><span>No release in the last two months.</span></li>';
+    if (!$feed) $out .= '<li><span class="dt"></span><span>' . ($PS !== null ? 'No new release since the previous weekly copy.' : 'No release in the last two months.') . '</span></li>';
     $out .= '</ul>';
     $out .= '<div class="explore" id="ed-explore"><div class="controls"><select class="ind" aria-label="Indicator"></select><span class="range"><button type="button" data-m="12">1 y</button><button type="button" data-m="36" class="on">3 y</button><button type="button" data-m="0">All</button></span><label><input type="checkbox" class="cmp"> the other countries</label></div><div class="explore-chart"></div></div>';
     $out .= '</div></section>';

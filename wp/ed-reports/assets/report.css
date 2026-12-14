@@ -101,6 +101,10 @@ body.admin-bar .ed-report section[id]{scroll-margin-top:88px}
 .ed-report .thisweek p{margin:0 0 .6em;max-width:none}
 .ed-report .thisweek p:last-child{margin-bottom:0}
 .ed-report.ed-data .thisweek p{font-size:1.02rem;line-height:1.55}
+.ed-report.ed-data .sec .thisweek{margin:0;max-width:80ch}
+.ed-report .rbt .thisweek{margin:0 0 10px}
+.ed-report .rbt>.thisweek:first-child{margin-top:1.1rem}
+.ed-report .rbk.ov .rbt>.thisweek:first-child{margin-top:.4rem}
 .ed-report .mast .upd{color:var(--accent-ink)}
 .ed-report .mast .preview{font-size:.78rem;color:var(--faint)} .ed-report .mast .preview a{color:var(--accent-ink);text-decoration:none} .ed-report .mast .preview b{color:var(--fg);font-weight:600}
 @media print{.ed-report .mast .preview{display:none}.ed-report .thisweek{break-inside:avoid;max-width:none}}
