@@ -27,8 +27,11 @@ function ed_reports_fig_row(array $f, array $S): string {
     $tr = $f['code'] !== '' ? ED_Calc::series_trend($S, $f['code']) : null;
     $value = $f['value'];
     if ($value === 'auto' && $f['code'] !== '') { [$value, $month] = ED_Render::auto_value($f['code'], $f['decimals'], $f['scale'] !== '' ? (float) $f['scale'] : null); if ($f['note'] === '') $f['note'] = esc_html($month); }
-    $value = preg_replace('/^((?:USD|EUR|HNL|BDT|KES|KHR|PKR|L)\s)/', '<span class="cur">$1</span>', $value);
-    $value = preg_replace('/\s(bn|m|million|billion|TEU|GW|pts)$/', ' <small>$1</small>', $value);
+    // the value in three slots (currency, number, unit) so that the numbers of a column line up
+    $cur = ''; $un = '';
+    if (preg_match('/^([A-Z]{3}|L)\s+(.+)$/', $value, $m)) { $cur = $m[1]; $value = $m[2]; }
+    if (preg_match('/^(.*\S)\s+(bn|m|million|billion|TEU|GW|pts|weeks|days|months)$/', $value, $m)) { $value = $m[1]; $un = $m[2]; }
+    $value = $value === '' ? '' : '<span class="cur">' . $cur . '</span><span class="num">' . $value . '</span><span class="un">' . $un . '</span>';
     if ($tr) { $chg = '<span class="dir ' . $tr['dir'] . '">' . ED_Calc::ARROW[$tr['dir']] . '</span> ' . esc_html(ED_Calc::minus($tr['change'])); $short = $tr['short']; }
     elseif ($f['trend']) { $chg = '<span class="dir ' . $f['trend']['dir'] . '">' . ED_Calc::ARROW[$f['trend']['dir']] . '</span> ' . esc_html(ED_Calc::minus($f['trend']['change'])); $short = $f['trend']['short']; }
     else { $chg = ''; $short = ''; }
@@ -42,7 +45,7 @@ function ed_reports_fig_table(array $figs, array $S): string {
     if (!$figs) return '';
     $rows = '';
     foreach ($figs as $f) $rows .= ed_reports_fig_row($f, $S);
-    return '<div class="scroll"><table class="figs-t"><thead><tr><th>Figure</th><th class="r">Latest</th><th>On the month</th><th>3 months</th><th>Note</th></tr></thead><tbody>' . $rows . '</tbody></table></div>';
+    return '<div class="scroll"><table class="figs-t"><thead><tr><th>Figure</th><th class="r">Latest<span class="un"></span></th><th>On the month</th><th>3 months</th><th>Note</th></tr></thead><tbody>' . $rows . '</tbody></table></div>';
 }
 
 /** A selected-data line. */

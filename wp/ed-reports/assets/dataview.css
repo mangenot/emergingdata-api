@@ -50,14 +50,15 @@
 .ed-report.ed-data .updates li .d{position:absolute;left:0;top:11px;font-size:.75rem;margin:0}
 .ed-report.ed-data .figs-t{width:100%;border:0;border-collapse:collapse;margin:8px 0 0;font-size:.9rem}
 .ed-report.ed-data .figs-t th{font-size:.66rem;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);font-weight:500;text-align:left;padding:5px 24px 5px 0;border:0;border-bottom:1px solid var(--line);white-space:nowrap;cursor:default}
-.ed-report.ed-data .figs-t th.r{text-align:right;padding-right:48px}
+.ed-report.ed-data .figs-t th.r{text-align:right;padding-right:40px;white-space:nowrap}
 .ed-report.ed-data .figs-t td{padding:6px 24px 6px 0;border:0;border-bottom:1px solid var(--grid);vertical-align:middle;white-space:nowrap;text-align:left;background:none}
 .ed-report.ed-data .figs-t th:last-child,.ed-report.ed-data .figs-t td:last-child{padding-right:0}
-.ed-report.ed-data .figs-t td.name{font-weight:400;white-space:normal;min-width:9em}
-.ed-report.ed-data .figs-t td.name small{display:inline;font-weight:400;color:var(--faint);font-size:.76rem;margin-left:.4em}
-.ed-report.ed-data .figs-t td.val{font-weight:600;text-align:right;padding-right:48px;font-variant-numeric:tabular-nums}
-.ed-report.ed-data .figs-t td.val small{font-size:.72rem;font-weight:400;color:var(--muted);margin-left:4px}
-.ed-report.ed-data .figs-t td.val .cur{font-size:.74rem;font-weight:400;color:var(--muted);margin-right:5px}
+.ed-report.ed-data .figs-t td.name{font-weight:400;white-space:normal;min-width:15em;width:28%}
+.ed-report.ed-data .figs-t td.name small{display:inline;font-weight:400;color:var(--faint);font-size:.76rem;margin-left:.4em;white-space:nowrap}
+.ed-report.ed-data .figs-t td.val{font-weight:600;text-align:right;padding-right:40px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ed-report.ed-data .figs-t .cur{display:inline-block;min-width:2.4em;text-align:right;font-size:.74rem;font-weight:400;color:var(--muted);padding-right:.35em}
+.ed-report.ed-data .figs-t .num{display:inline-block;text-align:right}
+.ed-report.ed-data .figs-t .un{display:inline-block;min-width:2.3em;text-align:left;font-size:.72rem;font-weight:400;color:var(--muted);padding-left:.3em}
 .ed-report.ed-data .figs-t td.chg{font-size:.86rem}
 .ed-report.ed-data .figs-t td.w{color:var(--muted);font-size:.86rem}
 .ed-report.ed-data .figs-t td.w.up{color:var(--s1)} .ed-report.ed-data .figs-t td.w.down{color:var(--s5)}
