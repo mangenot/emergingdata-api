@@ -112,12 +112,10 @@ body.admin-bar .ed-report section[id]{scroll-margin-top:88px}
 .ed-report .overview h3+p{margin-top:0}
 .ed-report .chapter h3.block{font-size:1.02rem;font-weight:600;margin:1.1rem 0 .2rem;color:var(--fg);break-after:avoid}
 .ed-report .chapter h3.block+p.text{margin-top:4px}
-/* reading size on screen: the main text of the report at 19px (print keeps its own sizes) */
+/* reading size on screen: the main text of the report at 18px; the standfirst and the leads keep their sizes (print keeps its own) */
 @media screen{
-  .ed-report .overview p,.ed-report .chapter p.text,.ed-report .report p.body,.ed-report .report ol{font-size:19px;line-height:1.55}
-  .ed-report .overview .standfirst{font-size:21px;line-height:1.4}
-  .ed-report .concl{font-size:20px;line-height:1.4}
-  .ed-report .overview h3,.ed-report .chapter h3.block{font-size:19px}
+  .ed-report .overview p,.ed-report .chapter p.text,.ed-report .report p.body,.ed-report .report ol{font-size:18px;line-height:1.55}
+  .ed-report .overview h3,.ed-report .chapter h3.block{font-size:18px}
   .ed-report .overview p.small{font-size:1rem;line-height:1.5}
 }
 .ed-report .risks{margin-top:22px}
