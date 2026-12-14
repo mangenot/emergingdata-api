@@ -62,7 +62,7 @@ body.admin-bar .ed-report section[id]{scroll-margin-top:88px}
 .ed-report .rbk{display:grid;grid-template-columns:minmax(0,1fr);gap:18px 48px;align-items:start;margin-top:4px}
 .ed-report .rbk .rbt{max-width:66ch;min-width:0}
 .ed-report .rbk .rbt>h3.block:first-child{margin-top:1.1rem}
-.ed-report .rbk .rbr{min-width:0;display:flex;flex-direction:column;gap:22px}
+.ed-report .rbk .rbr{min-width:0;display:flex;flex-direction:column;gap:22px;order:2}      /* the rail is written before the text (it floats beside it on paper) and shown after it or beside it on screen */
 .ed-report .rbr .figs{grid-template-columns:1fr 1fr;gap:12px 18px;margin-top:0}
 .ed-report .rbr .updates{margin-top:0;font-size:.9rem;max-width:none}
 .ed-report .rbr .rlabel{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;display:block;margin-bottom:6px}
@@ -238,7 +238,7 @@ body.admin-bar .ed-report section[id]{scroll-margin-top:88px}
 @media print{
   .ed-report,.ed-report[data-theme="dark"]{--bg:#fff;--surface:#fff;--fg:#111;--muted:#444;--faint:#666;--line:#bbb;--grid:#ddd;--accent:#0f5c6e;--accent-soft:#e2eef1;--accent-ink:#0f5c6e;--series-1:#0f5c6e;--series-2:#c4772b;--area:rgba(15,92,110,.10);color-scheme:light}
   @page{size:A4;margin:14mm 12mm}
-  .ed-report{font-size:15px}
+  .ed-report{font-size:15px;zoom:.8}      /* the whole report four fifths of its screen size on paper: body text 12 px (9 pt) */
   .ed-report .page{max-width:none;padding:0}
   .ed-report .report{max-width:none}
   .ed-report .report ol,.ed-report .report .watch,.ed-report .lede{max-width:80ch}
@@ -246,14 +246,15 @@ body.admin-bar .ed-report section[id]{scroll-margin-top:88px}
   .ed-report .chapter p.text,.ed-report .concl{max-width:80ch}
   .ed-report .overview .standfirst{max-width:none;font-size:1.25rem}
   .ed-report .ovbody p{max-width:none;font-size:1.07em;orphans:3;widows:3;text-align:left}
-  .ed-report .rbk{grid-template-columns:minmax(0,1fr) 64mm;gap:0 7mm}
+  /* on paper the rail floats beside the text (a grid leaves gaps when a tile or a chart moves to the next page) */
+  .ed-report .rbk{display:block}
+  .ed-report .rbk::after{content:'';display:block;clear:both}
+  .ed-report .rbk .rbt{max-width:none}
+  .ed-report .rbk .rbr{float:right;width:64mm;margin:1.2rem 0 8px 7mm;gap:14px;position:static;padding-top:0}
   .ed-report .rbr .sel{font-size:11px}
   .ed-report .rbr .sel>div{gap:2px 8px}
   .ed-report .rbr .sel .d{font-size:9.5px}
   .ed-report .rbr .sel .chg{font-size:9.5px}
-  .ed-report .rbk.solo{grid-template-columns:minmax(0,1fr)}
-  .ed-report .rbk .rbt{max-width:none}
-  .ed-report .rbk .rbr{padding-top:1.2rem;gap:14px}
   .ed-report .rbr .figs{grid-template-columns:1fr;gap:8px}
   .ed-report .rbr .updates li{font-size:.84rem}
   .ed-report .rband .charts{grid-template-columns:1fr 1fr}

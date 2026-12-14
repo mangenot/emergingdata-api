@@ -65,7 +65,7 @@ add_shortcode('ed_overview', function ($atts, $content = '') {
     $text = '<div class="ovbody">' . $body . '</div>' . ($byline ? '<p class="small">' . $byline . '</p>' : '');
     return '<section class="report overview" id="overview" data-short="Overview"><h2>Overview <span class="date num">' . esc_html($a['date']) . '</span></h2>'
          . ($standfirst ? '<p class="standfirst">' . $standfirst . '</p>' : '')
-         . ($rail !== '' ? '<div class="rbk ov"><div class="rbt">' . $text . '</div><aside class="rbr">' . $rail . '</aside></div>' : $text)
+         . ($rail !== '' ? '<div class="rbk ov"><aside class="rbr">' . $rail . '</aside><div class="rbt">' . $text . '</div></div>' : $text)
          . '</section>';
 });
 
@@ -93,7 +93,7 @@ function ed_sc_blocks(string $body): string {
         $rail = ($blk['figs'] !== '' ? '<div class="ritem"><span class="rlabel">The figures</span>' . $blk['figs'] . '</div>' : '')
               . ($blk['updates'] !== '' ? '<div class="ritem"><span class="rlabel">The month\'s updates</span>' . $blk['updates'] . '</div>' : '');
         if ($blk['text'] !== '' || $blk['h3'] !== '') {
-            $out .= '<div class="rbk' . ($rail === '' ? ' solo' : '') . '"><div class="rbt">' . $blk['h3'] . $blk['text'] . '</div>' . ($rail !== '' ? '<aside class="rbr">' . $rail . '</aside>' : '') . '</div>';
+            $out .= '<div class="rbk' . ($rail === '' ? ' solo' : '') . '">' . ($rail !== '' ? '<aside class="rbr">' . $rail . '</aside>' : '') . '<div class="rbt">' . $blk['h3'] . $blk['text'] . '</div></div>';
         } elseif ($rail !== '') {
             $out .= $rail;       // figures or updates without a text: as they are
         }

@@ -3,7 +3,7 @@ Contributors: emergingtextiles
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.8.2
+Stable tag: 1.8.3
 License: Proprietary
 
 Country reports for EmergingData: the text is written in the editor with shortcodes; the figures, tiles, charts, benchmark table and scores are filled from the EmergingData API when the page is displayed.
@@ -85,6 +85,9 @@ The computed parts use the same rules as the prototype pages: a tile with a code
 Placeholders filled from the API in the series line, the footer and the ledes: {series} (date and number of series), {fetched}, {name}, {score_date}, {score_month}.
 
 == Changelog ==
+
+= 1.8.3 =
+Print: the report is printed at four fifths of its screen size (body text 12 px, 9 pt), and the figures and charts beside a text float next to it on paper, so a page is filled to its foot (a grid left gaps where a tile or a chart moved to the next page).
 
 = 1.8.2 =
 Data view, figures table: the numbers of the Latest column line up on one edge, the currency and the unit in their own slots; the Latest heading sits over the numbers; the figure names keep one line with their unit beside them.
