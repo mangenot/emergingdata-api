@@ -3,7 +3,7 @@ Contributors: emergingtextiles
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.8.0
+Stable tag: 1.8.1
 License: Proprietary
 
 Country reports for EmergingData: the text is written in the editor with shortcodes; the figures, tiles, charts, benchmark table and scores are filled from the EmergingData API when the page is displayed.
@@ -85,6 +85,9 @@ The computed parts use the same rules as the prototype pages: a tile with a code
 Placeholders filled from the API in the series line, the footer and the ledes: {series} (date and number of series), {fetched}, {name}, {score_date}, {score_month}.
 
 == Changelog ==
+
+= 1.8.1 =
+Data view: a lighter figures table (regular names with the unit beside them, values in semi-bold, smaller headings, tighter rows) and quieter block labels.
 
 = 1.8.0 =
 One screen view, one printable report. The data view is the screen view: the overview shows its first paragraphs and the sections their lead and first paragraphs, "Read the full analysis" and "Read the full overview" open the rest in place, "Expand all" in the contents bar opens every text, and the Print link opens the printable report. The report view is laid out by blocks: each text block with its figures and the month's updates beside it and its charts in a band below, the overview with the selected data and the exchange rate beside its text; nothing is folded any more (the "Screen reading" setting goes). The report cards carry one link. In print the page keeps its full scale (the benchmark table no longer shrinks the whole document) and the blocks print as on screen. Each line of a text is a paragraph in both views.
