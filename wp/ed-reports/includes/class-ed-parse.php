@@ -53,6 +53,7 @@ class ED_Parse {
             $standfirst = ($x = self::first($inner, 'ed_standfirst')) ? trim($x[1]) : '';
             $byline = ($x = self::first($inner, 'ed_byline')) ? trim($x[1]) : '';
             $inner = preg_replace('/\[ed_standfirst\].*?\[\/ed_standfirst\]|\[ed_byline\].*?\[\/ed_byline\]/s', '', $inner);
+            $inner = ED_Render::overview_html($inner);        // paragraphs saved without their <p> by the visual editor
             $paras = [];
             if (preg_match_all('/<h3[^>]*>(.*?)<\/h3>|<p[^>]*>(.*?)<\/p>/s', $inner, $m, PREG_SET_ORDER)) {
                 $cur = ['', []];

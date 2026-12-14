@@ -125,6 +125,21 @@ class ED_Render {
         return $out . '</ul>';
     }
 
+    /** The overview body with its paragraphs tagged: text saved by the visual editor loses its <p> tags and keeps blank
+     *  lines between paragraphs; such a body gets its <p> back (the <h3> lines stay as they are). */
+    public static function overview_html(string $inner): string {
+        if (preg_match('/<p[\s>]/i', $inner)) return $inner;
+        $out = '';
+        foreach (preg_split('/\n\s*\n/', trim($inner)) as $chunk) {
+            $chunk = trim($chunk);
+            if ($chunk === '') continue;
+            if (preg_match('/^<h3[^>]*>.*<\/h3>$/is', $chunk) || preg_match('/^\[/', $chunk)) { $out .= $chunk; continue; }
+            if (preg_match('/^(<h3[^>]*>.*?<\/h3>)\s*(.*)$/is', $chunk, $m)) { $out .= $m[1]; $chunk = trim($m[2]); if ($chunk === '') continue; }
+            $out .= '<p>' . $chunk . '</p>';
+        }
+        return $out;
+    }
+
     /** One paragraph per line (blank lines are skipped), as the data view reads the same text. */
     public static function paras(string $text): string {
         $out = '';

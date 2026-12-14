@@ -34,8 +34,14 @@ function ed_reports_register_post_type(): void {
 }
 add_action('init', 'ed_reports_register_post_type');
 
-// The classic editor for this post type, and no automatic paragraphs or typographic rewriting of its content.
+// The classic editor for this post type, in its Text (HTML) mode only: the visual editor rewrites the markup (it drops the
+// <p> tags of the overview); and no automatic paragraphs or typographic rewriting of its content.
 add_filter('use_block_editor_for_post_type', function ($use, $type) { return $type === 'country_report' ? false : $use; }, 10, 2);
+add_filter('user_can_richedit', function ($can) {
+    if (!is_admin()) return $can;
+    $type = get_post_type() ?: (isset($_GET['post']) ? get_post_type((int) $_GET['post']) : (($_GET['post_type'] ?? '') ?: ''));
+    return $type === 'country_report' ? false : $can;
+});
 add_filter('run_wptexturize', function ($run) {
     if (is_singular('country_report') || (is_admin() && (get_post_type() === 'country_report'))) return false;
     return $run;
