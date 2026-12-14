@@ -98,7 +98,6 @@ body.admin-bar .ed-report section[id]{scroll-margin-top:88px}
 /* the weekly version: the This week block under the standfirst, the masthead's update note, the editor's preview links */
 .ed-report .thisweek{background:var(--week-bg,#f4f8f9);border-left:4px solid var(--accent);border-radius:0 6px 6px 0;padding:12px 20px 14px;margin:16px 0 8px;max-width:74ch}
 .ed-report[data-theme="dark"] .thisweek{--week-bg:#172023}
-@media (prefers-color-scheme:dark){.ed-report:not([data-theme="light"]) .thisweek{--week-bg:#172023}}
 .ed-report .thisweek .tw-label{display:block;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);font-weight:700;margin-bottom:6px}
 .ed-report .thisweek p{margin:0 0 .65em;max-width:none;color:var(--fg)}
 .ed-report .thisweek p:last-child{margin-bottom:0}
