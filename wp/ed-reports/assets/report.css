@@ -96,18 +96,19 @@ body.admin-bar .ed-report section[id]{scroll-margin-top:88px}
 }
 
 /* the weekly version: the This week block under the standfirst, the masthead's update note, the editor's preview links */
-.ed-report .thisweek{border-left:3px solid var(--accent);padding:4px 16px 6px;margin:16px 0 6px;max-width:74ch}
-.ed-report .thisweek .tw-label{display:block;font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;color:var(--accent-ink);font-weight:600;margin-bottom:4px}
-.ed-report .thisweek p{margin:0 0 .6em;max-width:none}
+.ed-report .thisweek{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 6px 6px 0;padding:12px 20px 14px;margin:16px 0 8px;max-width:74ch}
+.ed-report .thisweek .tw-label{display:block;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);font-weight:700;margin-bottom:6px}
+.ed-report .thisweek p{margin:0 0 .65em;max-width:none;color:var(--fg)}
 .ed-report .thisweek p:last-child{margin-bottom:0}
-.ed-report.ed-data .thisweek p{font-size:1.02rem;line-height:1.55}
+.ed-report.ed-data .thisweek p{font-size:1.1rem;line-height:1.55}
+.ed-report .chapter .thisweek p,.ed-report .overview .thisweek p{font-size:19px;line-height:1.55}
 .ed-report.ed-data .sec .thisweek{margin:0;max-width:80ch}
 .ed-report .rbt .thisweek{margin:0 0 10px}
 .ed-report .rbt>.thisweek:first-child{margin-top:1.1rem}
 .ed-report .rbk.ov .rbt>.thisweek:first-child{margin-top:.4rem}
 .ed-report .mast .upd{color:var(--accent-ink)}
 .ed-report .mast .preview{font-size:.78rem;color:var(--faint)} .ed-report .mast .preview a{color:var(--accent-ink);text-decoration:none} .ed-report .mast .preview b{color:var(--fg);font-weight:600}
-@media print{.ed-report .mast .preview{display:none}.ed-report .thisweek{break-inside:avoid;max-width:none}}
+@media print{.ed-report .mast .preview{display:none}.ed-report .thisweek{break-inside:avoid;max-width:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
 /* report text */
 .ed-report .report{max-width:74ch}

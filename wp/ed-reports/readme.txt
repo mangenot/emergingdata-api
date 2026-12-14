@@ -3,7 +3,7 @@ Contributors: emergingtextiles
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.10.0
+Stable tag: 1.10.1
 License: Proprietary
 
 Country reports for EmergingData: the text is written in the editor with shortcodes; the figures, tiles, charts, benchmark table and scores are filled from the EmergingData API when the page is displayed.
@@ -85,6 +85,9 @@ The computed parts use the same rules as the prototype pages: a tile with a code
 Placeholders filled from the API in the series line, the footer and the ledes: {series} (date and number of series), {fetched}, {name}, {score_date}, {score_month}.
 
 == Changelog ==
+
+= 1.10.1 =
+The This week blocks stand out: a tinted panel with the accent rule, a bolder label, the text a size above the body.
 
 = 1.10.0 =
 Two editions of each report. The weekly edition, for the levels with weekly data, focuses on the last seven days: under the standfirst and under each section lead, the "This week" texts (one for the overview and one per section, written in the report's edit screen; the latest ones show), with the figures of the Monday copy, the charts and the risks; the monthly analysis and the month's updates stay behind "Read the monthly analysis" (the monthly overview behind "Read the monthly overview"). "What changed since Monday ..." lists the series whose latest observation is new or revised since the previous week's copy, which the plugin now keeps. The masthead reads "Weekly edition · Monday 15 December 2026", the footer gives the figures' date and the next weekly edition. The report view and the PDF of the weekly edition carry the week's texts beside the figures, the charts in bands, and leave the monthly text out. The monthly edition (Context) is unchanged.
