@@ -1,11 +1,11 @@
 {
- "fetched": "2026-12-16",
+ "fetched": "2026-12-17",
  "base": "https://emergingdata-api.vercel.app",
  "countries": {
   "BGD": {
    "series": 39,
    "last": "2026-12-01",
-   "stale": 10,
+   "stale": 11,
    "score_date": "2026-12-01"
   },
   "HND": {
