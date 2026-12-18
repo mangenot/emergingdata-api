@@ -19,12 +19,12 @@ function ed_reports_register_post_type(): void {
         'taxonomies' => ['country_tag'],
     ]);
     foreach (['_ed_iso' => 'Country code', '_ed_subtitle' => 'Subtitle', '_ed_edition' => 'Edition', '_ed_meta' => 'Series line', '_ed_selected' => 'Selected data', '_ed_kind' => 'Kind (country or theme)', '_ed_theme' => 'Theme code', '_ed_countries' => 'Countries of a thematic report',
-              '_ed_week_text' => 'This week, overview (weekly edition): one paragraph per line', '_ed_week_text_FIN' => 'This week, finances', '_ed_week_text_EXT' => 'This week, external trade',
-              '_ed_week_text_POL' => 'This week, politics and labour', '_ed_week_text_LOG' => 'This week, logistics', '_ed_week_text_ENE' => 'This week, energy', '_ed_week_text_date' => 'Date of the This week texts (Y-m-d)'] as $key => $desc) {
+              '_ed_week_text' => 'This week (weekly update): the introductory text, one paragraph per line', '_ed_week_updates' => 'This week: the hand-written updates, one per line, "YYYY-MM-DD | text"',
+              '_ed_week_text_date' => 'Date of the weekly update (Y-m-d)'] as $key => $desc) {
         register_post_meta('country_report', $key, [
             'type' => 'string', 'single' => true, 'description' => $desc,
             'show_in_rest' => true, 'auth_callback' => fn() => current_user_can('edit_posts'),
-            'sanitize_callback' => $key === '_ed_meta' || str_starts_with($key, '_ed_week_text') && $key !== '_ed_week_text_date' ? 'wp_kses_post' : 'sanitize_text_field',
+            'sanitize_callback' => in_array($key, ['_ed_meta', '_ed_week_text', '_ed_week_updates'], true) ? 'wp_kses_post' : 'sanitize_text_field',
         ]);
     }
     register_taxonomy('country_tag', 'country_report', [
@@ -57,25 +57,25 @@ add_action('wp', function () {
 // ---------------------------------------------------------------- the report fields
 add_action('add_meta_boxes', function () {
     add_meta_box('ed_report_fields', 'Report', 'ed_reports_meta_box', 'country_report', 'side', 'high');
-    add_meta_box('ed_report_week', 'This week (weekly edition)', 'ed_reports_week_box', 'country_report', 'normal', 'high');
+    add_meta_box('ed_report_week', 'This week (weekly update)', 'ed_reports_week_box', 'country_report', 'normal', 'high');
 });
 
-/** The weekly texts: the overview's and one per section, shown to the readers of the weekly edition, never to the monthly one. */
+/** The weekly update's box: its date, the introductory text and the hand-written updates; the page is built on save. */
 function ed_reports_week_box(WP_Post $post): void {
     $date = get_post_meta($post->ID, '_ed_week_text_date', true) ?: current_time('Y-m-d');
     ?>
-    <p><label for="ed_week_text_date"><strong>Date</strong> (shown in the labels, "This week · 15 December 2026")</label>
+    <p><label for="ed_week_text_date"><strong>Date</strong> (the Monday of the update; the data releases and events of the seven days ending on it are listed)</label>
        <input type="date" id="ed_week_text_date" name="ed_week_text_date" value="<?php echo esc_attr($date); ?>" style="margin-left:8px"></p>
+    <p><label for="ed_week_text"><strong>Introductory text</strong> (three or four paragraphs on the week, one per line)</label><br>
+       <textarea id="ed_week_text" name="ed_week_text" rows="6" style="width:100%"><?php echo esc_textarea(get_post_meta($post->ID, '_ed_week_text', true)); ?></textarea></p>
+    <p><label for="ed_week_updates"><strong>Updates</strong> (one per line, the date first: <code>2026-12-16 | Monetary policy committee holds the rate at 8.75%</code>; a line without a date takes the date above)</label><br>
+       <textarea id="ed_week_updates" name="ed_week_updates" rows="6" style="width:100%"><?php echo esc_textarea(get_post_meta($post->ID, '_ed_week_updates', true)); ?></textarea></p>
     <?php
-    $areas = ['' => 'Overview'];
-    foreach (ED_Render::SECTIONS as $k => $def) $areas[$k] = $def[1];
-    foreach ($areas as $k => $label) {
-        $key = '_ed_week_text' . ($k !== '' ? '_' . $k : '');
-        $id = 'ed_week_text' . ($k !== '' ? '_' . $k : '');
-        echo '<p><label for="' . $id . '"><strong>' . esc_html($label) . '</strong>' . ($k === '' ? ' (two or three short paragraphs on the week)' : ' (what changed in the last seven days; empty for nothing)') . '</label><br>'
-           . '<textarea id="' . $id . '" name="' . $id . '" rows="' . ($k === '' ? 5 : 3) . '" style="width:100%">' . esc_textarea(get_post_meta($post->ID, $key, true)) . '</textarea></p>';
-    }
-    echo '<p class="description">One paragraph per line. The weekly edition shows these texts under the standfirst and under each section lead, with the figures of the weekly copy; the monthly analysis and the month\'s updates stay behind "Read the monthly analysis". Readers of the monthly edition see none of this. The latest texts are the ones shown; the box is emptied when the edition changes.</p>';
+    $entries = function_exists('ed_weekly_entries') ? ed_weekly_entries($post->ID) : [];
+    $burl = wp_nonce_url(admin_url('admin-post.php?action=ed_weekly_build&post=' . $post->ID), 'ed_weekly_build_' . $post->ID);
+    echo '<p class="description">Saving the report builds the update of the week the date belongs to, with the releases and events the database holds for those seven days; the page keeps that content afterwards. '
+       . ($entries ? 'Stored: ' . implode(', ', array_map(fn($e) => '<a href="' . esc_url(ed_weekly_url($post, $e['week'])) . '">' . esc_html($e['date']) . '</a>', $entries)) . '. ' : 'None stored yet. ')
+       . '<a href="' . esc_url($burl) . '">Rebuild with the data of today</a>. Readers of the monthly edition see none of this.</p>';
 }
 
 function ed_reports_meta_box(WP_Post $post): void {
@@ -114,8 +114,8 @@ function ed_reports_meta_box(WP_Post $post): void {
         echo '<p class="description">Monthly edition (Context readers): ' . ($frozen ? 'figures of ' . esc_html($frozen) . ' for the ' . esc_html(get_post_meta($post->ID, '_ed_snapshot_edition', true) ?: 'edition') : 'none yet; frozen at publication') . '. <a href="' . esc_url($url) . '">Freeze with today\'s figures</a></p>';
         $week = get_post_meta($post->ID, '_ed_week_date', true);
         $wurl = wp_nonce_url(admin_url('admin-post.php?action=ed_freeze_week&post=' . $post->ID), 'ed_freeze_week_' . $post->ID);
-        echo '<p class="description">Weekly edition (levels with weekly data): ' . ($week ? 'figures of ' . esc_html($week) . (function_exists('ed_access_week_fresh') && !ed_access_week_fresh($post->ID) ? ', renewed at the next display' : '') : 'none yet; taken at the first display') . '. <a href="' . esc_url($wurl) . '">Freeze this week now</a></p>';
-        if ($post->post_status === 'publish') echo '<p class="description">View as <a href="' . esc_url(add_query_arg('as', 'weekly', get_permalink($post))) . '">weekly</a> &middot; <a href="' . esc_url(add_query_arg('as', 'monthly', get_permalink($post))) . '">monthly</a></p>';
+        echo '<p class="description">Weekly copy of the figures (levels with weekly data): ' . ($week ? 'figures of ' . esc_html($week) . (function_exists('ed_access_week_fresh') && !ed_access_week_fresh($post->ID) ? ', renewed at the next display' : '') : 'none yet; taken at the first display') . '. <a href="' . esc_url($wurl) . '">Freeze this week now</a></p>';
+        if ($post->post_status === 'publish') echo '<p class="description">View as <a href="' . esc_url(add_query_arg('as', 'weekly', get_permalink($post))) . '">weekly copy</a> &middot; <a href="' . esc_url(add_query_arg('as', 'monthly', get_permalink($post))) . '">monthly</a>' . (function_exists('ed_weekly_url') ? ' &middot; <a href="' . esc_url(ed_weekly_url($post)) . '">weekly update</a>' : '') . '</p>';
     }
 }
 
@@ -132,12 +132,15 @@ add_action('save_post_country_report', function (int $post_id) {
     update_post_meta($post_id, '_ed_theme', sanitize_key($_POST['ed_theme'] ?? ''));
     update_post_meta($post_id, '_ed_countries', strtoupper(preg_replace('/[^A-Za-z, ]/', '', (string) ($_POST['ed_countries'] ?? ''))));
     if (isset($_POST['ed_week_text'])) {
-        foreach (['', 'FIN', 'EXT', 'POL', 'LOG', 'ENE'] as $k) {
-            $suffix = $k !== '' ? '_' . $k : '';
-            update_post_meta($post_id, '_ed_week_text' . $suffix, wp_kses_post(wp_unslash($_POST['ed_week_text' . $suffix] ?? '')));
-        }
+        $intro = wp_kses_post(wp_unslash($_POST['ed_week_text']));
+        $updates = wp_kses_post(wp_unslash($_POST['ed_week_updates'] ?? ''));
         $d = preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) ($_POST['ed_week_text_date'] ?? '')) ? $_POST['ed_week_text_date'] : '';
+        $changed = $intro !== (string) get_post_meta($post_id, '_ed_week_text', true) || $updates !== (string) get_post_meta($post_id, '_ed_week_updates', true) || $d !== (string) get_post_meta($post_id, '_ed_week_text_date', true);
+        update_post_meta($post_id, '_ed_week_text', $intro);
+        update_post_meta($post_id, '_ed_week_updates', $updates);
         update_post_meta($post_id, '_ed_week_text_date', $d);
+        $week = function_exists('ed_weekly_monday') ? ed_weekly_monday($d ?: current_time('Y-m-d')) : '';
+        if (function_exists('ed_weekly_build') && ($changed || !ed_weekly_entry($post_id, $week))) ed_weekly_build($post_id);       // the week's page, with the data of its date
     }
 });
 

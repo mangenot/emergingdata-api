@@ -62,20 +62,12 @@ add_shortcode('ed_overview', function ($atts, $content = '') {
     $byline = ed_sc_take($content, 'ed_byline');
     $body = ED_Render::overview_html(do_shortcode(trim($content)));
     $rail = ed_sc_overview_rail();
-    $pid = (int) get_the_ID();
-    $week = function_exists('ed_access_week_block') ? ed_access_week_block($pid) : '';
-    // the weekly edition carries the week's text alone beside the selected data; the others the monthly overview under it
-    $text = ed_sc_weekly($pid) ? $week : $week . '<div class="ovbody">' . $body . '</div>' . ($byline ? '<p class="small">' . $byline . '</p>' : '');
+    $text = '<div class="ovbody">' . $body . '</div>' . ($byline ? '<p class="small">' . $byline . '</p>' : '');
     return '<section class="report overview" id="overview" data-short="Overview"><h2>Overview <span class="date num">' . esc_html($a['date']) . '</span></h2>'
          . ($standfirst ? '<p class="standfirst">' . $standfirst . '</p>' : '')
          . ($rail !== '' ? '<div class="rbk ov"><aside class="rbr">' . $rail . '</aside><div class="rbt">' . $text . '</div></div>' : $text)
          . '</section>';
 });
-
-/** Whether the page is the weekly edition (the monthly texts left out of the report view). */
-function ed_sc_weekly(int $post_id): bool {
-    return function_exists('ed_access_mode') && ed_access_mode($post_id) === 'week';
-}
 
 /** Beside the overview text of a country report: the selected data of the data view and the exchange rate chart. */
 function ed_sc_overview_rail(): string {
@@ -93,18 +85,10 @@ function ed_sc_overview_rail(): string {
  * in a band below; the risks and the "to add" line keep the full width. The shortcodes mark their pieces with HTML
  * comments; a heading marker opens a new block.
  */
-function ed_sc_blocks(string $body, string $week = '', bool $weekly = false): string {
+function ed_sc_blocks(string $body): string {
     $re = '/<!--ed:(h3|text|updates|figs|charts)(?::\d+)?-->(.*?)<!--\/ed:\1-->/s';
     $lead = '';
     if (preg_match('/^\s*(<p class="concl">.*?<\/p>)/s', $body, $lm)) { $lead = $lm[1]; $body = substr($body, strlen($lm[0])); }
-    if ($weekly) {        // the weekly edition: one block per section, the week's text beside all the figures, the charts below; no monthly text, no updates
-        $figs = ''; $charts = '';
-        if (preg_match_all($re, $body, $m, PREG_SET_ORDER)) foreach ($m as $x) { if ($x[1] === 'figs') $figs .= $x[2]; elseif ($x[1] === 'charts') $charts .= $x[2]; }
-        $tail = trim(preg_replace($re, '', $body));
-        $rail = $figs !== '' ? '<aside class="rbr"><div class="ritem"><span class="rlabel">The figures</span>' . $figs . '</div></aside>' : '';
-        return $lead . '<div class="rbk' . ($rail === '' ? ' solo' : '') . '">' . $rail . '<div class="rbt">' . $week . '</div></div>' . ($charts !== '' ? '<div class="rband">' . $charts . '</div>' : '') . $tail;
-    }
-    if ($week !== '') $body = '<!--ed:text-->' . $week . '<!--/ed:text-->' . $body;      // the editor's view: the week's text between the lead and the monthly blocks
     $out = ''; $pos = 0;
     $blk = ['h3' => '', 'text' => '', 'figs' => '', 'updates' => '', 'charts' => ''];
     $flush = function () use (&$blk, &$out) {
@@ -165,9 +149,7 @@ add_shortcode('ed_section', function ($atts, $content = '') {
     $body = do_shortcode(trim((string) $content));
     $GLOBALS['ed_current_section'] = '';
     if (isset(ED_Render::SECTIONS[$key])) {        // a country section is laid out by blocks; a thematic one as written
-        $pid = (int) get_the_ID();
-        $week = function_exists('ed_access_week_block') ? ed_access_week_block($pid, $key) : '';
-        $body = ed_sc_blocks($body, $week, ed_sc_weekly($pid));
+        $body = ed_sc_blocks($body);
     }
     $body = ED_Render::unmark($body);
     return '<section class="chapter" id="c' . $n . '" data-key="' . esc_attr($key) . '" data-short="' . esc_attr($n . ' ' . $short) . '"><h2><span class="n">' . $n . '</span>' . esc_html($title) . '</h2>' . $body . '</section>';

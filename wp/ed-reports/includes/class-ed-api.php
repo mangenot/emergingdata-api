@@ -62,6 +62,19 @@ class ED_Api {
         return is_array($last) ? $last : null;
     }
 
+    /** The week of a country (/api/week): the releases, events and figures of the seven days ending on a date; not cached,
+     *  the weekly update stores what it was built with. */
+    public static function week(string $iso, string $to): ?array {
+        $s = self::settings();
+        $url = rtrim((string) $s['api_base'], '/') . '/api/week?' . http_build_query(['country' => strtoupper($iso), 'to' => $to]);
+        $headers = ['Accept' => 'application/json'];
+        if (!empty($s['api_key'])) $headers['x-api-key'] = $s['api_key'];
+        $r = wp_remote_get($url, ['timeout' => 25, 'headers' => $headers]);
+        if (is_wp_error($r) || wp_remote_retrieve_response_code($r) !== 200) { self::log('fetch week ' . $iso . ': ' . (is_wp_error($r) ? $r->get_error_message() : 'HTTP ' . wp_remote_retrieve_response_code($r))); return null; }
+        $data = json_decode(wp_remote_retrieve_body($r), true);
+        return is_array($data) && isset($data['window']) ? $data : null;
+    }
+
     /** The market data of the currency report (/api/fx), cached like the page data, with the last good answer kept. */
     public static function fx(bool $force = false): ?array {
         if (defined('ED_FX_MOCK') && is_readable(ED_FX_MOCK)) return json_decode(file_get_contents(ED_FX_MOCK), true);     // the test bench

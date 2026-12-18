@@ -6,8 +6,9 @@
  */
 if (!defined('ABSPATH')) exit;
 
-// The two views of a report share its address: /reports/<slug>/ is the data view (or the report, by the setting),
-// /reports/<slug>/report/ the printed report; ?view=report and ?view=data work as well.
+// The views of a report share its address: /reports/<slug>/ is the data view (or the report, by the setting),
+// /reports/<slug>/report/ the printed report, /reports/<slug>/weekly/ the weekly update (includes/weekly.php);
+// ?view=report and ?view=data work as well.
 add_action('init', function () {
     add_rewrite_rule('^reports/([^/]+)/report/?$', 'index.php?country_report=$matches[1]&ed_view=report', 'top');
     add_rewrite_rule('^reports/([^/]+)/data/?$', 'index.php?country_report=$matches[1]&ed_view=data', 'top');
@@ -17,7 +18,8 @@ add_filter('query_vars', function ($vars) { $vars[] = 'ed_view'; return $vars; }
 
 add_filter('single_template', function ($template) {
     if (is_singular('country_report')) {
-        $name = ed_reports_view() === 'data' ? 'single-country_report-data.php' : 'single-country_report.php';
+        $v = ed_reports_view();
+        $name = $v === 'data' ? 'single-country_report-data.php' : ($v === 'weekly' ? 'single-country_report-weekly.php' : 'single-country_report.php');
         $own = locate_template($name);      // a copy in the theme wins
         return $own ?: ED_REPORTS_DIR . 'templates/' . $name;
     }
@@ -47,12 +49,13 @@ add_action('wp_enqueue_scripts', function () {
             wp_enqueue_style('ed-reports-data', ED_REPORTS_URL . 'assets/dataview.css', ['ed-reports'], ED_REPORTS_VERSION);
             wp_enqueue_script('ed-reports-data', ED_REPORTS_URL . 'assets/dataview.js', ['ed-reports'], ED_REPORTS_VERSION, true);
         }
+        if (ed_reports_view() === 'weekly') wp_enqueue_style('ed-reports-weekly', ED_REPORTS_URL . 'assets/weekly.css', ['ed-reports'], ED_REPORTS_VERSION);
     }
 });
 
 /** The JSON block the script reads, printed before the script in the footer, for readers with access only. */
 add_action('wp_footer', function () {
-    if (!is_singular('country_report') || !ED_Render::is_used()) return;
+    if (!is_singular('country_report') || !ED_Render::is_used() || ed_reports_view() === 'weekly') return;
     if (!ed_reports_can_view(get_the_ID())) return;
     $block = ED_Render::data_block();
     if (ed_reports_view() === 'data' && ED_Render::data()) {
@@ -95,12 +98,17 @@ function ed_reports_title_block(WP_Post $post): string {
     $preview = '';
     if (function_exists('ed_access_tier') && ed_access_tier($post->ID) === 'editor') {        // the editor sees each copy as its readers do
         $base = remove_query_arg('as');
-        $preview = ' <span class="preview">view as ' . ($mode === 'week' ? '<b>weekly</b>' : '<a href="' . esc_url(add_query_arg('as', 'weekly', $base)) . '">weekly</a>')
+        $preview = ' <span class="preview">view as ' . ($mode === 'week' ? '<b>weekly copy</b>' : '<a href="' . esc_url(add_query_arg('as', 'weekly', $base)) . '">weekly copy</a>')
                  . ' &middot; ' . ($mode === 'edition' ? '<b>monthly</b>' : '<a href="' . esc_url(add_query_arg('as', 'monthly', $base)) . '">monthly</a>')
                  . ' &middot; ' . ($mode === 'live' ? '<b>live</b>' : '<a href="' . esc_url($base) . '">live</a>') . '</span>';
     }
+    // the weekly update, for the levels with weekly data and the editor
+    $weekly = '';
+    if (!$theme && function_exists('ed_weekly_allowed') && ed_weekly_allowed($post->ID) && ($w = ed_weekly_entry($post->ID))) {
+        $weekly = ' <a class="weekly" href="' . esc_url(ed_weekly_url($post)) . '">Weekly update &middot; <span class="num">' . esc_html(ED_Calc::when_label($w['date'])) . '</span></a>';
+    }
     $out = '<header class="mast"><div class="brand"><span class="wordmark">EmergingData</span><span>' . ($theme ? 'Thematic report' : 'Country report') . '</span>' . $preview . '</div>';
-    $out .= '<div class="edition">' . $switch . $label . $print . '</div></header>';
+    $out .= '<div class="edition">' . $switch . $label . $weekly . $print . '</div></header>';
     $out .= '<section class="title"><h1>' . esc_html(get_the_title($post)) . '</h1>';
     if ($sub) $out .= '<p class="sub">' . esc_html($sub) . '</p>';
     if ($meta) $out .= '<p class="meta num">' . $meta . '</p>';

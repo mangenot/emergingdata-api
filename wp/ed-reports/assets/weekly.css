@@ -1,0 +1,76 @@
+/* ED Reports: the weekly update, a short page beside the monthly report (report.css gives the tokens, the masthead and
+   the title). Two pages on paper: the text and the week's figures, then the updates and what is coming. */
+.ed-weekly .page{max-width:860px}
+.ed-weekly .title{margin-top:24px}
+.ed-weekly .title h1{font-size:clamp(2rem,5vw,2.8rem)}
+.ed-weekly .title .sub{font-size:1.15rem}
+.ed-weekly .mast .edition a{color:var(--accent-ink);text-decoration:none}
+.ed-weekly .mast .edition a:hover{text-decoration:underline}
+
+/* the introductory text */
+.ed-weekly .wk-intro{margin-top:28px;max-width:70ch}
+.ed-weekly .wk-intro p{font-size:18px;line-height:1.55;margin-bottom:.9em}
+.ed-weekly .wk-intro p:first-child{font-size:20px;font-family:var(--font-head);line-height:1.45;color:var(--fg)}
+.ed-weekly .wk-intro p:last-child{margin-bottom:0}
+
+/* the week in figures */
+.ed-weekly .wk-figs{margin-top:32px;border-top:1px solid var(--line);padding-top:12px}
+.ed-weekly .wtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 24px;margin-top:8px}
+.ed-weekly .wtile{display:flex;flex-direction:column;gap:1px;padding:6px 0;border-top:1px solid var(--grid)}
+.ed-weekly .wtile .label{font-size:.7rem}
+.ed-weekly .wtile .v{font-family:var(--font-head);font-weight:600;font-size:1.45rem;line-height:1.2;margin-top:2px}
+.ed-weekly .wtile .n{font-size:.84rem;color:var(--muted)}
+.ed-weekly .wtile .m{font-size:.86rem;color:var(--muted);margin-top:3px}
+.ed-weekly .wtile .mv{font-weight:600;white-space:nowrap}
+
+/* the updates and what is coming */
+.ed-weekly .wk-updates,.ed-weekly .wk-coming{margin-top:36px}
+.ed-weekly h2{font-size:1.35rem;border-bottom:1px solid var(--fg);padding-bottom:6px;margin-bottom:4px}
+.ed-weekly .wk-list{list-style:none;margin:0;padding:0}
+.ed-weekly .wk-list li{display:grid;grid-template-columns:7.5em 1fr;gap:4px 16px;padding:9px 0;border-bottom:1px solid var(--grid);font-size:1rem;line-height:1.45}
+.ed-weekly .wk-list .d{color:var(--muted);font-size:.9rem;padding-top:2px}
+.ed-weekly .wk-list .t{max-width:70ch}
+.ed-weekly .wk-list .t b{font-weight:600}
+.ed-weekly .wk-list .t .u{font-size:.86rem;color:var(--muted)}
+.ed-weekly .wk-list .t .chg{color:var(--muted)}
+.ed-weekly .wk-list .t .small{display:inline;margin-left:.3em}
+.ed-weekly .wk-list li.event .t{font-style:normal}
+.ed-weekly .wk-list li.release .d::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:6px;vertical-align:middle}
+.ed-weekly .wk-list li.event .d::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--s3);margin-right:6px;vertical-align:middle}
+.ed-weekly .wk-list li.note .d::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--fg);margin-right:6px;vertical-align:middle}
+.ed-weekly .wk-list .verify{margin-left:.4em}
+
+/* the footer */
+.ed-weekly .wk-foot{margin-top:40px;border-top:1px solid var(--line);padding-top:10px;font-size:.86rem;color:var(--muted)}
+.ed-weekly .wk-foot .past{margin-top:4px}
+.ed-weekly .wk-foot a{color:var(--accent-ink)}
+.ed-weekly .ed-locked{margin-top:28px}
+
+@media (max-width:600px){
+  .ed-weekly .wk-list li{grid-template-columns:1fr}
+  .ed-weekly .wk-list .d{padding-top:0}
+}
+
+@media print{
+  @page{size:A4;margin:14mm 14mm}
+  .ed-report.ed-weekly{font-size:15px;zoom:1}
+  .ed-weekly .page{max-width:none;padding:0}
+  .ed-weekly .print,.ed-weekly .mast .edition a{display:none}
+  .ed-weekly .title{margin-top:18px}
+  .ed-weekly .title h1{font-size:2.4rem}
+  .ed-weekly .wk-intro{margin-top:22px;max-width:none}
+  .ed-weekly .wk-intro p{font-size:15px;line-height:1.5;margin-bottom:.75em;orphans:3;widows:3}
+  .ed-weekly .wk-intro p:first-child{font-size:17.5px}
+  .ed-weekly .wk-figs{margin-top:24px;break-inside:avoid}
+  .ed-weekly .wtiles{grid-template-columns:repeat(4,1fr);gap:6px 18px}
+  .ed-weekly .wtile .v{font-size:1.4rem}
+  .ed-weekly .wtile .n,.ed-weekly .wtile .m{font-size:.84rem}
+  .ed-weekly .wk-updates{margin-top:0;break-before:page}
+  .ed-weekly .wk-coming{margin-top:26px}
+  .ed-weekly h2{font-size:1.3rem}
+  .ed-weekly .wk-list li{font-size:.95rem;padding:8px 0;break-inside:avoid;grid-template-columns:6.5em 1fr}
+  .ed-weekly .wk-list .d{font-size:.84rem}
+  .ed-weekly .wk-list .t{max-width:none}
+  .ed-weekly .wk-foot{margin-top:24px;font-size:.8rem}
+  .ed-weekly .wk-foot .past{display:none}
+}
