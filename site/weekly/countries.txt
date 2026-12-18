@@ -1,0 +1,7 @@
+# The countries with a weekly update: ISO3 | name | slug of the report on the site. One per line; # starts a comment.
+BGD | Bangladesh | bangladesh-apparel
+KHM | Cambodia | cambodia-apparel
+HND | Honduras | honduras-apparel
+KEN | Kenya | kenya-apparel
+PAK | Pakistan | pakistan-apparel
+IDN | Indonesia | indonesia-apparel

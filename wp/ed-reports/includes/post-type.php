@@ -73,9 +73,10 @@ function ed_reports_week_box(WP_Post $post): void {
     <?php
     $entries = function_exists('ed_weekly_entries') ? ed_weekly_entries($post->ID) : [];
     $burl = wp_nonce_url(admin_url('admin-post.php?action=ed_weekly_build&post=' . $post->ID), 'ed_weekly_build_' . $post->ID);
-    echo '<p class="description">Saving the report builds the update of the week the date belongs to, with the releases and events the database holds for those seven days; the page keeps that content afterwards. '
-       . ($entries ? 'Stored: ' . implode(', ', array_map(fn($e) => '<a href="' . esc_url(ed_weekly_url($post, $e['week'])) . '">' . esc_html($e['date']) . '</a>', $entries)) . '. ' : 'None stored yet. ')
-       . '<a href="' . esc_url($burl) . '">Rebuild with the data of today</a>. Readers of the monthly edition see none of this.</p>';
+    echo '<p><a class="button" href="' . esc_url($burl) . '">Rebuild the week\'s page</a> <span class="description" style="margin-left:8px">with the texts above and the data of the date above (saving the report does the same).</span></p>';
+    echo '<p class="description">Each Monday the texts arrive by themselves (the "Weekly updates" task writes them to the repository, the Action pushes them here) and the page is built on arrival; amend them here when needed. The page keeps the releases and events of the seven days ending on the date. '
+       . ($entries ? 'Stored weeks: ' . implode(', ', array_map(fn($e) => '<a href="' . esc_url(ed_weekly_url($post, $e['week'])) . '">' . esc_html($e['date']) . '</a>', $entries)) . '. ' : 'None stored yet. ')
+       . 'Readers of the monthly edition see none of this.</p>';
 }
 
 function ed_reports_meta_box(WP_Post $post): void {

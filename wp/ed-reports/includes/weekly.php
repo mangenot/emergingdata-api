@@ -261,7 +261,13 @@ function ed_weekly_locked(WP_Post $post): string {
          . '<section class="ed-locked"><h3>The weekly update comes with the Monitoring and Integrating levels</h3><p>Your level gives the monthly edition. <a href="' . esc_url(get_permalink($post)) . '">Read the monthly report</a>.</p></section>';
 }
 
-// The "Rebuild this week" link of the report box.
+// The weekly texts arriving through the REST API (site/publish_weekly.py, the Monday Action): the page is built at once.
+add_action('rest_after_insert_country_report', function (WP_Post $post, $request) {
+    $meta = is_object($request) && isset($request['meta']) && is_array($request['meta']) ? $request['meta'] : [];
+    if (array_key_exists('_ed_week_text', $meta) || array_key_exists('_ed_week_updates', $meta) || array_key_exists('_ed_week_text_date', $meta)) ed_weekly_build($post->ID);
+}, 30, 2);
+
+// The "Rebuild the week's page" button of the report box.
 add_action('admin_post_ed_weekly_build', function () {
     $post_id = (int) ($_GET['post'] ?? 0);
     if (!$post_id || !current_user_can('edit_post', $post_id) || !wp_verify_nonce($_GET['_wpnonce'] ?? '', 'ed_weekly_build_' . $post_id)) wp_die('Not allowed');

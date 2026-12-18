@@ -1,0 +1,29 @@
+# Pushes the weekly texts (site/weekly/<ISO3>.txt) to the "This week" box of each report on the WordPress site, where
+# the ED Reports plugin builds the weekly page. Runs on every push that touches those files (the Monday task's
+# commit) and by hand from the Actions tab. Secrets: WP_URL, WP_USER, WP_APP_PASSWORD in the environment "WP_URL".
+name: Publish weekly updates
+on:
+  push:
+    branches: [main]
+    paths: ['site/weekly/*.txt']
+  workflow_dispatch:
+    inputs:
+      countries:
+        description: 'Country codes, space separated (empty: every file)'
+        required: false
+        default: ''
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: WP_URL
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Push the weekly texts
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USER: ${{ secrets.WP_USER }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: cd site && python3 publish_weekly.py ${{ github.event.inputs.countries }}
