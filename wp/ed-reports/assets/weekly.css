@@ -9,8 +9,8 @@
 
 /* the introductory text */
 .ed-weekly .wk-intro{margin-top:28px;max-width:70ch}
-.ed-weekly .wk-intro p{font-size:18px;line-height:1.55;margin-bottom:.9em}
-.ed-weekly .wk-intro p:first-child{font-size:20px;font-family:var(--font-head);line-height:1.45;color:var(--fg)}
+.ed-weekly .wk-intro p{font-size:16px;line-height:1.55;margin-bottom:.85em}
+.ed-weekly .wk-intro p:first-child{font-size:18px;font-family:var(--font-head);line-height:1.45;color:var(--fg)}
 .ed-weekly .wk-intro p:last-child{margin-bottom:0}
 
 /* the week in figures */
@@ -18,7 +18,7 @@
 .ed-weekly .wtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 24px;margin-top:8px}
 .ed-weekly .wtile{display:flex;flex-direction:column;gap:1px;padding:6px 0;border-top:1px solid var(--grid)}
 .ed-weekly .wtile .label{font-size:.7rem}
-.ed-weekly .wtile .v{font-family:var(--font-head);font-weight:600;font-size:1.45rem;line-height:1.2;margin-top:2px}
+.ed-weekly .wtile .v{font-family:var(--font-head);font-weight:600;font-size:1.3rem;line-height:1.2;margin-top:2px}
 .ed-weekly .wtile .n{font-size:.84rem;color:var(--muted)}
 .ed-weekly .wtile .m{font-size:.86rem;color:var(--muted);margin-top:3px}
 .ed-weekly .wtile .mv{font-weight:600;white-space:nowrap}
@@ -27,8 +27,8 @@
 .ed-weekly .wk-updates,.ed-weekly .wk-coming{margin-top:36px}
 .ed-weekly h2{font-size:1.35rem;border-bottom:1px solid var(--fg);padding-bottom:6px;margin-bottom:4px}
 .ed-weekly .wk-list{list-style:none;margin:0;padding:0}
-.ed-weekly .wk-list li{display:grid;grid-template-columns:7.5em 1fr;gap:4px 16px;padding:9px 0;border-bottom:1px solid var(--grid);font-size:1rem;line-height:1.45}
-.ed-weekly .wk-list .d{color:var(--muted);font-size:.9rem;padding-top:2px}
+.ed-weekly .wk-list li{display:grid;grid-template-columns:7.5em 1fr;gap:4px 16px;padding:8px 0;border-bottom:1px solid var(--grid);font-size:.94rem;line-height:1.45}
+.ed-weekly .wk-list .d{color:var(--muted);font-size:.86rem;padding-top:2px}
 .ed-weekly .wk-list .t{max-width:70ch}
 .ed-weekly .wk-list .t b{font-weight:600}
 .ed-weekly .wk-list .t .u{font-size:.86rem;color:var(--muted)}

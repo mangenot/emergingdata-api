@@ -3,7 +3,7 @@ Contributors: emergingtextiles
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.11.0
+Stable tag: 1.11.1
 License: Proprietary
 
 Country reports for EmergingData: the text is written in the editor with shortcodes; the figures, tiles, charts, benchmark table and scores are filled from the EmergingData API when the page is displayed.
@@ -86,6 +86,9 @@ The computed parts use the same rules as the prototype pages: a tile with a code
 Placeholders filled from the API in the series line, the footer and the ledes: {series} (date and number of series), {fetched}, {name}, {score_date}, {score_month}.
 
 == Changelog ==
+
+= 1.11.1 =
+Smaller text on the weekly update: the introduction at 16 px (the first paragraph 18 px), the updates a size below the body.
 
 = 1.11.0 =
 The weekly update becomes its own short page beside the monthly report (/reports/<slug>/weekly/), for the levels with weekly data: the introductory text of the week, the week in figures (currency of the day, dollar index, freight index, Brent), the latest updates of the seven days (hand-written lines, the data releases found in the database by their vintage date, the dated events) and what is coming from the calendar; two pages on paper. The "This week" box has the date, the introductory text and a single updates field; saving the report builds the page with the data of its date (/api/week, new), and the latest four weeks are kept with links to the three past ones. The monthly report is the same for every level again, without the "This week" panels, the folded monthly texts and the "What changed since Monday" diff; the levels with weekly data keep their Monday copy of the figures and get a "Weekly update" button in the masthead. Stored copies are slashed before saving (texts with line breaks were losing them).
