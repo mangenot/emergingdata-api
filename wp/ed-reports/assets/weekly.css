@@ -23,6 +23,18 @@
 .ed-weekly .wtile .m{font-size:.86rem;color:var(--muted);margin-top:3px}
 .ed-weekly .wtile .mv{font-weight:600;white-space:nowrap}
 
+/* where the indicators stand, and the currency chart */
+.ed-weekly .wk-band{margin-top:30px;display:grid;grid-template-columns:1.15fr 1fr;gap:18px 40px;align-items:start}
+.ed-weekly .wk-band.one{grid-template-columns:1fr}
+.ed-weekly .wk-band .label{display:block;margin-bottom:4px}
+.ed-weekly .wk-band .wk-stand{order:1} .ed-weekly .wk-band .wk-chart{order:2}
+.ed-weekly .sel>div{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline;border-top:1px solid var(--grid);padding:6px 0;font-size:.94rem}
+.ed-weekly .sel .n{color:var(--fg)} .ed-weekly .sel .d{color:var(--muted);font-size:.82rem;display:block}
+.ed-weekly .sel .v{font-family:var(--font-head);font-weight:600;white-space:nowrap;text-align:right;font-size:1rem;line-height:1.35}
+.ed-weekly .sel .chg{font-size:.82rem;display:block;font-family:var(--font-body);font-weight:400;color:var(--muted)}
+.ed-weekly .wk-chart .fxsvg{display:block;width:100%;height:auto;margin-top:6px;border-top:1px solid var(--grid);padding-top:6px}
+.ed-weekly .wk-chart .small{margin-top:4px}
+
 /* the updates and what is coming */
 .ed-weekly .wk-updates,.ed-weekly .wk-coming{margin-top:36px}
 .ed-weekly h2{font-size:1.35rem;border-bottom:1px solid var(--fg);padding-bottom:6px;margin-bottom:4px}
@@ -46,6 +58,7 @@
 .ed-weekly .wk-foot a{color:var(--accent-ink)}
 .ed-weekly .ed-locked{margin-top:28px}
 
+@media (max-width:720px){.ed-weekly .wk-band{grid-template-columns:1fr}}
 @media (max-width:600px){
   .ed-weekly .wk-list li{grid-template-columns:1fr}
   .ed-weekly .wk-list .d{padding-top:0}
@@ -65,7 +78,14 @@
   .ed-weekly .wtiles{grid-template-columns:repeat(4,1fr);gap:6px 18px}
   .ed-weekly .wtile .v{font-size:1.4rem}
   .ed-weekly .wtile .n,.ed-weekly .wtile .m{font-size:.84rem}
-  .ed-weekly .wk-updates{margin-top:0;break-before:page}
+  /* on paper the band is a block, the chart floating beside the rows, so that it can run on to the next page */
+  .ed-weekly .wk-band{margin-top:20px;display:block}
+  .ed-weekly .wk-chart{float:right;width:42%;margin:0 0 10px 24px;break-inside:avoid}
+  .ed-weekly .wk-stand{margin-right:calc(42% + 24px)}     /* beside the float, without a clipping context (overflow:hidden loses the values after a page break) */
+  .ed-weekly .sel>div{display:flex;justify-content:space-between;gap:12px;font-size:.84rem;padding:3px 0;break-inside:avoid}     /* flex, not grid: a grid row split by a page break loses its value cell in Chromium */
+  .ed-weekly .sel .n{flex:1 1 auto} .ed-weekly .sel .v{flex:0 0 auto}
+  .ed-weekly .sel .d,.ed-weekly .sel .chg{font-size:.74rem}
+  .ed-weekly .wk-updates{margin-top:26px;clear:both}
   .ed-weekly .wk-coming{margin-top:26px}
   .ed-weekly h2{font-size:1.3rem}
   .ed-weekly .wk-list li{font-size:.95rem;padding:8px 0;break-inside:avoid;grid-template-columns:6.5em 1fr}

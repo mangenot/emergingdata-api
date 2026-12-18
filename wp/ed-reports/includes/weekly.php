@@ -132,6 +132,44 @@ function ed_weekly_tile(string $label, string $value, string $note, ?float $move
     return '<div class="wtile"><span class="label">' . esc_html($label) . '</span><span class="v num">' . $value . '</span><span class="n">' . esc_html($note) . '</span>' . ($m !== '' ? '<span class="m">' . $m . '</span>' : '') . '</div>';
 }
 
+/** A small line chart of the currency over three months (an inline SVG, no script): the last seven days shaded. */
+function ed_weekly_fx_svg(array $pts, string $code, string $from): string {
+    $pts = array_values(array_filter($pts, fn($p) => isset($p[1]) && $p[1] !== null));
+    if (count($pts) < 5) return '';
+    $W = 600; $H = 190; $L = 8; $R = 64; $T = 14; $B = 26;
+    $vals = array_map(fn($p) => (float) $p[1], $pts);
+    $min = min($vals); $max = max($vals); if ($max - $min < 1e-9) { $max += 1; $min -= 1; }
+    $pad = ($max - $min) * 0.08; $min -= $pad; $max += $pad;
+    $n = count($pts);
+    $x = fn($i) => $L + ($W - $L - $R) * $i / max(1, $n - 1);
+    $y = fn($v) => $T + ($H - $T - $B) * (1 - ($v - $min) / ($max - $min));
+    $d = '';
+    foreach ($pts as $i => $p) $d .= ($i ? ' L' : 'M') . round($x($i), 1) . ' ' . round($y((float) $p[1]), 1);
+    $wi = null; foreach ($pts as $i => $p) { if ($p[0] >= $from) { $wi = $i; break; } }
+    $band = $wi !== null ? '<rect x="' . round($x($wi), 1) . '" y="' . $T . '" width="' . round($x($n - 1) - $x($wi), 1) . '" height="' . ($H - $T - $B) . '" fill="var(--accent-soft)"/>' : '';
+    $last = end($pts); $first = $pts[0];
+    $dec = $max >= 1000 ? 0 : 2;
+    $lab = fn($v) => number_format($v, $dec, '.', ',');
+    $hi = max($vals); $lo = min($vals);
+    $grid = '';
+    $yl = $y((float) $last[1]);
+    foreach ([$hi, $lo] as $g) {       // the high and low, their labels pushed away from the last value's label when they would overlap
+        $gy = $y($g); $ty = $gy + 4;
+        if (abs($gy - $yl) < 13) $ty = $g === $hi ? min($gy, $yl) - 7 : max($gy, $yl) + 15;
+        $grid .= '<line x1="' . $L . '" x2="' . ($W - $R) . '" y1="' . round($gy, 1) . '" y2="' . round($gy, 1) . '" stroke="var(--grid)" stroke-dasharray="2 3"/><text x="' . ($W - $R + 6) . '" y="' . round($ty, 1) . '" font-size="11" fill="var(--muted)">' . $lab($g) . '</text>';
+    }
+    $month = fn($s) => ED_Calc::MONTHS[(int) substr($s, 5, 2) - 1];
+    $out = '<svg class="fxsvg" viewBox="0 0 ' . $W . ' ' . $H . '" role="img" aria-label="' . esc_attr($code . ' per US dollar over three months') . '">'
+         . $band . $grid
+         . '<path d="' . $d . '" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'
+         . '<circle cx="' . round($x($n - 1), 1) . '" cy="' . round($y((float) $last[1]), 1) . '" r="3.5" fill="var(--accent)"/>'
+         . '<text x="' . ($W - $R + 6) . '" y="' . round($y((float) $last[1]) + 4, 1) . '" font-size="11.5" font-weight="700" fill="var(--fg)">' . $lab((float) $last[1]) . '</text>'
+         . '<text x="' . $L . '" y="' . ($H - 8) . '" font-size="11" fill="var(--muted)">' . ((int) substr($first[0], 8, 2)) . ' ' . $month($first[0]) . '</text>'
+         . '<text x="' . ($W - $R) . '" y="' . ($H - 8) . '" font-size="11" fill="var(--muted)" text-anchor="end">' . ((int) substr($last[0], 8, 2)) . ' ' . $month($last[0]) . '</text>'
+         . '</svg>';
+    return $out;
+}
+
 /** The weekly update page of a report for one stored edition. */
 function ed_weekly_page(WP_Post $post, ?array $e): string {
     $s = ED_Api::settings();
@@ -169,6 +207,22 @@ function ed_weekly_page(WP_Post $post, ?array $e): string {
     $br = $D['global']['brent'] ?? null;
     if ($br) $tiles .= ed_weekly_tile('Brent', 'USD ' . ED_Calc::fmt($br['latest'], 0), 'monthly average, ' . ED_Calc::month_label($br['date']), isset($br['change']) ? (float) $br['change'] : null, 'on the previous month');
     if ($tiles !== '') $out .= '<section class="wk-figs"><span class="label">The week in figures</span><div class="wtiles">' . $tiles . '</div></section>';
+
+    // where the indicators stand (the selected data of the report, from the reader's copy) and the currency over three months
+    $stand = '';
+    $PD = function_exists('ed_access_data') ? ed_access_data($post->ID) : null;
+    if (!$PD) { $iso = strtoupper((string) get_post_meta($post->ID, '_ed_iso', true)); $PD = $iso ? ED_Api::page_data($iso) : null; }
+    if ($PD && function_exists('ed_reports_selected_rows')) {
+        $rows = ed_reports_selected_rows($post->ID, $PD, $PD['series'] ?? [], current_time('Y-m'));
+        if ($rows) $stand = '<div class="wk-stand"><span class="label">Where the indicators stand</span><div class="sel">' . implode('', $rows) . '</div></div>';
+    }
+    $chart = '';
+    if ($fx && !empty($fx['series'])) {
+        $svg = ed_weekly_fx_svg($fx['series'], (string) $fx['code'], $from);
+        if ($svg !== '') $chart = '<div class="wk-chart"><span class="label">' . esc_html($fx['code']) . ' per USD, three months</span>' . $svg . '<p class="small">Daily market rate; the last seven days shaded. Twelve-month range ' . ED_Calc::fmt($fx['low'], $fx['low'] >= 1000 ? 0 : 2) . ' to ' . ED_Calc::fmt($fx['high'], $fx['high'] >= 1000 ? 0 : 2) . '.</p></div>';
+    }
+    // the chart first in the markup (on paper it floats beside the rows), second on screen (grid order)
+    if ($stand !== '' || $chart !== '') $out .= '<section class="wk-band' . ($stand === '' || $chart === '' ? ' one' : '') . '">' . $chart . $stand . '</section>';
 
     // the latest updates: the hand-written lines, the releases and the events of the window, newest first
     $items = ed_weekly_parse_updates((string) $e['updates'], $date);
