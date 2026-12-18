@@ -44,7 +44,8 @@ class ED_Calc {
 
     /** The label of a currency figure's date: the day when the API gives a daily quote, the month otherwise. */
     public static function when_label(?string $w): string {
-        return $w && strlen($w) >= 10 ? self::date_label($w) : self::month_label($w);
+        if (!$w || strlen($w) < 10) return self::month_label($w);
+        return ((int) substr($w, 8, 2)) . ' ' . self::MONTHS[(int) substr($w, 5, 2) - 1] . ' ' . substr($w, 0, 4);
     }
 
     public static function date_label(?string $iso, bool $weekday = false): string {
