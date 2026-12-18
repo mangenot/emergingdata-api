@@ -72,7 +72,7 @@ function ed_reports_selected_rows(int $post_id, array $D, array $S, string $this
     $rows = [];
     $F = $D['currency_figures'] ?? null;
     if ($F) {
-        $rows[] = ed_reports_sel_row('Exchange rate', esc_html($F['code'] . ' per USD, ' . ED_Calc::month_label($F['when'])), ED_Calc::fmt($F['now'], 2), isset($F['dep1']) && $F['dep1'] !== null ? ed_reports_dir_span(ED_Calc::direction($F['dep1'], false, 0.5), ED_Calc::pct($F['dep1']) . ' on the month') : '');
+        $rows[] = ed_reports_sel_row('Exchange rate', esc_html($F['code'] . ' per USD, ' . ED_Calc::when_label($F['when'])), ED_Calc::fmt($F['now'], 2), isset($F['dep1']) && $F['dep1'] !== null ? ed_reports_dir_span(ED_Calc::direction($F['dep1'], false, 0.5), ED_Calc::pct($F['dep1']) . ' on the month') : '');
         if (isset($F['dep12']) && $F['dep12'] !== null) $rows[] = ed_reports_sel_row('Nominal move, 12 months', $F['dep12'] >= 0 ? 'weaker against the dollar' : 'stronger against the dollar', ED_Calc::pct($F['dep12']), '');
         if (isset($F['real_move']) && $F['real_move'] !== null) $rows[] = ed_reports_sel_row('Real move, 12 months', esc_html(($F['real_move'] >= 0 ? 'dearer' : 'cheaper') . ' in dollars; inflation ' . number_format($F['cpi'], 1) . '% against 3% in the US'), ED_Calc::pct($F['real_move']), '');
         $w = $F['wage'] ?? null;

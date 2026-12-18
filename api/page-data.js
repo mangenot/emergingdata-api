@@ -2,8 +2,9 @@
 // Everything a country report page needs in one call, for the site's ED Reports plugin: the country's series since
 // 2019 (monthly series with blanks for gaps, dated points for the others), the text-valued indicators (ratings,
 // preference status), the latest scores with the engine's inputs, the benchmark rows of every scored country, the
-// currency figures of the page (nominal and real twelve-month moves, the wage in dollars) and the real exchange
-// rate index. The same rules as the site generator (site/fetch_data.py and site/build_pages.py).
+// currency figures of the page (the rate of the day from the currency report's daily table, its nominal and real
+// twelve-month moves, the wage in dollars) and the real exchange rate index. The same rules as the site generator
+// (site/fetch_data.py and site/build_pages.py), except the daily rate, which the generator does not have.
 import { sb, sbAll, authorized, fail, codes, isoDate } from './_lib.js';
 
 const US_INFLATION = 3.0;                                   // US prices taken at 3% a year, as in the scores
@@ -72,17 +73,34 @@ function realRate(S) {
   return { start: addMonths(fx.start, b), every: 1, values: raw.slice(b).map(v => v === null ? null : round(v / base * 100, 2)) };
 }
 
-// The figures of the currency block: the twelve-month nominal and real moves and the wage in dollars.
-function currencyFigures(S, meta, currency, dollarised) {
+// The daily quote of the currency (market_daily, code FX:<currency>, loaded every morning by /api/fx-run): the
+// latest rate per dollar and the rates one and twelve months earlier (the last quote on or before those dates).
+// Null when the table holds nothing for the currency, and the figures fall back to the monthly series.
+async function dailyQuote(currency) {
+  if (!currency || currency === 'USD') return null;
+  const from = new Date(); from.setUTCMonth(from.getUTCMonth() - 13);
+  let rows;
+  try { rows = await sb(`market_daily?select=date,value&code=eq.${encodeURIComponent('FX:' + currency)}&date=gte.${from.toISOString().slice(0, 10)}&order=date`); }
+  catch { return null; }
+  if (!rows || !rows.length) return null;
+  const before = d => { let best = null; for (const r of rows) { if (r.date <= d) best = r; else break; } return best; };
+  const shift = (d, m) => { const t = new Date(d + 'T00:00:00Z'); t.setUTCMonth(t.getUTCMonth() - m); return t.toISOString().slice(0, 10); };
+  const lastRow = rows[rows.length - 1], r12 = before(shift(lastRow.date, 12)), r1 = before(shift(lastRow.date, 1));
+  if (!r12) return null;                                   // less than a year of quotes: the monthly series serves
+  return { now: Number(lastRow.value), when: lastRow.date, ago: Number(r12.value), ago_date: r12.date, m1: r1 ? Number(r1.value) : null };
+}
+
+// The figures of the currency block: the twelve-month nominal and real moves and the wage in dollars. The rate is
+// the daily quote of the currency report when there is one (dated to the day), else the last monthly average.
+function currencyFigures(S, meta, currency, dollarised, daily) {
   const fx = S.FX_USD;
-  if (!fx || !fx.values) return null;
-  let i = fx.values.length - 1;
-  while (i >= 0 && fx.values[i] === null) i--;
-  if (i < 0) return null;
-  const now = fx.values[i], when = addMonths(fx.start, i);
-  const ago = i >= 12 ? fx.values[i - 12] : null, m1 = i >= 1 ? fx.values[i - 1] : null;
+  let now, when, ago, m1, i = -1;
+  if (fx && fx.values) { i = fx.values.length - 1; while (i >= 0 && fx.values[i] === null) i--; }
+  if (daily) ({ now, when, ago, m1 } = daily);
+  else if (i >= 0) { now = fx.values[i]; when = addMonths(fx.start, i); ago = i >= 12 ? fx.values[i - 12] : null; m1 = i >= 1 ? fx.values[i - 1] : null; }
+  else return null;
   const dep12 = ago ? (now / ago - 1) * 100 : null, dep1 = m1 ? (now / m1 - 1) * 100 : null;
-  const [pi] = at(S.INF_CPI, when);
+  const [pi] = at(S.INF_CPI, ym(when));
   const realDep = (ago && pi !== null) ? ((now / ago) * (1 + US_INFLATION / 100) / (1 + pi / 100) - 1) * 100 : null;
   // the wage: the sector wage where one exists, else the general minimum wage; the latest level converted at the
   // latest exchange rate, the level of a year earlier at the rate of twelve months earlier (the scores' convention)
@@ -92,7 +110,7 @@ function currencyFigures(S, meta, currency, dollarised) {
     if (!w) continue;
     const [wNow, mNow] = last(w);
     if (wNow === null) continue;
-    const agoMonth = addMonths(when, -12);
+    const agoMonth = addMonths(ym(when), -12);
     let wAgo = null, mAgo = null;
     if (w.points) { const p = w.points.filter(q => q[0] <= agoMonth); if (p.length) { mAgo = p[p.length - 1][0]; wAgo = p[p.length - 1][1]; } }
     else [wAgo, mAgo] = at(w, agoMonth);
@@ -102,7 +120,8 @@ function currencyFigures(S, meta, currency, dollarised) {
     wage = { code, label: (meta[code] || {}).name || code, local: wNow, month: mNow, local_ago: wAgo, month_ago: mAgo, now: round(uNow, 2), ago: round(uAgo, 2), chg: (uNow && uAgo) ? round((uNow / uAgo - 1) * 100, 2) : null, currency: usd ? 'USD' : currency };
     break;
   }
-  return { now: num(now), when, dep12: round(dep12), dep1: round(dep1), cpi: pi, real_dep: round(realDep), real_move: realDep === null ? null : round(-realDep), wage, code: currency };
+  return { now: num(now), when, daily: !!daily, ago_date: daily ? daily.ago_date : (ago ? addMonths(ym(when), -12) : null),
+           dep12: round(dep12), dep1: round(dep1), cpi: pi, real_dep: round(realDep), real_move: realDep === null ? null : round(-realDep), wage, code: currency };
 }
 
 export default async function handler(req, res) {
@@ -144,7 +163,7 @@ export default async function handler(req, res) {
     }
     const fxReal = realRate(series);
     const dollarised = /dollari/i.test(country.fx_regime || '');          // the engine's rule: the wage is set in dollars
-    const currency = currencyFigures(series, meta, country.currency || 'USD', dollarised);
+    const currency = currencyFigures(series, meta, country.currency || 'USD', dollarised, dollarised ? null : await dailyQuote(country.currency));
 
     // scores: latest month per country, with the engine's inputs
     const parse = n => { try { return n ? JSON.parse(n) : null; } catch { return n; } };

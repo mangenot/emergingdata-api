@@ -94,7 +94,7 @@ add_shortcode('ed_theme_table', function ($atts) {
         $real = !$dollar && isset($f['real_move']) ? '<span class="v">' . ED_Calc::signed($f['real_move'], 1, '%') . '</span><small>' . ($f['real_move'] >= 0 ? 'dearer in dollars' : 'cheaper in dollars') . '</small>' : '&ndash;';
         $wage = $f['wage'] ?? null;
         $rows .= '<tr><td class="c"><i style="background:' . ed_home_color($iso) . '"></i><a href="' . esc_url(ed_home_report_url($iso)) . '">' . esc_html($c['name']) . '</a><small>' . esc_html($dollar ? 'dollarised' : (($c['fx_regime'] ?? '') ?: '')) . '</small></td>'
-              . '<td><span class="v num">' . ($dollar ? 'USD' : ED_Calc::fmt($f['now'] ?? null, 2)) . '</span><small>' . esc_html($dollar ? '' : (($f['code'] ?? $c['currency']) . ', ' . ED_Calc::month_label($f['when'] ?? null))) . '</small></td>'
+              . '<td><span class="v num">' . ($dollar ? 'USD' : ED_Calc::fmt($f['now'] ?? null, 2)) . '</span><small>' . esc_html($dollar ? '' : (($f['code'] ?? $c['currency']) . ', ' . ED_Calc::when_label($f['when'] ?? null))) . '</small></td>'
               . '<td>' . $nom . '</td><td>' . $real . '</td>'
               . '<td><span class="v num">' . ($cpi !== null ? ED_Calc::fmt($cpi, 1) . '%' : '&ndash;') . '</span><small>' . esc_html($cpi !== null ? ED_Calc::month_label($cpim) : '') . '</small></td>'
               . '<td><span class="v num">' . ($pol !== null ? ED_Calc::fmt($pol, 2) . '%' : '&ndash;') . '</span><small>' . esc_html($pol !== null ? ED_Calc::month_label($polm) : ($dollar ? 'no policy rate' : '')) . '</small></td>'

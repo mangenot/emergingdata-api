@@ -42,6 +42,11 @@ class ED_Calc {
         return self::MONTHS[(int) substr($ym, 5, 2) - 1] . ' ' . substr($ym, 0, 4);
     }
 
+    /** The label of a currency figure's date: the day when the API gives a daily quote, the month otherwise. */
+    public static function when_label(?string $w): string {
+        return $w && strlen($w) >= 10 ? self::date_label($w) : self::month_label($w);
+    }
+
     public static function date_label(?string $iso, bool $weekday = false): string {
         if (!$iso || strlen($iso) < 10) return '';
         $label = ((int) substr($iso, 8, 2)) . ' ' . self::MONTH_NAMES[(int) substr($iso, 5, 2) - 1] . ' ' . substr($iso, 0, 4);
@@ -131,7 +136,7 @@ class ED_Calc {
     /** The tiles of the currency block from the API's currency figures; the rate tile takes the hand value when given. */
     public static function currency_tiles(array $F, ?string $rate_value, ?string $rate_note): array {
         $figs = [];
-        $when = self::month_label($F['when'] ?? '');
+        $when = self::when_label($F['when'] ?? '');
         $figs[] = ['label' => 'Exchange rate', 'value' => $rate_value !== null && $rate_value !== '' ? $rate_value : self::fmt($F['now'], 2),
                    'note' => $rate_note !== null && $rate_note !== '' ? $rate_note : esc_html($F['code'] . ' per USD, ' . $when), 'code' => 'FX_USD'];
         if (isset($F['dep12']) && $F['dep12'] !== null) {
@@ -161,7 +166,7 @@ class ED_Calc {
         $update = null;
         if (isset($F['dep12']) && $F['dep12'] !== null) {
             $figs[] = ['label' => 'Import cost in local currency', 'value' => self::pct($F['dep12']), 'unit' => '12 m', 'note' => 'a dollar of inputs, nominal rate',
-                       'trend' => ['dir' => self::direction($F['dep12'], false, 0.5), 'change' => 'to ' . self::month_label($F['when']), 'short' => 'flat', 'long' => 'flat']];
+                       'trend' => ['dir' => self::direction($F['dep12'], false, 0.5), 'change' => 'to ' . self::when_label($F['when']), 'short' => 'flat', 'long' => 'flat']];
         }
         if (isset($F['real_dep']) && $F['real_dep'] !== null) {
             $move = -$F['real_dep'];

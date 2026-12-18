@@ -105,7 +105,7 @@ add_shortcode('ed_home_strip', function ($atts) {
             $app = '<span class="dir ' . $dir . '">' . ED_Calc::ARROW[$dir] . '</span> ' . ED_Calc::signed($b['appChg'], 1, '%') . '<small>USD ' . ED_Calc::fmt($b['app'] ?? null, 0) . ' m, ' . esc_html($b['appDate'] ?? '') . '</small>';
         } else $app = '&ndash;';
         $rows .= '<tr><td class="c"><i style="background:' . ed_home_color($iso) . '"></i>' . $name . '</td>'
-              . '<td><span class="v num">' . ($dollar ? 'USD' : ED_Calc::fmt($f['now'] ?? null, 2)) . '</span><small>' . ($dollar ? 'dollarised' : esc_html(($f['code'] ?? $d['currency']) . ', ' . ED_Calc::month_label($f['when'] ?? null))) . '</small></td>'
+              . '<td><span class="v num">' . ($dollar ? 'USD' : ED_Calc::fmt($f['now'] ?? null, 2)) . '</span><small>' . ($dollar ? 'dollarised' : esc_html(($f['code'] ?? $d['currency']) . ', ' . ED_Calc::when_label($f['when'] ?? null))) . '</small></td>'
               . '<td>' . $nom . '</td><td>' . $real . '</td>'
               . '<td><span class="v num">' . (isset($f['cpi']) ? ED_Calc::fmt($f['cpi'], 1) . '%' : '&ndash;') . '</span><small>' . esc_html($b['cpiDate'] ?? '') . '</small></td>'
               . '<td><span class="v num">' . ($wage && isset($wage['now']) ? ED_Calc::fmt($wage['now'], 0) : '&ndash;') . '</span><small>' . ($wage && isset($wage['chg']) ? ED_Calc::signed($wage['chg'], 1, '%') . ' on a year earlier' : esc_html($b['wageLocal'] ?? '')) . '</small></td>'

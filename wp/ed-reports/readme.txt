@@ -3,7 +3,7 @@ Contributors: emergingtextiles
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.10.4
+Stable tag: 1.10.5
 License: Proprietary
 
 Country reports for EmergingData: the text is written in the editor with shortcodes; the figures, tiles, charts, benchmark table and scores are filled from the EmergingData API when the page is displayed.
@@ -85,6 +85,9 @@ The computed parts use the same rules as the prototype pages: a tile with a code
 Placeholders filled from the API in the series line, the footer and the ledes: {series} (date and number of series), {fetched}, {name}, {score_date}, {score_month}.
 
 == Changelog ==
+
+= 1.10.5 =
+The exchange rate of the home table, the data view and the report's currency tiles is the rate of the day, from the currency report's daily table (API change of the same day), with its date; the twelve-month nominal and real moves and the wage in dollars are computed from it. The monthly average remains in the series and the charts.
 
 = 1.10.4 =
 The chart tooltips of the reports show their text again (the home page's tooltip rule was painting it transparent).
