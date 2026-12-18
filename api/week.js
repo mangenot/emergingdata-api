@@ -30,7 +30,8 @@ async function currency(code, to) {
   return { code, latest: round(v, 4), date: last.date,
            w1: move(at(rows, addDays(last.date, -7))), m1: move(at(rows, addMonths(last.date, -1))), y1: move(at(rows, addMonths(last.date, -12))),
            high: round(Math.max(...win), 4), low: round(Math.min(...win), 4),
-           week: rows.filter(r => r.date >= addDays(to, -7)).map(r => [r.date, round(Number(r.value), 4)]) };
+           week: rows.filter(r => r.date >= addDays(to, -7)).map(r => [r.date, round(Number(r.value), 4)]),
+           series: rows.filter(r => r.date >= addMonths(last.date, -3)).map(r => [r.date, round(Number(r.value), 4)]) };     // three months, for the page's chart
 }
 
 // The dollar index over the week, for context.
