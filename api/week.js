@@ -90,7 +90,7 @@ export default async function handler(req, res) {
       const diff = (a, b) => (a !== null && b !== null) ? round(a - b, 2) : null;
       return {
         indicator: code, name: m.name || code, unit: m.unit || null, frequency: m.frequency || null, section: m.section_code || null,
-        period: r.obs_date, period_label: /daily|weekly/i.test(m.frequency || '') ? r.obs_date : monthLabel(r.obs_date),
+        period: r.obs_date, period_label: /^(daily|weekly)/i.test(m.frequency || '') ? r.obs_date : monthLabel(r.obs_date),
         value: v === null ? null : round(v, 3), text: r.text_value || null, vintage: r.vintage_date, note: r.note || null,
         previous: prev ? { period: prev.obs_date, value: round(Number(prev.value), 3) } : null,
         year_ago: yearAgo ? { period: yearAgo.obs_date, value: round(Number(yearAgo.value), 3) } : null,
