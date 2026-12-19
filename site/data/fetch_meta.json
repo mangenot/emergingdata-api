@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-18",
+ "fetched": "2026-12-19",
  "base": "https://emergingdata-api.vercel.app",
  "countries": {
   "BGD": {
@@ -29,7 +29,7 @@
   "PAK": {
    "series": 30,
    "last": "2026-12-01",
-   "stale": 10,
+   "stale": 11,
    "score_date": "2026-12-01"
   }
  }
